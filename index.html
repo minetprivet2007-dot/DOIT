@@ -3,317 +3,716 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#090b12">
 <title>CS2 BRAIN</title>
-
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#090b12;color:#fff;
- font-family:Arial,sans-serif;
- padding:20px 16px 100px;
-}
+body{margin:0;background:#090b12;color:white;font-family:Arial,sans-serif;padding:16px 14px 100px}
 button{font-family:inherit;cursor:pointer}
 .app{max-width:480px;margin:auto}
-.top{
- display:flex;justify-content:space-between;
- align-items:center;margin-bottom:24px
-}
-.logo{font-size:23px;font-weight:900;letter-spacing:1px}
-.logo span{color:#ff812b}
-.status{
- color:#67e6a1;font-size:11px;
- border:1px solid #244c3c;padding:7px 10px;
- border-radius:20px
-}
-.hero{
- background:linear-gradient(145deg,#191c2b,#10121c);
- border:1px solid #292d40;border-radius:22px;
- padding:20px;overflow:hidden;position:relative;
-}
-.tag{
- color:#ff9b50;font-size:11px;font-weight:bold;
- letter-spacing:2px
-}
-h1{font-size:30px;line-height:1.12;margin:12px 0}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}.logo span{color:#ff812b}
+.status{color:#67e6a1;font-size:10px;border:1px solid #244c3c;padding:7px 10px;border-radius:20px}
+.page{display:none}.page.active{display:block}
+.hero,.panel,.item,.question-card,.result-card,.fighter-card{background:linear-gradient(145deg,#191e2d,#10131e);border:1px solid #30364a;border-radius:18px;padding:16px;margin-bottom:12px}
+.hero{overflow:hidden}
+.eyebrow,.tag{font-size:10px;color:#ff9b50;font-weight:bold;letter-spacing:2px}
+h1{font-size:30px;line-height:1.1;margin:10px 0}
 h1 span{color:#ff812b}
-.subtitle{font-size:13px;color:#9298aa;line-height:1.5}
-.characters{
- width:100%;margin:16px auto 0;
- display:block;object-fit:contain;
- max-height:245px;
-}
-.balance{
- margin-top:17px;padding:20px;
- border-radius:20px;
- background:linear-gradient(110deg,#20263a,#171b29);
- border:1px solid #303952;
-}
-.balance-label{font-size:12px;color:#a6aec2}
-.balance-number{
- font-size:35px;font-weight:900;margin-top:8px;
-}
-.balance-number span{color:#ff9b36;font-size:20px}
-.balance-bottom{
- display:flex;justify-content:space-between;
- margin-top:12px;color:#737e96;font-size:11px
-}
-.section-title{
- font-size:18px;font-weight:800;margin:25px 0 13px
-}
-.grid{
- display:grid;grid-template-columns:1fr 1fr;gap:11px
-}
-.tile{
- background:#151927;border:1px solid #292f43;
- border-radius:17px;padding:17px 13px;
- min-height:112px;text-align:left;color:white;
-}
-.tile:active,.nav button:active{transform:scale(.97)}
-.tile-icon{font-size:25px;margin-bottom:12px}
-.tile-name{font-weight:bold;font-size:14px}
-.tile-desc{font-size:11px;color:#8992a8;margin-top:5px}
-.profile{
- background:#151927;border:1px solid #292f43;
- border-radius:18px;padding:18px;margin-top:22px
-}
-.profile-head{display:flex;align-items:center;gap:13px}
-.avatar{
- width:47px;height:47px;border-radius:15px;
- background:#272d40;display:grid;place-items:center;
- font-size:23px
-}
-.profile-name{font-weight:bold;font-size:16px}
-.profile-id{color:#8992a8;font-size:11px;margin-top:5px}
-.page{display:none}
-.page.active{display:block}
-.back{
- border:0;background:#20263a;color:white;
- padding:10px 15px;border-radius:12px;margin-bottom:20px
-}
-.page h2{font-size:25px;margin:5px 0 18px}
-.item{
- background:#151927;border:1px solid #292f43;
- padding:17px;border-radius:15px;margin-bottom:10px
-}
-.item-title{font-weight:bold}
-.item-desc{font-size:12px;color:#929bb0;margin-top:7px}
-.primary{
- border:0;background:linear-gradient(100deg,#ff812b,#ffae48);
- color:#16100b;font-weight:900;padding:13px 18px;
- border-radius:12px;width:100%;margin-top:13px
-}
-.input{
- width:100%;padding:15px;border-radius:12px;
- background:#0d101a;border:1px solid #343b51;
- color:white;font-size:15px;margin-top:15px
-}
-.nav{
- position:fixed;bottom:0;left:0;right:0;
- background:#10131e;border-top:1px solid #272d40;
- display:flex;justify-content:center;gap:0;
- padding:10px 4px calc(10px + env(safe-area-inset-bottom));
- z-index:10
-}
-.nav button{
- flex:1;max-width:115px;border:0;background:none;
- color:#929bb0;font-size:10px;padding:5px 2px
-}
-.nav button span{display:block;font-size:20px;margin-bottom:4px}
+h2{font-size:23px;margin:8px 0 15px}
+h3{margin:8px 0;font-size:17px}
+.muted,.subtitle,.desc,.item-desc{font-size:12px;color:#929bb0;line-height:1.55}
+.characters{width:100%;display:block;max-height:210px;object-fit:contain;margin:12px auto 0}
+.balance{padding:17px;background:linear-gradient(110deg,#242b40,#171b29);border:1px solid #343d55;border-radius:17px;margin:13px 0}
+.balance-label{font-size:11px;color:#a6aec2}
+.balance-number{font-size:34px;font-weight:900;margin-top:7px}
+.balance-number span{color:#ff9b36;font-size:18px}
+.balance-bottom{display:flex;justify-content:space-between;margin-top:9px;color:#929bb0;font-size:10px}
+.track{height:8px;background:#292f40;border-radius:20px;overflow:hidden;margin:10px 0}
+.fill{height:100%;background:linear-gradient(90deg,#ff812b,#ffb04e);width:0;transition:.2s}
+.section-title{font-size:17px;font-weight:900;margin:21px 0 11px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.tile{background:#151927;border:1px solid #30364a;border-radius:15px;padding:14px 12px;min-height:91px;text-align:left;color:white}
+.tile-icon{font-size:22px;margin-bottom:8px}
+.tile-name{font-weight:bold;font-size:13px}.tile-desc{font-size:10px;color:#929bb0;margin-top:5px}
+.primary{border:0;background:linear-gradient(100deg,#ff812b,#ffae48);color:#17100a;font-weight:900;padding:14px;border-radius:12px;width:100%;margin-top:10px}
+.secondary{border:1px solid #414a62;background:#202638;color:white;font-weight:bold;padding:12px;border-radius:11px;width:100%;margin-top:8px}
+.back{border:0;background:#202638;color:white;padding:10px 14px;border-radius:11px;margin-bottom:14px}
+.input{width:100%;padding:14px;border-radius:12px;background:#0d101a;border:1px solid #343b51;color:white;margin-top:12px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#10131e;border-top:1px solid #272d40;display:flex;justify-content:center;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:10}
+.nav button{flex:1;max-width:100px;border:0;background:none;color:#929bb0;font-size:10px;padding:5px 1px}
+.nav button span{display:block;font-size:19px;margin-bottom:4px}
 .nav button.selected{color:#ff9b43}
-.small{color:#8992a8;font-size:12px;line-height:1.5}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.stat{background:#101522;border:1px solid #30364a;border-radius:12px;padding:12px}
+.stat strong{font-size:20px;display:block}.stat span{font-size:10px;color:#929bb0}
+.tap-area{border:1px solid #754323;background:radial-gradient(circle at center,#3b291e,#151725 70%);border-radius:19px;padding:15px;text-align:center;margin:12px 0}
+.tap-character{width:100%;height:180px;object-fit:contain;user-select:none;transition:.08s}
+.tap-character:active{transform:scale(.94)}
+.tap-button{border:2px solid #ff9a42;background:linear-gradient(145deg,#ff9b43,#d95b1c);color:#17100a;font-size:16px;font-weight:900;border-radius:14px;padding:16px;width:100%;box-shadow:0 4px 0 #873c17}
+.tap-button:active{transform:translateY(3px);box-shadow:0 1px 0 #873c17}
+.energy{font-size:12px;color:#f4bd77;margin-top:10px}
+.item{padding:14px}
+.item-head{display:flex;justify-content:space-between;gap:9px;align-items:center}
+.price{color:#ffb15c;font-weight:bold;font-size:12px;white-space:nowrap}
+.tag-small{display:inline-block;background:#282e40;color:#bdc6da;border-radius:20px;padding:6px 9px;font-size:10px;margin:3px}
+.map-art{height:85px;border-radius:12px;background:linear-gradient(135deg,#252c3b,#10131e);display:grid;place-items:center;font-size:29px;margin-bottom:10px;border:1px solid #343b50}
+.locked{opacity:.5}
+.fighters{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.fighter-card{padding:9px;text-align:center}
+.fighter-card.orange{border-color:#a85c27}.fighter-card.blue{border-color:#3979c5}
+.fighter-image{width:100%;height:140px;object-fit:cover;border-radius:10px}
+.fighter-card h3{margin:8px 0}.fighter-quote{font-size:10px;color:#bdc6da;line-height:1.5;min-height:58px}
+.test-banner{background:linear-gradient(145deg,#282033,#151725);border:1px solid #49364b;border-radius:18px;padding:16px;margin-bottom:12px}
+.test-title{font-size:22px;font-weight:900;margin:9px 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{background:#292e40;padding:7px 9px;border-radius:20px;font-size:10px;color:#d4d8e4}
+.answer,.choice{width:100%;text-align:left;color:white;background:#0d111d;border:1px solid #30364a;border-radius:12px;padding:13px;font-size:13px;margin:5px 0}
+.answer.correct{border-color:#42c982;background:#153126}.answer.wrong{border-color:#e05b64;background:#351e29}
+.answer:disabled{opacity:1}
+.feedback,.intel{margin-top:12px;padding:12px;background:#202638;border-radius:11px;font-size:12px;line-height:1.5}
+.result-card{text-align:center;padding:22px}
+.result-score{font-size:42px;color:#ff9b43;font-weight:900;margin:15px}
+.reward{padding:14px;background:#292333;border-radius:13px;margin-top:14px}
+.reward strong{font-size:23px;color:#ffab4c}
+.operation-head{background:linear-gradient(140deg,#351c1b,#171622);border:1px solid #77412e;padding:16px;border-radius:17px;margin-bottom:12px}
+.timer{font-size:36px;font-weight:900;color:#ff684f;text-align:center;margin:10px}
+.timer-track{height:7px;background:#39303a;border-radius:20px;overflow:hidden}
+.timer-fill{height:100%;background:#ff7447;width:100%}
+.stage-label{color:#ff9b50;font-size:10px;font-weight:bold;letter-spacing:2px}
+.stage-title{font-size:20px;font-weight:900;margin:12px 0}
+.memory-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.memory-button{height:72px;border:1px solid #4b536b;border-radius:14px;background:#202638;color:white;font-size:25px}
+.wire{display:flex;align-items:center;gap:12px}
+.wire-line{height:8px;border-radius:8px;flex:1}
+.red{background:#e74d57}.bluewire{background:#4599ff}.yellow{background:#f5c64c}.green{background:#44bd82}
+.small{font-size:11px;color:#929bb0;line-height:1.5}
 </style>
 </head>
-
 <body>
 <div class="app">
-
 <header class="top">
  <div class="logo">CS2 <span>BRAIN</span></div>
  <div class="status">● ONLINE</div>
 </header>
 
-<main id="home" class="page active">
-
- <section class="hero">
-  <div class="tag">YOUR CS2 UNIVERSE</div>
+<!-- HOME -->
+<section id="home" class="page active">
+ <div class="hero">
+  <div class="eyebrow">YOUR CS2 UNIVERSE</div>
   <h1>ПРОКАЧАЙ<br>СВОЙ <span>МОЗГ.</span></h1>
-  <div class="subtitle">
-   Выполняй задания, зарабатывай очки<br>
-   и становись легендой CS2.
-  </div>
+  <div class="subtitle">Тренируй бойца, покупай оружие и захватывай карты.</div>
+  <img class="characters" src="https://raw.githubusercontent.com/minetprivet2007-dot/cs2-brain/main/A5B7A42C-BC82-48EA-8E1B-988CA8C9C42C.png" alt="Лёха и Костя">
+ </div>
 
-  <img class="characters"
-   src="https://raw.githubusercontent.com/minetprivet2007-dot/cs2-brain/main/A5B7A42C-BC82-48EA-8E1B-988CA8C9C42C.png"
-   alt="Лёха и Костя"
-   onerror="this.style.display='none'">
- </section>
-
- <section class="balance">
+ <div class="balance">
   <div class="balance-label">ТВОЙ БАЛАНС</div>
   <div class="balance-number" id="balance">0 <span>BP</span></div>
-  <div class="balance-bottom">
-   <span>BRAIN POINTS</span>
-   <span>CS2 BRAIN</span>
-  </div>
- </section>
+  <div class="balance-bottom"><span>BRAIN POINTS</span><span id="levelLabel">УРОВЕНЬ 1</span></div>
+  <div class="track"><div class="fill" id="homeXP"></div></div>
+  <div class="balance-bottom"><span id="xpText">0 / 100 XP</span><span id="passiveText">0 BP/час</span></div>
+ </div>
+
+ <div class="tap-area">
+  <div class="eyebrow">TAP TO EARN</div>
+  <h3 id="tapTitle">ТВОЙ БОЕЦ</h3>
+  <img id="tapImage" class="tap-character" src="https://raw.githubusercontent.com/minetprivet2007-dot/cs2-brain/main/A5B7A42C-BC82-48EA-8E1B-988CA8C9C42C.png" onclick="tapEarn()" alt="Боец">
+  <button class="tap-button" onclick="tapEarn()">НАЖМИ НА БОЙЦА</button>
+  <div class="energy" id="energyText">⚡ 1000 / 1000 энергии</div>
+  <div class="small" id="tapPower">+1 BP за нажатие</div>
+ </div>
+
+ <div class="stats">
+  <div class="stat"><strong id="homeLevel">1</strong><span>УРОВЕНЬ</span></div>
+  <div class="stat"><strong id="homeWeapon">Пистолет</strong><span>ОРУЖИЕ</span></div>
+ </div>
 
  <div class="section-title">Игровая территория</div>
-
  <div class="grid">
-  <button class="tile" onclick="showPage('tasks')">
-   <div class="tile-icon">🎯</div>
-   <div class="tile-name">Задания</div>
-   <div class="tile-desc">Зарабатывай BP</div>
-  </button>
-
-  <button class="tile" onclick="showPage('shop')">
-   <div class="tile-icon">🛒</div>
-   <div class="tile-name">Магазин</div>
-   <div class="tile-desc">Забирай награды</div>
-  </button>
-
-  <button class="tile" onclick="showPage('rating')">
-   <div class="tile-icon">🏆</div>
-   <div class="tile-name">Рейтинг</div>
-   <div class="tile-desc">Стань первым</div>
-  </button>
-
-  <button class="tile" onclick="showPage('profile')">
-   <div class="tile-icon">👤</div>
-   <div class="tile-name">Профиль</div>
-   <div class="tile-desc">Твоя статистика</div>
-  </button>
+  <button class="tile" onclick="showPage('upgrades')"><div class="tile-icon">📈</div><div class="tile-name">Прокачка</div><div class="tile-desc">Улучшай бойца</div></button>
+  <button class="tile" onclick="showPage('weapons')"><div class="tile-icon">🔫</div><div class="tile-name">Арсенал</div><div class="tile-desc">Покупай оружие</div></button>
+  <button class="tile" onclick="showPage('maps')"><div class="tile-icon">🗺️</div><div class="tile-name">Карты</div><div class="tile-desc">Открывай локации</div></button>
+  <button class="tile" onclick="showPage('tasks')"><div class="tile-icon">🎯</div><div class="tile-name">Задания</div><div class="tile-desc">Проходи операции</div></button>
+  <button class="tile" onclick="showPage('fighter')"><div class="tile-icon">🪖</div><div class="tile-name">Мой боец</div><div class="tile-desc">Статистика героя</div></button>
+  <button class="tile" onclick="startTest()"><div class="tile-icon">🧠</div><div class="tile-name">IQ TEST</div><div class="tile-desc">Проверь свой мозг</div></button>
  </div>
 
- <section class="profile">
-  <div class="profile-head">
-   <div class="avatar">🧠</div>
-   <div>
-    <div class="profile-name" id="homeName">Игрок CS2</div>
-    <div class="profile-id">Участник CS2 BRAIN</div>
-   </div>
-  </div>
- </section>
-</main>
+ <div class="section-title">Ежедневный бонус</div>
+ <div class="item">
+  <div class="item-head"><strong>Награда за вход</strong><span class="price">+100 BP</span></div>
+  <div class="desc">Заглядывай на базу каждый день.</div>
+  <button class="primary" id="dailyButton" onclick="claimDaily()">ЗАБРАТЬ НАГРАДУ</button>
+ </div>
 
+ <div class="panel">
+  <div class="item-head"><strong id="homeName">Игрок CS2</strong><span class="tag-small" id="homeCharacter">Боец не выбран</span></div>
+  <div class="small">Твой профиль CS2 BRAIN</div>
+ </div>
+</section>
+
+<!-- REGISTER -->
+<section id="register" class="page">
+ <h2>Добро пожаловать!</h2><p class="small">Придумай игровой никнейм.</p>
+ <input id="nicknameInput" class="input" maxlength="20" placeholder="Твой никнейм">
+ <button class="primary" onclick="register()">ПРОДОЛЖИТЬ</button>
+</section>
+
+<!-- PICK -->
+<section id="pick" class="page">
+ <div class="eyebrow">CHOOSE YOUR FIGHTER</div><h2>Выбери бойца</h2>
+ <div class="fighters">
+  <div class="fighter-card orange">
+   <img class="fighter-image" style="object-position:25% center" src="https://raw.githubusercontent.com/minetprivet2007-dot/cs2-brain/main/A5B7A42C-BC82-48EA-8E1B-988CA8C9C42C.png">
+   <h3 style="color:#ff9b43">ЛЁХА</h3>
+   <div class="fighter-quote">«О-о-о, ты меня выбрал? Ну всё, брат, сейчас наведём тут шороху!»</div>
+   <button class="primary" onclick="chooseFighter('lekha')">ВЫБРАТЬ ЛЁХУ</button>
+  </div>
+  <div class="fighter-card blue">
+   <img class="fighter-image" style="object-position:75% center" src="https://raw.githubusercontent.com/minetprivet2007-dot/cs2-brain/main/A5B7A42C-BC82-48EA-8E1B-988CA8C9C42C.png">
+   <h3 style="color:#65aaff">КОСТЯ</h3>
+   <div class="fighter-quote">«Хороший выбор. Надеюсь, ты готов работать над результатом.»</div>
+   <button class="primary" style="background:linear-gradient(100deg,#3287ec,#78baff)" onclick="chooseFighter('kostya')">ВЫБРАТЬ КОСТЮ</button>
+  </div>
+ </div>
+</section>
+
+<!-- FIGHTER -->
+<section id="fighter" class="page">
+ <button class="back" onclick="showPage('home')">← Назад</button>
+ <div class="eyebrow">YOUR OPERATIVE</div><h2>Мой боец</h2>
+ <div class="panel">
+  <img class="characters" style="max-height:190px" src="https://raw.githubusercontent.com/minetprivet2007-dot/cs2-brain/main/A5B7A42C-BC82-48EA-8E1B-988CA8C9C42C.png">
+  <h2 id="fighterName">Боец</h2><div class="small" id="fighterQuote"></div>
+  <div class="track"><div class="fill" id="fighterXP"></div></div>
+  <div class="small" id="fighterXPText"></div>
+  <div class="stats">
+   <div class="stat"><strong id="fighterLevel">1</strong><span>УРОВЕНЬ</span></div>
+   <div class="stat"><strong id="fighterBP">0</strong><span>BP</span></div>
+   <div class="stat"><strong id="fighterWins">0</strong><span>ПОБЕДЫ</span></div>
+   <div class="stat"><strong id="fighterTaps">0</strong><span>НАЖАТИЯ</span></div>
+  </div>
+ </div>
+ <button class="secondary" onclick="showPage('pick')">СМЕНИТЬ БОЙЦА</button>
+</section>
+
+<!-- UPGRADES -->
+<section id="upgrades" class="page">
+ <button class="back" onclick="showPage('home')">← Назад</button>
+ <div class="eyebrow">TRAINING CENTER</div><h2>Прокачка</h2>
+ <div class="balance"><div class="balance-label">ТВОЙ БАЛАНС</div><div class="balance-number" id="upgradeBalance">0 BP</div></div>
+ <div id="upgradeList"></div>
+</section>
+
+<!-- WEAPONS -->
+<section id="weapons" class="page">
+ <button class="back" onclick="showPage('home')">← Назад</button>
+ <div class="eyebrow">WEAPON ARMORY</div><h2>Арсенал</h2>
+ <div class="desc">Покупай оружие. Каждый предмет усиливает твой доход.</div>
+ <div id="weaponList"></div>
+</section>
+
+<!-- MAPS -->
+<section id="maps" class="page">
+ <button class="back" onclick="showPage('home')">← Назад</button>
+ <div class="eyebrow">GLOBAL OPERATIONS</div><h2>Карты</h2>
+ <div class="desc">Открывай новые территории по мере повышения уровня.</div>
+ <div id="mapList"></div>
+</section>
+
+<!-- TASKS -->
 <section id="tasks" class="page">
  <button class="back" onclick="showPage('home')">← Назад</button>
- <h2>🎯 Задания</h2>
+ <div class="eyebrow">MISSION CONTROL</div><h2>Задания</h2>
  <div class="item">
-  <div class="item-title">Добро пожаловать!</div>
-  <div class="item-desc">Здесь будут ежедневные задания и награды.</div>
+  <div class="eyebrow">OPERATION 001</div><h3>Последний шанс</h3>
+  <div class="desc">Разведка, код доступа и обезвреживание.</div>
+  <button class="primary" onclick="startOperation()">НАЧАТЬ ОПЕРАЦИЮ</button>
  </div>
- <p class="small">Скоро здесь появятся первые миссии CS2 BRAIN.</p>
-</section>
-
-<section id="shop" class="page">
- <button class="back" onclick="showPage('home')">← Назад</button>
- <h2>🛒 Магазин</h2>
  <div class="item">
-  <div class="item-title">Магазин наград</div>
-  <div class="item-desc">Здесь можно будет обменивать BRAIN POINTS на цифровые товары и привилегии.</div>
+  <div class="eyebrow">MAP CHALLENGE</div><h3 id="mapMissionTitle">Mirage: контроль точки</h3>
+  <div class="desc" id="mapMissionDesc">Выполни задание на выбранной карте.</div>
+  <button class="secondary" onclick="playMapMission()">ВЫПОЛНИТЬ ЗАДАНИЕ</button>
  </div>
-</section>
-
-<section id="rating" class="page">
- <button class="back" onclick="showPage('home')">← Назад</button>
- <h2>🏆 Рейтинг игроков</h2>
- <div class="item">
-  <div class="item-title">Таблица лидеров</div>
-  <div class="item-desc">Скоро здесь появятся лучшие игроки.</div>
+ <div class="test-banner">
+  <div class="eyebrow">BRAIN CHALLENGE</div><div class="test-title">CS2 IQ TEST</div>
+  <div class="desc">Пять вопросов о Counter-Strike.</div>
+  <button class="primary" onclick="startTest()">НАЧАТЬ ТЕСТ</button>
  </div>
 </section>
 
+<!-- OPERATION -->
+<section id="operation" class="page">
+ <button class="back" onclick="leaveOperation()">← Отступить</button>
+ <div class="operation-head">
+  <div class="eyebrow">TACTICAL MISSION // 001</div>
+  <div class="stage-title">ПОСЛЕДНИЙ ШАНС</div>
+  <div class="small" id="missionStatus">Три этапа • До трёх ошибок</div>
+  <div class="timer" id="timer">90</div>
+  <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
+ </div>
+ <div class="question-card" id="missionContent"></div>
+</section>
+
+<section id="missionResult" class="page">
+ <div class="result-card">
+  <div class="eyebrow">MISSION REPORT</div>
+  <div class="result-score" id="missionResultTitle">ПОБЕДА</div>
+  <div class="subtitle" id="missionResultText"></div>
+  <div class="reward"><div class="small">НАГРАДА</div><strong id="missionReward">+150 BP</strong></div>
+  <button class="primary" onclick="showPage('home')">НА БАЗУ</button>
+ </div>
+</section>
+
+<!-- IQ TEST -->
+<section id="iqtest" class="page">
+ <button class="back" onclick="showPage('home')">← Выйти</button>
+ <div class="eyebrow">CS2 BRAIN ORIGINAL</div><h2>IQ TEST</h2>
+ <div class="small" id="questionCounter">ВОПРОС 1 ИЗ 5</div>
+ <div class="track"><div class="fill" id="progressFill"></div></div>
+ <div class="question-card">
+  <div class="eyebrow" id="questionNumber">QUESTION 01</div>
+  <div class="question-text" id="questionText"></div>
+  <div id="answers"></div><div id="feedback"></div>
+  <button class="primary" id="nextButton" style="display:none" onclick="nextQuestion()">ДАЛЕЕ</button>
+ </div>
+</section>
+
+<section id="result" class="page">
+ <button class="back" onclick="showPage('home')">← На главную</button>
+ <div class="result-card">
+  <div class="eyebrow">CHALLENGE COMPLETED</div>
+  <div class="result-score" id="resultScore">0/5</div>
+  <h2 id="resultRank">НОВИЧОК</h2>
+  <div class="subtitle" id="resultCaption"></div>
+  <div class="reward"><div class="small">ТВОЯ НАГРАДА</div><strong id="resultReward">+0 BP</strong><div class="small" id="rewardNote"></div></div>
+  <p class="small" id="characterMessage"></p>
+ </div>
+ <button class="primary" onclick="showPage('home')">НА ГЛАВНУЮ</button>
+</section>
+
+<!-- PROFILE -->
 <section id="profile" class="page">
- <button class="back" onclick="showPage('home')">← Назад</button>
- <h2>👤 Мой профиль</h2>
- <div class="item">
-  <div class="item-title" id="profileName">Игрок CS2</div>
-  <div class="item-desc">Твой аккаунт CS2 BRAIN</div>
- </div>
- <div class="item">
-  <div class="item-title">BRAIN POINTS</div>
-  <div class="balance-number" id="profileBalance">0 <span>BP</span></div>
- </div>
+ <button class="back" onclick="showPage('home')">← Назад</button><h2>Профиль игрока</h2>
+ <div class="item"><strong id="profileName">Игрок</strong><div class="small">Участник CS2 BRAIN</div></div>
+ <div class="item"><div class="small">БАЛАНС</div><div class="balance-number" id="profileBalance">0 BP</div></div>
+ <div class="item"><div class="small">УРОВЕНЬ</div><div class="balance-number" id="profileLevel">1</div></div>
+ <div class="item"><div class="small">ОРУЖИЕ</div><strong id="profileWeapon">Пистолет</strong></div>
+ <div class="item"><div class="small">ОТКРЫТЫЕ КАРТЫ</div><strong id="profileMaps">1</strong></div>
+ <div class="item"><div class="small">IQ TEST</div><div id="profileTestStatus">Не пройден</div></div>
+ <div class="item"><div class="small">ПОБЕДЫ</div><div id="profileWins">0</div></div>
 </section>
-
-<section id="register" class="page">
- <h2>Добро пожаловать!</h2>
- <p class="small">Придумай игровой никнейм для CS2 BRAIN.</p>
- <input id="nicknameInput" class="input"
-  maxlength="20" placeholder="Твой никнейм">
- <button class="primary" onclick="register()">ВОЙТИ В ИГРУ</button>
-</section>
-
 </div>
 
 <nav class="nav">
- <button class="selected" onclick="showPage('home',this)">
-  <span>🏠</span>Главная
- </button>
- <button onclick="showPage('tasks',this)">
-  <span>🎯</span>Задания
- </button>
- <button onclick="showPage('shop',this)">
-  <span>🛒</span>Магазин
- </button>
- <button onclick="showPage('profile',this)">
-  <span>👤</span>Профиль
- </button>
+ <button class="selected" onclick="showPage('home',this)"><span>⌂</span>Главная</button>
+ <button onclick="showPage('upgrades',this)"><span>↗</span>Прокачка</button>
+ <button onclick="showPage('weapons',this)"><span>⚔</span>Арсенал</button>
+ <button onclick="showPage('maps',this)"><span>▦</span>Карты</button>
+ <button onclick="showPage('profile',this)"><span>◈</span>Профиль</button>
 </nav>
 
 <script>
-const tg = window.Telegram?.WebApp;
-if(tg){
- tg.ready();
- tg.expand();
-}
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand()}
+const $=id=>document.getElementById(id);
+const get=(k,d=0)=>localStorage.getItem('cs2brain_'+k)??d;
+const set=(k,v)=>localStorage.setItem('cs2brain_'+k,String(v));
+const balance=()=>Number(get('balance',0));
+const xp=()=>Number(get('xp',0));
+const level=()=>Math.floor(xp()/100)+1;
+const levelXP=()=>xp()%100;
+const energyMax=()=>1000+Number(get('energyLevel',0))*250;
+const energy=()=>Math.min(energyMax(),Number(get('energy',1000)));
+const names={lekha:'ЛЁХА',kostya:'КОСТЯ'};
+const quotes={
+ lekha:'«Брат, погнали! Сейчас наведём тут шороху!»',
+ kostya:'«Сохраняй концентрацию. Победа начинается с плана.»'
+};
 
-const savedNickname = localStorage.getItem('cs2brain_nickname');
+const weapons=[
+ {id:'pistol',name:'Стартовый пистолет',price:0,level:1,tap:0,passive:0,desc:'Твоё первое оружие.'},
+ {id:'smg',name:'ПП «Шквал»',price:500,level:2,tap:2,passive:2,desc:'+2 BP за тап и +2 BP/час.'},
+ {id:'rifle',name:'Штурмовая винтовка',price:2500,level:4,tap:5,passive:8,desc:'+5 BP за тап и +8 BP/час.'},
+ {id:'ak',name:'Тактическая винтовка',price:8000,level:7,tap:12,passive:20,desc:'+12 BP за тап и +20 BP/час.'},
+ {id:'sniper',name:'Снайперская винтовка',price:20000,level:10,tap:25,passive:45,desc:'+25 BP за тап и +45 BP/час.'},
+ {id:'elite',name:'Элитный комплект',price:60000,level:15,tap:60,passive:100,desc:'+60 BP за тап и +100 BP/час.'}
+];
+const upgrades=[
+ {id:'tapLevel',name:'Сила нажатия',desc:'Увеличивает BP за каждое нажатие.',base:100,max:30},
+ {id:'energyLevel',name:'Запас энергии',desc:'Добавляет 250 к максимальной энергии.',base:150,max:20},
+ {id:'passiveLevel',name:'Тактический доход',desc:'Добавляет 5 BP пассивного дохода в час.',base:250,max:30}
+];
+const maps=[
+ {id:'mirage',name:'Mirage',level:1,icon:'🏜️',desc:'Пустынная операция. Твоя первая территория.'},
+ {id:'dust2',name:'Dust2',level:3,icon:'🌵',desc:'Классическая карта. Контролируй центр.'},
+ {id:'inferno',name:'Inferno',level:5,icon:'🔥',desc:'Узкие улицы и опасные позиции.'},
+ {id:'nuke',name:'Nuke',level:8,icon:'☢️',desc:'Промышленный комплекс.'},
+ {id:'ancient',name:'Ancient',level:12,icon:'🏛️',desc:'Древние руины и сложные маршруты.'},
+ {id:'anubis',name:'Anubis',level:15,icon:'🐍',desc:'Финальная территория кампании.'}
+];
+function weapon(){return weapons.find(w=>w.id===get('weapon','pistol'))||weapons[0]}
+function tapPower(){return 1+Number(get('tapLevel',0))*2+weapon().tap}
+function passiveIncome(){return Number(get('passiveLevel',0))*5+weapon().passive}
+function addBP(v){set('balance',balance()+v)}
+function addXP(v){set('xp',xp()+v)}
+function addReward(bp,experience){addBP(bp);addXP(experience);updateUI()}
+function spend(v){if(balance()<v)return false;set('balance',balance()-v);return true}
 
-function showPage(page,button){
- document.querySelectorAll('.page').forEach(p=>{
-  p.classList.remove('active');
- });
- document.getElementById(page).classList.add('active');
-
+function showPage(id,button){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ $(id).classList.add('active');
  if(button){
-  document.querySelectorAll('.nav button').forEach(b=>{
-   b.classList.remove('selected');
-  });
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('selected'));
   button.classList.add('selected');
  }
+ window.scrollTo(0,0);updateUI();
 }
-
-function updateProfile(){
- const nickname = localStorage.getItem('cs2brain_nickname') || 'Игрок CS2';
- document.getElementById('homeName').textContent=nickname;
- document.getElementById('profileName').textContent=nickname;
+function updateUI(){
+ const f=get('character','');
+ $('balance').innerHTML=balance()+' <span>BP</span>';
+ $('levelLabel').textContent='УРОВЕНЬ '+level();
+ $('homeLevel').textContent=level();
+ $('homeXP').style.width=levelXP()+'%';
+ $('xpText').textContent=levelXP()+' / 100 XP';
+ $('passiveText').textContent=passiveIncome()+' BP/час';
+ $('energyText').textContent='⚡ '+energy()+' / '+energyMax()+' энергии';
+ $('tapPower').textContent='+'+tapPower()+' BP за нажатие';
+ $('tapTitle').textContent=(names[f]||'ТВОЙ БОЕЦ')+' НА БАЗЕ';
+ $('homeWeapon').textContent=weapon().name;
+ $('homeName').textContent=get('nickname','Игрок CS2');
+ $('homeCharacter').textContent=names[f]||'Боец не выбран';
+ $('homeAvatar').textContent=f==='lekha'?'Л':f==='kostya'?'К':'CS2';
+ $('fighterName').textContent=names[f]||'Боец не выбран';
+ $('fighterQuote').textContent=quotes[f]||'Выбери своего бойца.';
+ $('fighterXP').style.width=levelXP()+'%';
+ $('fighterXPText').textContent=xp()+' XP • '+levelXP()+'/100 до следующего уровня';
+ $('fighterLevel').textContent=level();
+ $('fighterBP').textContent=balance();
+ $('fighterWins').textContent=get('wins',0);
+ $('fighterTaps').textContent=get('taps',0);
+ $('upgradeBalance').textContent=balance()+' BP';
+ $('profileName').textContent=get('nickname','Игрок');
+ $('profileBalance').textContent=balance()+' BP';
+ $('profileLevel').textContent=level();
+ $('profileWeapon').textContent=weapon().name;
+ $('profileMaps').textContent=maps.filter(m=>level()>=m.level).length;
+ $('profileWins').textContent=get('wins',0);
+ $('profileTestStatus').textContent=get('iq_completed')?'Пройдено: '+get('iq_score')+'/5':'Не пройден';
+ const claimed=get('daily','')===new Date().toDateString();
+ $('dailyButton').textContent=claimed?'НАГРАДА УЖЕ ПОЛУЧЕНА':'ЗАБРАТЬ +100 BP';
+ $('dailyButton').disabled=claimed;
+ $('dailyButton').style.opacity=claimed?'.5':'1';
+ renderUpgrades();renderWeapons();renderMaps();
 }
-
 function register(){
- const input=document.getElementById('nicknameInput');
- const nickname=input.value.trim();
+ const n=$('nicknameInput').value.trim();
+ if(!n){alert('Введи никнейм');return}
+ set('nickname',n);showPage(get('character','')?'home':'pick');
+}
+function chooseFighter(f){set('character',f);showPage('home')}
+function tapEarn(){
+ if(energy()<1){alert('Энергия закончилась. Подожди восстановления!');return}
+ set('energy',energy()-1);
+ addBP(tapPower());addXP(1);
+ set('taps',Number(get('taps',0))+1);
+ updateUI();
+}
+function claimDaily(){
+ if(get('daily','')===new Date().toDateString())return;
+ addReward(100,10);set('daily',new Date().toDateString());updateUI();
+}
+function renderUpgrades(){
+ $('upgradeList').innerHTML='';
+ upgrades.forEach(u=>{
+  const lv=Number(get(u.id,0)),price=Math.floor(u.base*Math.pow(1.65,lv));
+  const div=document.createElement('div');div.className='item';
+  div.innerHTML='<div class="item-head"><strong>'+u.name+'</strong><span class="price">'+(lv>=u.max?'MAX':price+' BP')+'</span></div><div class="desc">'+u.desc+'</div><span class="tag-small">Уровень '+lv+'/'+u.max+'</span><button class="primary">'+(lv>=u.max?'МАКСИМУМ':'УЛУЧШИТЬ')+'</button>';
+  const b=div.querySelector('button');
+  if(lv>=u.max||balance()<price){b.disabled=true;b.style.opacity='.45'}
+  else b.onclick=()=>{
+   if(!spend(price))return;
+   set(u.id,lv+1);updateUI();
+  };
+  $('upgradeList').appendChild(div);
+ });
+}
+function renderWeapons(){
+ $('weaponList').innerHTML='';
+ weapons.forEach(w=>{
+  const owned=get('owned_'+w.id,w.id==='pistol'?'yes':'no')==='yes';
+  const equipped=weapon().id===w.id;
+  const div=document.createElement('div');div.className='item';
+  div.innerHTML='<div class="item-head"><strong>'+w.name+'</strong><span class="price">'+(owned?'КУПЛЕНО':w.price+' BP')+'</span></div><div class="desc">'+w.desc+'</div><span class="tag-small">Требуется уровень '+w.level+'</span><button class="primary">'+(equipped?'ЭКИПИРОВАНО':owned?'ЭКИПИРОВАТЬ':'КУПИТЬ')+'</button>';
+  const b=div.querySelector('button');
+  if(equipped){b.disabled=true;b.style.opacity='.45'}
+  else b.onclick=()=>{
+   if(level()<w.level){alert('Нужен уровень '+w.level);return}
+   if(!owned){
+    if(!spend(w.price)){alert('Недостаточно BP');return}
+    set('owned_'+w.id,'yes');
+   }
+   set('weapon',w.id);updateUI();
+  };
+  $('weaponList').appendChild(div);
+ });
+}
+function renderMaps(){
+ $('mapList').innerHTML='';
+ maps.forEach(m=>{
+  const unlocked=level()>=m.level;
+  const div=document.createElement('div');div.className='item '+(!unlocked?'locked':'');
+  div.innerHTML='<div class="map-art">'+m.icon+'</div><div class="item-head"><strong>'+m.name+'</strong><span class="price">'+(unlocked?'ОТКРЫТА':'УРОВЕНЬ '+m.level)+'</span></div><div class="desc">'+m.desc+'</div><button class="'+(unlocked?'primary':'secondary')+'" '+(!unlocked?'disabled':'')+'>'+(unlocked?'ВЫБРАТЬ КАРТУ':'ЗАБЛОКИРОВАНО')+'</button>';
+  div.querySelector('button').onclick=()=>{
+   set('selectedMap',m.id);
+   $('mapMissionTitle').textContent=m.name+': контроль точки';
+   $('mapMissionDesc').textContent=m.desc;
+   alert('Выбрана карта '+m.name);
+   showPage('tasks');
+  };
+  $('mapList').appendChild(div);
+ });
+}
+function playMapMission(){
+ const map=maps.find(m=>m.id===get('selectedMap','mirage'))||maps[0];
+ if(level()<map.level){alert('Сначала открой эту карту!');return}
+ const key='mapmission_'+map.id;
+ if(get(key,'')===new Date().toDateString()){alert('Задание на этой карте уже выполнено сегодня.');return}
+ const answer=prompt('РАЗВЕДДАННЫЕ: '+map.name+'\n\nВыбери правильный маршрут:\n1 — Через центр\n2 — Через длинный проход\n3 — Через короткий фланг\n\nВведи номер. Правильный ответ: 2');
+ if(answer===null)return;
+ if(answer.trim()==='2'){
+  set(key,new Date().toDateString());addReward(100+level()*10,30);
+  alert('Операция выполнена! Награда начислена.');
+ }else alert('Маршрут оказался опасным. Попробуй снова.');
+ updateUI();
+}
 
- if(!nickname){
-  alert('Введи свой никнейм!');
-  return;
+/* ENERGY AND PASSIVE INCOME */
+function restoreEnergy(){
+ const now=Date.now(),last=Number(get('energyTime',now));
+ const elapsed=Math.max(0,Math.floor((now-last)/1000));
+ const restored=Math.min(energyMax()-energy(),elapsed);
+ if(restored>0)set('energy',energy()+restored);
+ set('energyTime',now);
+}
+function offlineIncome(){
+ const now=Date.now(),last=Number(get('lastSeen',now));
+ const hours=Math.min(3,Math.max(0,(now-last)/3600000));
+ const earned=Math.floor(hours*passiveIncome());
+ if(earned>0){
+  addBP(earned);
+  setTimeout(()=>alert('Пока тебя не было, база заработала '+earned+' BP!'),500);
  }
+ set('lastSeen',now);
+}
+restoreEnergy();offlineIncome();
+setInterval(()=>{
+ const now=Date.now(),last=Number(get('energyTime',now));
+ const elapsed=Math.floor((now-last)/1000);
+ if(elapsed>0){
+  set('energy',Math.min(energyMax(),energy()+elapsed));
+  set('energyTime',now);
+  updateUI();
+ }
+},1000);
+setInterval(()=>{
+ const now=Date.now(),last=Number(get('passiveTime',now));
+ const hours=Math.min(3,(now-last)/3600000);
+ const earned=Math.floor(hours*passiveIncome());
+ if(earned>0){addBP(earned);set('passiveTime',now);updateUI()}
+},60000);
+if(!get('passiveTime',''))set('passiveTime',Date.now());
 
- localStorage.setItem('cs2brain_nickname',nickname);
- updateProfile();
- showPage('home');
+/* IQ TEST — ORIGINAL QUESTIONS AND REWARDS */
+const questions=[
+ {q:'Сколько раундов максимум проходит в основное время соревновательного матча?',a:['24','30','26','20'],c:0,e:'В основное время играют до 24 раундов — по 12 за каждую сторону.'},
+ {q:'Сколько секунд длится таймер взрыва установленной бомбы?',a:['35 секунд','40 секунд','45 секунд','50 секунд'],c:1,e:'В стандартном соревновательном режиме таймер бомбы — 40 секунд.'},
+ {q:'За сколько секунд игрок с набором сапёра обезвреживает бомбу?',a:['10 секунд','7 секунд','5 секунд','3 секунды'],c:2,e:'С набором сапёра требуется 5 секунд. Без него — 10.'},
+ {q:'Сколько денег получает игрок в начале стандартного соревновательного матча?',a:['$500','$800','$1000','$1500'],c:1,e:'Стартовая сумма в стандартном соревновательном режиме — $800.'},
+ {q:'Что должны сделать спецназовцы после установки бомбы?',a:['Убежать','Сохранить оружие','Обезвредить бомбу','Дождаться следующего раунда'],c:2,e:'Задача CT — обезвредить бомбу до взрыва.'}
+];
+let qi=0,score=0,chosen=null;
+function startTest(){
+ if(get('iq_completed')){
+  showResult(Number(get('iq_score')),0,true);return;
+ }
+ qi=0;score=0;showPage('iqtest');renderQ();
+}
+function renderQ(){
+ chosen=null;const q=questions[qi];
+ $('questionCounter').textContent='ВОПРОС '+(qi+1)+' ИЗ 5';
+ $('progressFill').style.width=((qi+1)/5*100)+'%';
+ $('questionNumber').textContent='QUESTION '+String(qi+1).padStart(2,'0');
+ $('questionText').textContent=q.q;$('feedback').innerHTML='';
+ $('nextButton').style.display='none';$('answers').innerHTML='';
+ q.a.forEach((a,i)=>{
+  const b=document.createElement('button');b.className='answer';
+  b.textContent=String.fromCharCode(65+i)+'. '+a;b.onclick=()=>answerQ(i);
+  $('answers').appendChild(b);
+ });
+}
+function answerQ(i){
+ if(chosen!==null)return;chosen=i;
+ const q=questions[qi],ok=i===q.c;if(ok)score++;
+ [...$('answers').children].forEach((b,j)=>{
+  b.disabled=true;
+  if(j===q.c)b.classList.add('correct');
+  else if(j===i)b.classList.add('wrong');
+ });
+ $('feedback').className='feedback '+(ok?'good':'bad');
+ $('feedback').textContent=(ok?'✓ Верно! ':'✕ Неверно. ')+q.e;
+ $('nextButton').style.display='block';
+ $('nextButton').textContent=qi===4?'ЗАВЕРШИТЬ':'СЛЕДУЮЩИЙ ВОПРОС →';
+}
+function nextQuestion(){
+ if(chosen===null)return;
+ if(qi<4){qi++;renderQ()}else finishTest();
+}
+function finishTest(){
+ const reward=score*100;
+ set('iq_completed','true');set('iq_score',score);set('iq_reward',reward);
+ addReward(reward,score*20);showResult(score,reward,false);
+}
+function showResult(s,r,previous){
+ const ranks=['БОТ','НОВИЧОК','ТАКТИК','ТАКТИК','СТРАТЕГ','CS2 BRAIN'];
+ $('resultScore').textContent=s+'/5';$('resultRank').textContent=ranks[s];
+ $('resultCaption').textContent=s===5?'Идеально. Ты настоящий стратег.':s>=3?'Хороший результат. Есть потенциал!':'Тебе предстоит ещё многому научиться.';
+ $('resultReward').textContent='+'+r+' BP';
+ $('rewardNote').textContent=previous?'Награда за это испытание уже получена.':'XP за правильные ответы также начислены.';
+ $('characterMessage').textContent=quotes[get('character','')]||'Отличная работа!';
+ showPage('result');
 }
 
-if(savedNickname){
- updateProfile();
-}else{
- showPage('register');
+/* OPERATION: LAST CHANCE */
+let missionTimer=null,timeLeft=90,stage=0,mistakes=0,sequence=[],seqIndex=0,wireCorrect=0,siteCorrect='A',missionActive=false;
+function stopTimer(){if(missionTimer){clearInterval(missionTimer);missionTimer=null}}
+function startOperation(){
+ stopTimer();timeLeft=90;stage=0;mistakes=0;missionActive=true;
+ $('missionStatus').textContent='Три этапа • До трёх ошибок';
+ showPage('operation');renderStage();
+ missionTimer=setInterval(()=>{
+  if(!missionActive)return;
+  timeLeft--;$('timer').textContent=timeLeft;
+  $('timerFill').style.width=Math.max(0,timeLeft/90*100)+'%';
+  if(timeLeft<=0)endMission(false,'Время вышло. Бомба взорвалась.');
+ },1000);
 }
+function penalize(){
+ mistakes++;timeLeft=Math.max(0,timeLeft-8);
+ if(mistakes>=3){endMission(false,'Слишком много ошибок. Команда отступает.');return true}
+ return false;
+}
+function renderStage(){
+ if(!missionActive)return;
+ $('timer').textContent=timeLeft;
+ $('missionContent').innerHTML='';
+ if(stage===0)renderSite();
+ if(stage===1)renderMemory();
+ if(stage===2)renderWires();
+ $('missionStatus').textContent='ЭТАП '+(stage+1)+' ИЗ 3 • ОШИБКИ: '+mistakes+'/3';
+}
+function cardContent(label,title,description){
+ $('missionContent').innerHTML='<div class="stage-label">'+label+'</div><div class="stage-title">'+title+'</div><div class="intel">'+description+'</div>';
+}
+function addChoice(text,fn){
+ const b=document.createElement('button');b.className='choice';b.textContent=text;b.onclick=fn;
+ $('missionContent').appendChild(b);
+}
+function renderSite(){
+ siteCorrect=['A','B','C'][Math.floor(Math.random()*3)];
+ cardContent('ЭТАП 01 // РАЗВЕДКА','НАЙДИ ТОЧКУ','РАДИОПЕРЕХВАТ: «Цель находится на точке '+siteCorrect+'. Выбери правильную позицию.»');
+ ['A','B','C'].forEach(s=>addChoice('ТОЧКА '+s,()=>{
+  if(s===siteCorrect){stage++;renderStage()}
+  else if(!penalize())renderStage();
+ }));
+}
+function renderMemory(){
+ sequence=Array.from({length:4},()=>Math.floor(Math.random()*4));seqIndex=0;
+ cardContent('ЭТАП 02 // ПАМЯТЬ','КОД ДОСТУПА','Запомни последовательность сигналов. Через несколько секунд повтори её.');
+ const display=document.createElement('div');display.className='intel';display.style.textAlign='center';display.style.fontSize='26px';
+ display.textContent=sequence.map(n=>['▲','●','◆','■'][n]).join('   ');
+ $('missionContent').appendChild(display);
+ const grid=document.createElement('div');grid.className='memory-grid';
+ ['▲','●','◆','■'].forEach((symbol,i)=>{
+  const b=document.createElement('button');b.className='memory-button';b.textContent=symbol;
+  b.onclick=()=>memoryTap(i,b);grid.appendChild(b);
+ });
+ $('missionContent').appendChild(grid);
+ const hint=document.createElement('div');hint.className='small';hint.style.marginTop='12px';hint.id='memoryHint';hint.textContent='Запоминай...';
+ $('missionContent').appendChild(hint);
+ [...grid.children].forEach(b=>b.disabled=true);
+ setTimeout(()=>{
+  if(!missionActive||stage!==1)return;
+  display.textContent='?   ?   ?   ?';hint.textContent='Теперь повтори последовательность!';
+  [...grid.children].forEach(b=>b.disabled=false);
+ },2500);
+}
+function memoryTap(i,b){
+ if(!missionActive||stage!==1)return;
+ if(sequence[seqIndex]===i){
+  b.style.background='#24543d';seqIndex++;
+  $('memoryHint').textContent='Верно: '+seqIndex+'/4';
+  if(seqIndex===4){stage++;renderStage()}
+ }else if(!penalize())renderMemory();
+}
+function renderWires(){
+ wireCorrect=Math.floor(Math.random()*4);
+ const colors=['КРАСНЫЙ','СИНИЙ','ЖЁЛТЫЙ','ЗЕЛЁНЫЙ'];
+ const classes=['red','bluewire','yellow','green'];
+ cardContent('ЭТАП 03 // ОБЕЗВРЕЖИВАНИЕ','ВЫБЕРИ ПРОВОД','КОСТЯ: «В инструкции указано: перережь '+colors[wireCorrect]+' провод. Не ошибись.»');
+ colors.forEach((name,i)=>{
+  const b=document.createElement('button');b.className='choice wire';
+  const line=document.createElement('div');line.className='wire-line '+classes[i];
+  const label=document.createElement('span');label.textContent=name;
+  b.appendChild(line);b.appendChild(label);
+  b.onclick=()=>{
+   if(i===wireCorrect)endMission(true,'Бомба обезврежена! Команда выполнила задачу.');
+   else if(!penalize())renderWires();
+  };
+  $('missionContent').appendChild(b);
+ });
+}
+function endMission(won,message){
+ if(!missionActive)return;
+ missionActive=false;stopTimer();
+ let reward=0,experience=0;
+ if(won){
+  set('wins',Number(get('wins',0))+1);
+  if(get('mission_day')!==new Date().toDateString()){
+   reward=150;experience=80;set('mission_day',new Date().toDateString());
+   addReward(reward,experience);
+  }
+ }
+ $('missionResultTitle').textContent=won?'ОПЕРАЦИЯ ВЫПОЛНЕНА':'МИССИЯ ПРОВАЛЕНА';
+ $('missionResultTitle').style.color=won?'#ffad49':'#ff655f';
+ $('missionResultText').textContent=message+' '+(quotes[get('character','')]||'');
+ $('missionReward').textContent=won?(reward?'+'+reward+' BP • +'+experience+' XP':'Тренировка завершена • ежедневная награда уже получена'):'Награда не получена';
+ updateUI();showPage('missionResult');
+}
+function leaveOperation(){
+ if(missionActive){
+  if(confirm('Покинуть операцию? Прогресс будет потерян.')){
+   missionActive=false;stopTimer();showPage('home');
+  }
+ }else showPage('home');
+}
+
+/* INITIAL DATA — OLD PLAYER PROGRESS IS KEPT */
+if(get('balance',null)===null)set('balance',0);
+if(get('xp',null)===null)set('xp',0);
+if(get('energy',null)===null)set('energy',1000);
+if(get('energyTime',null)===null)set('energyTime',Date.now());
+if(get('lastSeen',null)===null)set('lastSeen',Date.now());
+if(get('passiveTime',null)===null)set('passiveTime',Date.now());
+if(get('owned_pistol',null)===null)set('owned_pistol','yes');
+if(get('weapon',null)===null)set('weapon','pistol');
+if(get('selectedMap',null)===null)set('selectedMap','mirage');
+
+updateUI();
+if(!get('nickname',''))showPage('register');
+else if(!get('character',''))showPage('pick');
+else showPage('home');
 </script>
 </body>
 </html>
