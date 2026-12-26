@@ -3,88 +3,268 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#090b12">
 <title>CS2 BRAIN</title>
+
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090b12;color:white;font-family:Arial,sans-serif;padding:20px}
+body{
+ margin:0;background:#090b12;color:#fff;
+ font-family:Arial,sans-serif;
+ padding:20px 16px 100px;
+}
+button{font-family:inherit;cursor:pointer}
 .app{max-width:480px;margin:auto}
-header{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:900}
-.logo span{color:#ff922e}
-.points{background:#202433;padding:12px;border-radius:14px}
-.hero{margin-top:25px;padding:23px;border-radius:23px;background:linear-gradient(135deg,#252b3b,#111522);border:1px solid #343b50}
-h1{font-size:29px;margin:0 0 10px}
-p{color:#aab1c3;line-height:1.5}
-.characters{display:flex;gap:12px;margin-top:20px}
-.character{flex:1;text-align:center;padding:18px 5px;border-radius:18px;background:#1a2030;font-weight:bold}
-.face{font-size:48px;margin-bottom:8px}
-.orange{color:#ff922e}
-.blue{color:#55a5ff}
-.section{margin-top:25px}
-.section h2{font-size:19px}
-.card{background:#191f2e;border:1px solid #30394d;padding:18px;border-radius:17px;margin-top:12px}
-input{width:100%;padding:15px;background:#0d111b;border:1px solid #414b60;border-radius:12px;color:white;font-size:16px;margin:12px 0}
-button{border:0;border-radius:12px;padding:15px;background:#ff922e;color:#111;font-size:16px;font-weight:bold;width:100%;cursor:pointer}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.menu button{background:#191f2e;border:1px solid #30394d;color:white;text-align:left}
-.menu button span{display:block;font-size:25px;margin-bottom:8px}
-.hidden{display:none}
-.small{font-size:12px;color:#818b9d;text-align:center;margin-top:20px}
+.top{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:24px
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}
+.logo span{color:#ff812b}
+.status{
+ color:#67e6a1;font-size:11px;
+ border:1px solid #244c3c;padding:7px 10px;
+ border-radius:20px
+}
+.hero{
+ background:linear-gradient(145deg,#191c2b,#10121c);
+ border:1px solid #292d40;border-radius:22px;
+ padding:20px;overflow:hidden;position:relative;
+}
+.tag{
+ color:#ff9b50;font-size:11px;font-weight:bold;
+ letter-spacing:2px
+}
+h1{font-size:30px;line-height:1.12;margin:12px 0}
+h1 span{color:#ff812b}
+.subtitle{font-size:13px;color:#9298aa;line-height:1.5}
+.characters{
+ width:100%;margin:16px auto 0;
+ display:block;object-fit:contain;
+ max-height:245px;
+}
+.balance{
+ margin-top:17px;padding:20px;
+ border-radius:20px;
+ background:linear-gradient(110deg,#20263a,#171b29);
+ border:1px solid #303952;
+}
+.balance-label{font-size:12px;color:#a6aec2}
+.balance-number{
+ font-size:35px;font-weight:900;margin-top:8px;
+}
+.balance-number span{color:#ff9b36;font-size:20px}
+.balance-bottom{
+ display:flex;justify-content:space-between;
+ margin-top:12px;color:#737e96;font-size:11px
+}
+.section-title{
+ font-size:18px;font-weight:800;margin:25px 0 13px
+}
+.grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:11px
+}
+.tile{
+ background:#151927;border:1px solid #292f43;
+ border-radius:17px;padding:17px 13px;
+ min-height:112px;text-align:left;color:white;
+}
+.tile:active,.nav button:active{transform:scale(.97)}
+.tile-icon{font-size:25px;margin-bottom:12px}
+.tile-name{font-weight:bold;font-size:14px}
+.tile-desc{font-size:11px;color:#8992a8;margin-top:5px}
+.profile{
+ background:#151927;border:1px solid #292f43;
+ border-radius:18px;padding:18px;margin-top:22px
+}
+.profile-head{display:flex;align-items:center;gap:13px}
+.avatar{
+ width:47px;height:47px;border-radius:15px;
+ background:#272d40;display:grid;place-items:center;
+ font-size:23px
+}
+.profile-name{font-weight:bold;font-size:16px}
+.profile-id{color:#8992a8;font-size:11px;margin-top:5px}
+.page{display:none}
+.page.active{display:block}
+.back{
+ border:0;background:#20263a;color:white;
+ padding:10px 15px;border-radius:12px;margin-bottom:20px
+}
+.page h2{font-size:25px;margin:5px 0 18px}
+.item{
+ background:#151927;border:1px solid #292f43;
+ padding:17px;border-radius:15px;margin-bottom:10px
+}
+.item-title{font-weight:bold}
+.item-desc{font-size:12px;color:#929bb0;margin-top:7px}
+.primary{
+ border:0;background:linear-gradient(100deg,#ff812b,#ffae48);
+ color:#16100b;font-weight:900;padding:13px 18px;
+ border-radius:12px;width:100%;margin-top:13px
+}
+.input{
+ width:100%;padding:15px;border-radius:12px;
+ background:#0d101a;border:1px solid #343b51;
+ color:white;font-size:15px;margin-top:15px
+}
+.nav{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#10131e;border-top:1px solid #272d40;
+ display:flex;justify-content:center;gap:0;
+ padding:10px 4px calc(10px + env(safe-area-inset-bottom));
+ z-index:10
+}
+.nav button{
+ flex:1;max-width:115px;border:0;background:none;
+ color:#929bb0;font-size:10px;padding:5px 2px
+}
+.nav button span{display:block;font-size:20px;margin-bottom:4px}
+.nav button.selected{color:#ff9b43}
+.small{color:#8992a8;font-size:12px;line-height:1.5}
 </style>
 </head>
+
 <body>
 <div class="app">
-<header>
+
+<header class="top">
  <div class="logo">CS2 <span>BRAIN</span></div>
- <div class="points">🧠 <b id="balance">0</b> BP</div>
+ <div class="status">● ONLINE</div>
 </header>
 
-<div class="hero">
- <h1>Добро пожаловать!</h1>
- <p id="welcome">Твоя территория CS2. Выполняй задания, зарабатывай BRAIN POINTS и становись легендой!</p>
- <div class="characters">
-  <div class="character orange">
-   <div class="face">😎</div>ЛЁХА
+<main id="home" class="page active">
+
+ <section class="hero">
+  <div class="tag">YOUR CS2 UNIVERSE</div>
+  <h1>ПРОКАЧАЙ<br>СВОЙ <span>МОЗГ.</span></h1>
+  <div class="subtitle">
+   Выполняй задания, зарабатывай очки<br>
+   и становись легендой CS2.
   </div>
-  <div class="character blue">
-   <div class="face">🧠</div>КОСТЯ
+
+  <img class="characters"
+   src="https://raw.githubusercontent.com/minetprivet2007-dot/cs2-brain/main/A5B7A42C-BC82-48EA-8E1B-988CA8C9C42C.png"
+   alt="Лёха и Костя"
+   onerror="this.style.display='none'">
+ </section>
+
+ <section class="balance">
+  <div class="balance-label">ТВОЙ БАЛАНС</div>
+  <div class="balance-number" id="balance">0 <span>BP</span></div>
+  <div class="balance-bottom">
+   <span>BRAIN POINTS</span>
+   <span>CS2 BRAIN</span>
   </div>
+ </section>
+
+ <div class="section-title">Игровая территория</div>
+
+ <div class="grid">
+  <button class="tile" onclick="showPage('tasks')">
+   <div class="tile-icon">🎯</div>
+   <div class="tile-name">Задания</div>
+   <div class="tile-desc">Зарабатывай BP</div>
+  </button>
+
+  <button class="tile" onclick="showPage('shop')">
+   <div class="tile-icon">🛒</div>
+   <div class="tile-name">Магазин</div>
+   <div class="tile-desc">Забирай награды</div>
+  </button>
+
+  <button class="tile" onclick="showPage('rating')">
+   <div class="tile-icon">🏆</div>
+   <div class="tile-name">Рейтинг</div>
+   <div class="tile-desc">Стань первым</div>
+  </button>
+
+  <button class="tile" onclick="showPage('profile')">
+   <div class="tile-icon">👤</div>
+   <div class="tile-name">Профиль</div>
+   <div class="tile-desc">Твоя статистика</div>
+  </button>
  </div>
+
+ <section class="profile">
+  <div class="profile-head">
+   <div class="avatar">🧠</div>
+   <div>
+    <div class="profile-name" id="homeName">Игрок CS2</div>
+    <div class="profile-id">Участник CS2 BRAIN</div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<section id="tasks" class="page">
+ <button class="back" onclick="showPage('home')">← Назад</button>
+ <h2>🎯 Задания</h2>
+ <div class="item">
+  <div class="item-title">Добро пожаловать!</div>
+  <div class="item-desc">Здесь будут ежедневные задания и награды.</div>
+ </div>
+ <p class="small">Скоро здесь появятся первые миссии CS2 BRAIN.</p>
+</section>
+
+<section id="shop" class="page">
+ <button class="back" onclick="showPage('home')">← Назад</button>
+ <h2>🛒 Магазин</h2>
+ <div class="item">
+  <div class="item-title">Магазин наград</div>
+  <div class="item-desc">Здесь можно будет обменивать BRAIN POINTS на цифровые товары и привилегии.</div>
+ </div>
+</section>
+
+<section id="rating" class="page">
+ <button class="back" onclick="showPage('home')">← Назад</button>
+ <h2>🏆 Рейтинг игроков</h2>
+ <div class="item">
+  <div class="item-title">Таблица лидеров</div>
+  <div class="item-desc">Скоро здесь появятся лучшие игроки.</div>
+ </div>
+</section>
+
+<section id="profile" class="page">
+ <button class="back" onclick="showPage('home')">← Назад</button>
+ <h2>👤 Мой профиль</h2>
+ <div class="item">
+  <div class="item-title" id="profileName">Игрок CS2</div>
+  <div class="item-desc">Твой аккаунт CS2 BRAIN</div>
+ </div>
+ <div class="item">
+  <div class="item-title">BRAIN POINTS</div>
+  <div class="balance-number" id="profileBalance">0 <span>BP</span></div>
+ </div>
+</section>
+
+<section id="register" class="page">
+ <h2>Добро пожаловать!</h2>
+ <p class="small">Придумай игровой никнейм для CS2 BRAIN.</p>
+ <input id="nicknameInput" class="input"
+  maxlength="20" placeholder="Твой никнейм">
+ <button class="primary" onclick="register()">ВОЙТИ В ИГРУ</button>
+</section>
+
 </div>
 
-<div id="registration" class="section">
- <h2>🎮 СОЗДАНИЕ ПРОФИЛЯ</h2>
- <div class="card">
-  <p>Придумай игровой никнейм, под которым тебя будут видеть другие игроки.</p>
-  <input id="nickname" maxlength="20" placeholder="Твой игровой никнейм">
-  <button onclick="register()">СОЗДАТЬ ПРОФИЛЬ</button>
- </div>
-</div>
-
-<div id="profile" class="section hidden">
- <h2>👤 ТВОЙ ПРОФИЛЬ</h2>
- <div class="card">
-  <p>Игрок</p>
-  <h2 id="playerName">Player</h2>
-  <p id="telegramName"></p>
-  <p>Баланс: <b id="profileBalance">0 BP</b></p>
-  <p>Статус: Новичок</p>
- </div>
-</div>
-
-<div class="section">
- <h2>ТВОЯ ПЛАТФОРМА</h2>
- <div class="menu">
-  <button onclick="showMessage('Задания скоро появятся!')"><span>🎯</span>Задания</button>
-  <button onclick="showMessage('Магазин скоро появится!')"><span>🛒</span>Магазин</button>
-  <button onclick="showMessage('Таблица лидеров скоро появится!')"><span>🏆</span>Рейтинг</button>
-  <button onclick="showProfile()"><span>👤</span>Профиль</button>
- </div>
-</div>
-<div class="small">CS2 BRAIN © 2026</div>
-</div>
+<nav class="nav">
+ <button class="selected" onclick="showPage('home',this)">
+  <span>🏠</span>Главная
+ </button>
+ <button onclick="showPage('tasks',this)">
+  <span>🎯</span>Задания
+ </button>
+ <button onclick="showPage('shop',this)">
+  <span>🛒</span>Магазин
+ </button>
+ <button onclick="showPage('profile',this)">
+  <span>👤</span>Профиль
+ </button>
+</nav>
 
 <script>
 const tg = window.Telegram?.WebApp;
@@ -93,43 +273,46 @@ if(tg){
  tg.expand();
 }
 
-const telegramUser = tg?.initDataUnsafe?.user;
-const telegramName = telegramUser
- ? [telegramUser.first_name,telegramUser.last_name].filter(Boolean).join(" ")
- : "Гость";
+const savedNickname = localStorage.getItem('cs2brain_nickname');
 
-document.getElementById("welcome").textContent =
- "Привет, " + telegramName + "! Добро пожаловать в CS2 BRAIN.";
+function showPage(page,button){
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.remove('active');
+ });
+ document.getElementById(page).classList.add('active');
+
+ if(button){
+  document.querySelectorAll('.nav button').forEach(b=>{
+   b.classList.remove('selected');
+  });
+  button.classList.add('selected');
+ }
+}
+
+function updateProfile(){
+ const nickname = localStorage.getItem('cs2brain_nickname') || 'Игрок CS2';
+ document.getElementById('homeName').textContent=nickname;
+ document.getElementById('profileName').textContent=nickname;
+}
 
 function register(){
- const nickname = document.getElementById("nickname").value.trim();
- if(nickname.length < 3){
-  alert("Никнейм должен содержать минимум 3 символа!");
-  return;
- }
- localStorage.setItem("cs2brain_nickname",nickname);
- showProfile();
-}
+ const input=document.getElementById('nicknameInput');
+ const nickname=input.value.trim();
 
-function showProfile(){
- const nickname = localStorage.getItem("cs2brain_nickname");
  if(!nickname){
-  document.getElementById("registration").classList.remove("hidden");
-  alert("Сначала создай игровой профиль!");
+  alert('Введи свой никнейм!');
   return;
  }
- document.getElementById("registration").classList.add("hidden");
- document.getElementById("profile").classList.remove("hidden");
- document.getElementById("playerName").textContent = nickname;
- document.getElementById("telegramName").textContent = "Telegram: " + telegramName;
+
+ localStorage.setItem('cs2brain_nickname',nickname);
+ updateProfile();
+ showPage('home');
 }
 
-function showMessage(message){
- alert(message);
-}
-
-if(localStorage.getItem("cs2brain_nickname")){
- showProfile();
+if(savedNickname){
+ updateProfile();
+}else{
+ showPage('register');
 }
 </script>
 </body>
