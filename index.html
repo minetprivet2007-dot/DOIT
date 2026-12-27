@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#090d0b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -923,6 +923,235 @@ body.personal-mode .send-btn svg{width:19px;height:19px}
 body.personal-mode .compose-note{font-size:8px;letter-spacing:1.3px;margin-top:7px}
 @media(max-width:600px){body.personal-mode .chat-top{padding:0 8px}body.personal-mode .top-actions{left:8px;right:8px}body.personal-mode .chat-identity{transform:translateX(0)}body.personal-mode .icon-btn{width:34px;height:34px;min-width:34px}body.personal-mode .chat-compose{padding-left:8px;padding-right:8px}body.personal-mode .compose-row{gap:3px;padding:5px}body.personal-mode .compose-tool{width:31px;min-width:31px;flex-basis:31px}body.personal-mode .send-btn{width:36px;height:36px;min-width:36px;min-height:36px;flex-basis:36px}}
 @media(max-width:370px){body.personal-mode .chat-identity strong{font-size:11px}body.personal-mode .chat-identity small{font-size:7px}body.personal-mode .mini-robot{width:30px;height:30px;flex-basis:30px}body.personal-mode #messageInput{font-size:14px}}
+
+
+
+/* =========================================================
+   DOIT — iPHONE FINAL ALIGNMENT + LOCKED APP VIEWPORT
+   iPhone touch devices only; iPad and desktop retain their layout.
+   ========================================================= */
+@media only screen and (max-width:699px) and (hover:none) and (pointer:coarse){
+  /* The document itself must not pan or rubber-band. */
+  html:has(body.personal-mode){
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    overscroll-behavior:none;
+  }
+
+  body.personal-mode{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:var(--app-height,100dvh);
+    min-height:0;
+    margin:0;
+    padding:0;
+    overflow:hidden;
+    overscroll-behavior:none;
+    touch-action:pan-y;
+  }
+
+  /* Fixed app frame: safe area is applied once, not duplicated. */
+  body.personal-mode .app{
+    position:fixed;
+    inset:0;
+    width:100%;
+    max-width:none;
+    height:var(--app-height,100dvh);
+    min-height:0;
+    margin:0;
+    padding:calc(var(--safe-top) + 10px) 0 var(--safe-bottom);
+    box-sizing:border-box;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    overscroll-behavior:none;
+  }
+
+  body.personal-mode #personal.screen.active{
+    position:relative;
+    display:flex;
+    flex:1 1 auto;
+    flex-direction:column;
+    width:100%;
+    height:100%;
+    min-height:0;
+    margin:0;
+    padding:0;
+    overflow:hidden;
+    overscroll-behavior:none;
+  }
+
+  /* Header and both action buttons share exactly the same center line. */
+  body.personal-mode .chat-top{
+    position:relative;
+    display:flex;
+    flex:0 0 68px;
+    width:100%;
+    height:68px;
+    min-height:68px;
+    margin:0;
+    padding:0 12px;
+    align-items:center;
+    justify-content:center;
+    gap:0;
+    overflow:visible;
+    border-bottom:1px solid #20352a;
+    z-index:5;
+  }
+
+  body.personal-mode .chat-identity{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    width:max-content;
+    max-width:calc(100% - 132px);
+    min-width:0;
+    margin:0;
+    z-index:1;
+    pointer-events:none;
+  }
+
+  body.personal-mode .mini-robot{
+    width:34px;
+    height:34px;
+    min-width:34px;
+    flex:0 0 34px;
+  }
+
+  body.personal-mode .chat-identity strong{
+    display:block;
+    font-size:12px;
+    line-height:1.2;
+    white-space:nowrap;
+  }
+
+  body.personal-mode .chat-identity small{
+    display:block;
+    font-size:7px;
+    line-height:1.2;
+    letter-spacing:1px;
+    white-space:nowrap;
+  }
+
+  body.personal-mode .top-actions{
+    position:absolute;
+    inset:0 12px;
+    display:flex;
+    height:100%;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin:0;
+    padding:0;
+    pointer-events:none;
+    z-index:2;
+  }
+
+  body.personal-mode .top-actions>*{pointer-events:auto}
+  body.personal-mode .top-spacer{display:none}
+
+  body.personal-mode .icon-btn{
+    display:grid;
+    place-items:center;
+    width:44px;
+    height:44px;
+    min-width:44px;
+    min-height:44px;
+    flex:0 0 44px;
+    margin:0;
+    padding:0;
+    border-radius:14px;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+  }
+
+  body.personal-mode .icon-btn svg{
+    display:block;
+    width:19px;
+    height:19px;
+  }
+
+  body.personal-mode .top-menu-wrap{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:44px;
+    height:44px;
+    min-width:44px;
+    flex:0 0 44px;
+    margin:0;
+  }
+
+  body.personal-mode .quick-menu{
+    top:50px;
+    right:0;
+    max-width:calc(100vw - 24px);
+  }
+
+  /* Only the message history can scroll; the page frame stays still. */
+  body.personal-mode .chat-window{
+    display:flex;
+    flex:1 1 auto;
+    flex-direction:column;
+    width:100%;
+    height:auto;
+    min-height:0;
+    max-height:none;
+    overflow:hidden;
+    overscroll-behavior:none;
+  }
+
+  body.personal-mode .chat-scroll{
+    flex:1 1 auto;
+    min-height:0;
+    overflow-x:hidden;
+    overflow-y:auto;
+    padding:18px 14px;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+    touch-action:pan-y;
+  }
+
+  body.personal-mode .chat-compose{
+    flex:0 0 auto;
+    padding:10px 8px calc(10px + var(--safe-bottom));
+    touch-action:pan-y;
+  }
+
+  body.personal-mode .compose-row,
+  body.personal-mode #messageInput{
+    touch-action:pan-y;
+  }
+
+  body.personal-mode .icon-btn,
+  body.personal-mode .compose-tool,
+  body.personal-mode .send-btn{
+    -webkit-tap-highlight-color:transparent;
+  }
+}
+
+@media only screen and (max-width:370px) and (hover:none) and (pointer:coarse){
+  body.personal-mode .chat-identity{max-width:calc(100% - 116px)}
+  body.personal-mode .chat-identity strong{font-size:11px}
+  body.personal-mode .chat-identity small{font-size:6px;letter-spacing:.8px}
+  body.personal-mode .top-actions{inset-inline:8px}
+  body.personal-mode .icon-btn,
+  body.personal-mode .top-menu-wrap{
+    width:42px;
+    min-width:42px;
+    height:42px;
+    min-height:42px;
+    flex-basis:42px;
+  }
+}
 
 </style>
 </head>
