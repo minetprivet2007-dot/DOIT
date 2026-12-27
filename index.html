@@ -26,7 +26,7 @@ body {
   color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
-button,textarea {font:inherit}
+button,textarea,input,select {font:inherit}
 button {cursor:pointer}
 .app {
   max-width:540px;
@@ -468,31 +468,296 @@ header {
 }
 
 /* BUSINESS */
-.business-info {
-  padding:19px;margin-top:17px;
-  border-radius:18px;border:1px solid #28583a;
+.business-hero {
+  position:relative;
+  overflow:hidden;
+  padding:25px 20px;
+  min-height:250px;
+  border:1px solid #28583a;
+  border-radius:24px;
+  background:
+    radial-gradient(circle at 85% 25%,#214d32 0%,transparent 40%),
+    linear-gradient(145deg,#17271d,#0c120e);
+}
+.business-hero .hero-label {
+  color:var(--green);
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+.business-hero h2 {
+  font-size:31px;
+  line-height:1.12;
+  letter-spacing:-1px;
+  margin:17px 0 10px;
+  max-width:260px;
+}
+.business-hero h2 span {color:var(--green)}
+.business-hero p {
+  color:#aab8ae;
+  font-size:12px;
+  line-height:1.6;
+  max-width:245px;
+  position:relative;
+  z-index:2;
+}
+.business-cube {
+  position:absolute;
+  right:-8px;
+  bottom:5px;
+  width:145px;
+  opacity:.9;
+  filter:drop-shadow(0 0 20px #42f58a45);
+  animation:float 4s ease-in-out infinite;
+  pointer-events:none;
+}
+.business-primary {
+  width:100%;
+  border:0;
+  border-radius:14px;
+  padding:16px;
+  margin-top:18px;
+  background:var(--green);
+  color:#07140b;
+  font-size:13px;
+  font-weight:950;
+  letter-spacing:.3px;
+}
+.business-primary:active {transform:scale(.98)}
+.business-section {margin-top:30px}
+.business-section-title {
+  font-size:21px;
+  letter-spacing:-.5px;
+  margin:0 0 7px;
+}
+.business-section-subtitle {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+  margin:0 0 16px;
+}
+.business-feature-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.business-feature {
+  min-height:145px;
+  padding:16px 13px;
+  border:1px solid var(--border);
+  border-radius:17px;
+  background:linear-gradient(145deg,#17221b,#101611);
+}
+.business-feature-icon {
+  width:37px;
+  height:37px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  background:#193b26;
+  color:var(--green);
+  font-size:19px;
+  margin-bottom:13px;
+}
+.business-feature strong {
+  display:block;
+  font-size:12px;
+  margin-bottom:6px;
+}
+.business-feature p {
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.5;
+  margin:0;
+}
+.business-process {
+  display:grid;
+  gap:10px;
+}
+.business-step {
+  display:flex;
+  align-items:flex-start;
+  gap:13px;
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:15px;
   background:#111914;
 }
-.business-info h3 {margin:0 0 8px;font-size:16px}
-.business-info p {
-  color:var(--muted);font-size:12px;
-  line-height:1.6;margin:0;
+.business-step-number {
+  flex-shrink:0;
+  color:var(--green);
+  font-size:12px;
+  font-weight:950;
+  padding-top:2px;
 }
-.business-list {margin-top:17px;display:grid;gap:10px}
-.business-item {
-  padding:15px;border:1px solid #293c30;
-  border-radius:14px;background:#111914;
-  font-size:12px;color:#bdc9c0;
+.business-step strong {
+  display:block;
+  font-size:13px;
+  margin-bottom:5px;
 }
-.business-item span {
-  display:block;color:var(--green);
-  font-weight:800;margin-bottom:5px;
+.business-step p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.5;
+  margin:0;
+}
+.business-plans {display:grid;gap:12px}
+.business-plan {
+  position:relative;
+  padding:19px;
+  border:1px solid #304537;
+  border-radius:19px;
+  background:linear-gradient(145deg,#17231b,#101611);
+}
+.business-plan.featured {
+  border-color:var(--green);
+  box-shadow:0 0 22px #42f58a12;
+}
+.plan-popular {
+  display:inline-block;
+  color:#07140b;
+  background:var(--green);
+  border-radius:20px;
+  padding:5px 9px;
+  font-size:9px;
+  font-weight:950;
+  letter-spacing:1px;
+  margin-bottom:12px;
+}
+.plan-name {
+  font-size:19px;
+  font-weight:950;
+  letter-spacing:1px;
+}
+.plan-price {
+  font-size:27px;
+  font-weight:950;
+  margin:9px 0;
+  color:var(--green);
+}
+.plan-description {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.5;
+  margin-bottom:15px;
+}
+.plan-includes {
+  display:grid;
+  gap:10px;
+  margin:15px 0;
+}
+.plan-includes div {
+  display:flex;
+  gap:9px;
+  color:#c6d2c9;
+  font-size:11px;
+  line-height:1.4;
+}
+.plan-includes span {color:var(--green)}
+.plan-button {
+  width:100%;
+  padding:13px;
+  border-radius:12px;
+  border:1px solid #34764c;
+  background:#14291c;
+  color:var(--green);
+  font-size:12px;
+  font-weight:900;
+}
+.business-plan.featured .plan-button {
+  background:var(--green);
+  color:#07140b;
+  border-color:var(--green);
+}
+.business-note {
+  color:#718076;
+  font-size:10px;
+  line-height:1.6;
+  margin-top:13px;
+}
+.business-form {
+  display:grid;
+  gap:13px;
+  margin-top:18px;
+}
+.business-field label {
+  display:block;
+  color:#aab8ae;
+  font-size:11px;
+  margin-bottom:7px;
+}
+.business-field input,
+.business-field select,
+.business-field textarea {
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  border:1px solid #304537;
+  outline:none;
+  background:#0c130e;
+  color:var(--text);
+  font-size:13px;
+}
+.business-field textarea {
+  min-height:105px;
+  resize:vertical;
+}
+.business-field input:focus,
+.business-field select:focus,
+.business-field textarea:focus {
+  border-color:var(--green);
+}
+.business-success {
+  display:none;
+  text-align:center;
+  padding:35px 20px;
+  border:1px solid #28583a;
+  border-radius:20px;
+  background:#111914;
+  margin-top:20px;
+}
+.business-success-icon {
+  width:65px;
+  height:65px;
+  display:grid;
+  place-items:center;
+  margin:0 auto 18px;
+  border-radius:50%;
+  color:#07140b;
+  background:var(--green);
+  font-size:30px;
+}
+.business-success h3 {font-size:21px}
+.business-success p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+}
+.business-secondary {
+  width:100%;
+  padding:13px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:#17221b;
+  color:var(--text);
+  font-size:12px;
+  font-weight:800;
+  margin-top:10px;
+}
+.business-legal {
+  color:#718076;
+  font-size:10px;
+  line-height:1.6;
+  text-align:center;
+  margin:25px 5px 10px;
 }
 @media(max-width:380px) {
   .robot-wrap {right:3px;transform:scale(.88)}
   .business-art {right:8px;transform:scale(.9)}
   .card-content {max-width:205px}
   .chat-window {height:calc(100dvh - 300px)}
+  .business-hero h2 {font-size:27px}
+  .business-cube {width:125px;right:-15px}
 }
 </style>
 </head>
@@ -669,47 +934,208 @@ header {
 
 <!-- BUSINESS -->
 <section id="business" class="screen">
+
   <button class="back" onclick="showScreen('home')">← ВСЕ МИРЫ</button>
 
-  <div class="page-heading">
-    <div class="eyebrow">YOUR BUSINESS INTELLIGENCE</div>
-    <h2>DOIT Business.</h2>
-    <p>Технологии, которые помогают бизнесу работать умнее.</p>
+  <div id="businessMain">
+
+    <div class="business-hero">
+      <div class="hero-label">YOUR BUSINESS INTELLIGENCE</div>
+      <h2>Бизнес,<br>который работает <span>умнее.</span></h2>
+      <p>Создавай Telegram-ботов, автоматизируй процессы и управляй бизнесом с помощью искусственного интеллекта.</p>
+
+      <svg class="business-cube" viewBox="0 0 160 160" fill="none">
+        <path d="M80 13L119 35L119 80L80 103L41 80L41 35L80 13Z" fill="#42f58a"/>
+        <path d="M80 13L119 35L80 58L41 35L80 13Z" fill="#a5ffc0"/>
+        <path d="M41 35L80 58V103L41 80V35Z" fill="#20c968"/>
+        <path d="M80 58L119 35V80L80 103V58Z" fill="#08783d"/>
+        <path d="M80 13V58M41 35L80 58L119 35" stroke="#d3ffe0" stroke-width="2"/>
+        <path d="M80 58V103" stroke="#42f58a" stroke-width="2"/>
+        <rect x="123" y="20" width="10" height="10" fill="#42f58a"/>
+        <rect x="136" y="36" width="7" height="7" fill="#20c968"/>
+        <rect x="25" y="103" width="9" height="9" fill="#42f58a"/>
+      </svg>
+    </div>
+
+    <button class="business-primary" onclick="openBusinessForm()">
+      СОЗДАТЬ СВОЕГО БОТА →
+    </button>
+
+    <div class="business-section">
+      <h3 class="business-section-title">Возможности DOIT</h3>
+      <p class="business-section-subtitle">Инструменты для развития и автоматизации твоего бизнеса.</p>
+
+      <div class="business-feature-grid">
+        <div class="business-feature">
+          <div class="business-feature-icon">✦</div>
+          <strong>AI Telegram-боты</strong>
+          <p>Умные боты для общения с клиентами и решения задач.</p>
+        </div>
+        <div class="business-feature">
+          <div class="business-feature-icon">▦</div>
+          <strong>Каталоги товаров</strong>
+          <p>Товары, фотографии, категории, цены и наличие.</p>
+        </div>
+        <div class="business-feature">
+          <div class="business-feature-icon">↗</div>
+          <strong>Автоматизация</strong>
+          <p>Сокращай ручную работу и ускоряй процессы.</p>
+        </div>
+        <div class="business-feature">
+          <div class="business-feature-icon">⌘</div>
+          <strong>AI-управление</strong>
+          <p>Изменяй настройки бота обычными сообщениями.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="business-section">
+      <h3 class="business-section-title">Как это работает</h3>
+      <p class="business-section-subtitle">От идеи до собственного цифрового помощника.</p>
+
+      <div class="business-process">
+        <div class="business-step">
+          <div class="business-step-number">01</div>
+          <div>
+            <strong>Выбираешь решение</strong>
+            <p>Определяешь тариф и рассказываешь, что должен делать твой бот.</p>
+          </div>
+        </div>
+        <div class="business-step">
+          <div class="business-step-number">02</div>
+          <div>
+            <strong>Мы создаём бота</strong>
+            <p>Разрабатываем интерфейс, функции и бизнес-логику.</p>
+          </div>
+        </div>
+        <div class="business-step">
+          <div class="business-step-number">03</div>
+          <div>
+            <strong>Ты управляешь бизнесом</strong>
+            <p>Получаешь готовый инструмент и в перспективе управляешь им через DOIT.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="business-section" id="businessPlans">
+      <h3 class="business-section-title">Выбери свой тариф</h3>
+      <p class="business-section-subtitle">Подберём решение под задачи твоей компании.</p>
+
+      <div class="business-plans">
+
+        <div class="business-plan">
+          <div class="plan-name">START</div>
+          <div class="plan-price">15 000 ₽</div>
+          <div class="plan-description">Базовое решение для старта и первых автоматизаций.</div>
+          <div class="plan-includes">
+            <div><span>✓</span> Telegram-бот</div>
+            <div><span>✓</span> Базовые сценарии общения</div>
+            <div><span>✓</span> Настройка под задачу</div>
+          </div>
+          <button class="plan-button" onclick="openBusinessForm('START')">ВЫБРАТЬ START</button>
+        </div>
+
+        <div class="business-plan featured">
+          <div class="plan-popular">ПОПУЛЯРНЫЙ ВЫБОР</div>
+          <div class="plan-name">SMART</div>
+          <div class="plan-price">25 000 ₽</div>
+          <div class="plan-description">Больше возможностей для растущего бизнеса.</div>
+          <div class="plan-includes">
+            <div><span>✓</span> Всё из START</div>
+            <div><span>✓</span> Расширенные сценарии</div>
+            <div><span>✓</span> Дополнительная автоматизация</div>
+            <div><span>✓</span> Расширенная настройка</div>
+          </div>
+          <button class="plan-button" onclick="openBusinessForm('SMART')">ВЫБРАТЬ SMART</button>
+        </div>
+
+        <div class="business-plan">
+          <div class="plan-name">BUSINESS</div>
+          <div class="plan-price">45 000 ₽</div>
+          <div class="plan-description">Индивидуальное решение для более сложных задач.</div>
+          <div class="plan-includes">
+            <div><span>✓</span> Всё из SMART</div>
+            <div><span>✓</span> Индивидуальная логика</div>
+            <div><span>✓</span> Расширенные функции</div>
+            <div><span>✓</span> Персональная конфигурация</div>
+          </div>
+          <button class="plan-button" onclick="openBusinessForm('BUSINESS')">ВЫБРАТЬ BUSINESS</button>
+        </div>
+
+      </div>
+
+      <p class="business-note">Цены предварительные. Итоговая стоимость зависит от технического задания и согласованного функционала.</p>
+    </div>
+
+    <div class="business-section">
+      <div class="business-info">
+        <h3>Твой бизнес может больше.</h3>
+        <p>Расскажи нам о своей идее — вместе подберём подходящее решение.</p>
+        <button class="business-primary" onclick="openBusinessForm()">ОБСУДИТЬ ПРОЕКТ →</button>
+      </div>
+    </div>
+
+    <div class="business-legal">
+      DOIT — INTELLIGENCE WITHOUT LIMITS<br>
+      Условия заказа и обработки данных будут опубликованы перед запуском приёма реальных заявок.
+    </div>
+
   </div>
 
-  <div class="business-info">
-    <h3>Создавай. Автоматизируй. Управляй.</h3>
-    <p>Создание Telegram-ботов, управление товарами, автоматизация заказов и AI-помощник для твоей компании.</p>
+  <!-- BUSINESS ORDER FORM -->
+  <div id="businessOrder" style="display:none">
+    <button class="back" onclick="closeBusinessForm()">← НАЗАД В BUSINESS</button>
+
+    <div class="page-heading">
+      <div class="eyebrow">LET'S BUILD SOMETHING</div>
+      <h2>Создадим твоего бота.</h2>
+      <p>Расскажи немного о проекте. Это поможет понять, какое решение тебе подойдёт.</p>
+    </div>
+
+    <form class="business-form" id="businessLeadForm" onsubmit="submitBusinessForm(event)">
+      <div class="business-field">
+        <label for="businessName">Как тебя зовут?</label>
+        <input id="businessName" name="name" placeholder="Твоё имя" required maxlength="80">
+      </div>
+
+      <div class="business-field">
+        <label for="businessContact">Контакт для связи</label>
+        <input id="businessContact" name="contact" placeholder="Telegram @username или телефон" required maxlength="120">
+      </div>
+
+      <div class="business-field">
+        <label for="businessTariff">Выбери тариф</label>
+        <select id="businessTariff" name="tariff" required>
+          <option value="">Выбрать тариф</option>
+          <option value="START — 15 000 ₽">START — 15 000 ₽</option>
+          <option value="SMART — 25 000 ₽">SMART — 25 000 ₽</option>
+          <option value="BUSINESS — 45 000 ₽">BUSINESS — 45 000 ₽</option>
+          <option value="Нужна консультация">Пока не знаю</option>
+        </select>
+      </div>
+
+      <div class="business-field">
+        <label for="businessTask">Что должен делать бот?</label>
+        <textarea id="businessTask" name="task" placeholder="Например: принимать заказы, показывать каталог товаров, отвечать клиентам..." required maxlength="3000"></textarea>
+      </div>
+
+      <button class="business-primary" type="submit">ПОДГОТОВИТЬ ЗАЯВКУ →</button>
+    </form>
+
+    <div class="business-note">
+      Сейчас это демонстрационная форма. Она подготовит текст заявки на твоём устройстве, но ещё не отправляет его нам.
+    </div>
+
+    <div class="business-success" id="businessSuccess">
+      <div class="business-success-icon">✓</div>
+      <h3>Заявка подготовлена!</h3>
+      <p>Скопируй информацию и отправь её команде DOIT. Автоматическую отправку подключим отдельно.</p>
+      <button class="business-primary" onclick="copyBusinessLead()">СКОПИРОВАТЬ ЗАЯВКУ</button>
+      <button class="business-secondary" onclick="closeBusinessForm()">ВЕРНУТЬСЯ В BUSINESS</button>
+    </div>
   </div>
 
-  <div class="business-list">
-    <div class="business-item">
-      <span>01 / CREATE</span>
-      Создание Telegram-ботов под задачи бизнеса.
-    </div>
-    <div class="business-item">
-      <span>02 / MANAGE</span>
-      Управление товарами, ценами, каталогами и заказами.
-    </div>
-    <div class="business-item">
-      <span>03 / AUTOMATE</span>
-      Автоматизация процессов с помощью искусственного интеллекта.
-    </div>
-    <div class="business-item">
-      <span>04 / AI CONTROL</span>
-      Управление ботом обычными сообщениями, без редактирования кода.
-    </div>
-  </div>
-
-  <div class="business-info">
-    <h3>Выбери свой тариф</h3>
-    <p>Предварительные цены разработки Telegram-ботов.</p>
-    <div class="business-list">
-      <div class="business-item"><span>START — 15 000 ₽</span>Базовый бот для бизнеса.</div>
-      <div class="business-item"><span>SMART — 25 000 ₽</span>Расширенные возможности и автоматизация.</div>
-      <div class="business-item"><span>BUSINESS — 45 000 ₽</span>Индивидуальное решение для компании.</div>
-    </div>
-  </div>
 </section>
 
 </div>
@@ -1048,6 +1474,90 @@ async function sendMessage() {
     renderMessages();
     renderHistory();
     input.focus();
+  }
+}
+
+/* BUSINESS ORDER FORM */
+
+let businessLeadText = "";
+
+function openBusinessForm(tariff = "") {
+  document.getElementById("businessMain").style.display = "none";
+  document.getElementById("businessOrder").style.display = "block";
+  document.getElementById("businessSuccess").style.display = "none";
+  document.getElementById("businessLeadForm").style.display = "grid";
+
+  const select = document.getElementById("businessTariff");
+
+  if (tariff) {
+    select.value = tariff + (
+      tariff === "START" ? " — 15 000 ₽" :
+      tariff === "SMART" ? " — 25 000 ₽" :
+      " — 45 000 ₽"
+    );
+  } else {
+    select.value = "";
+  }
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function closeBusinessForm() {
+  document.getElementById("businessOrder").style.display = "none";
+  document.getElementById("businessMain").style.display = "block";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function submitBusinessForm(event) {
+  event.preventDefault();
+
+  const form = document.getElementById("businessLeadForm");
+  const formData = new FormData(form);
+
+  const name = formData.get("name").trim();
+  const contact = formData.get("contact").trim();
+  const tariff = formData.get("tariff");
+  const task = formData.get("task").trim();
+
+  businessLeadText =
+`ЗАЯВКА В DOIT BUSINESS
+
+Имя: ${name}
+Контакт: ${contact}
+Тариф: ${tariff}
+
+Задача:
+${task}
+
+Отправлено через DOIT.`;
+
+  form.style.display = "none";
+  document.getElementById("businessSuccess").style.display = "block";
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function copyBusinessLead() {
+  if (!businessLeadText) return;
+
+  try {
+    await navigator.clipboard.writeText(businessLeadText);
+  } catch {
+    const temp = document.createElement("textarea");
+    temp.value = businessLeadText;
+    temp.style.position = "fixed";
+    temp.style.opacity = "0";
+    document.body.appendChild(temp);
+    temp.select();
+
+    try {
+      const copied = document.execCommand("copy");
+      if (!copied) throw new Error("Copy failed");
+    } catch(error) {
+      alert("Не удалось скопировать. Попробуй ещё раз.");
+    }
+
+    temp.remove();
   }
 }
 </script>
