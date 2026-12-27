@@ -983,7 +983,8 @@ header{margin-bottom:20px}
 /* Personal chat uses a true app viewport: the document cannot drift. */
 body.personal-mode{
   position:fixed;
-  inset:0;
+  inset:auto 0 auto;
+top:var(--visual-viewport-top, 0px);
   width:100%;
   height:var(--app-height,100dvh);
   min-height:0;
