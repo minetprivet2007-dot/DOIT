@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#090d0b">
+<meta name="theme-color" content="#080d0a">
+<meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>DOIT — Intelligence Without Limits</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://telegram.org/js/telegram-web-app.js" defer></script>
 
 <style>
 :root{
@@ -927,230 +928,317 @@ body.personal-mode .compose-note{font-size:8px;letter-spacing:1.3px;margin-top:7
 
 
 /* =========================================================
-   DOIT — iPHONE FINAL ALIGNMENT + LOCKED APP VIEWPORT
-   iPhone touch devices only; iPad and desktop retain their layout.
+   DOIT UI REFRESH — minimal, stable and mobile-first
    ========================================================= */
-@media only screen and (max-width:699px) and (hover:none) and (pointer:coarse){
-  /* The document itself must not pan or rubber-band. */
-  html:has(body.personal-mode){
-    width:100%;
-    height:100%;
-    overflow:hidden;
-    overscroll-behavior:none;
-  }
-
-  body.personal-mode{
-    position:fixed;
-    inset:0;
-    width:100%;
-    height:var(--app-height,100dvh);
-    min-height:0;
-    margin:0;
-    padding:0;
-    overflow:hidden;
-    overscroll-behavior:none;
-    touch-action:pan-y;
-  }
-
-  /* Fixed app frame: safe area is applied once, not duplicated. */
-  body.personal-mode .app{
-    position:fixed;
-    inset:0;
-    width:100%;
-    max-width:none;
-    height:var(--app-height,100dvh);
-    min-height:0;
-    margin:0;
-    padding:calc(var(--safe-top) + 10px) 0 var(--safe-bottom);
-    box-sizing:border-box;
-    display:flex;
-    flex-direction:column;
-    overflow:hidden;
-    overscroll-behavior:none;
-  }
-
-  body.personal-mode #personal.screen.active{
-    position:relative;
-    display:flex;
-    flex:1 1 auto;
-    flex-direction:column;
-    width:100%;
-    height:100%;
-    min-height:0;
-    margin:0;
-    padding:0;
-    overflow:hidden;
-    overscroll-behavior:none;
-  }
-
-  /* Header and both action buttons share exactly the same center line. */
-  body.personal-mode .chat-top{
-    position:relative;
-    display:flex;
-    flex:0 0 68px;
-    width:100%;
-    height:68px;
-    min-height:68px;
-    margin:0;
-    padding:0 12px;
-    align-items:center;
-    justify-content:center;
-    gap:0;
-    overflow:visible;
-    border-bottom:1px solid #20352a;
-    z-index:5;
-  }
-
-  body.personal-mode .chat-identity{
-    position:absolute;
-    left:50%;
-    top:50%;
-    transform:translate(-50%,-50%);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:7px;
-    width:max-content;
-    max-width:calc(100% - 132px);
-    min-width:0;
-    margin:0;
-    z-index:1;
-    pointer-events:none;
-  }
-
-  body.personal-mode .mini-robot{
-    width:34px;
-    height:34px;
-    min-width:34px;
-    flex:0 0 34px;
-  }
-
-  body.personal-mode .chat-identity strong{
-    display:block;
-    font-size:12px;
-    line-height:1.2;
-    white-space:nowrap;
-  }
-
-  body.personal-mode .chat-identity small{
-    display:block;
-    font-size:7px;
-    line-height:1.2;
-    letter-spacing:1px;
-    white-space:nowrap;
-  }
-
-  body.personal-mode .top-actions{
-    position:absolute;
-    inset:0 12px;
-    display:flex;
-    height:100%;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-    margin:0;
-    padding:0;
-    pointer-events:none;
-    z-index:2;
-  }
-
-  body.personal-mode .top-actions>*{pointer-events:auto}
-  body.personal-mode .top-spacer{display:none}
-
-  body.personal-mode .icon-btn{
-    display:grid;
-    place-items:center;
-    width:44px;
-    height:44px;
-    min-width:44px;
-    min-height:44px;
-    flex:0 0 44px;
-    margin:0;
-    padding:0;
-    border-radius:14px;
-    touch-action:manipulation;
-    -webkit-tap-highlight-color:transparent;
-  }
-
-  body.personal-mode .icon-btn svg{
-    display:block;
-    width:19px;
-    height:19px;
-  }
-
-  body.personal-mode .top-menu-wrap{
-    position:relative;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    width:44px;
-    height:44px;
-    min-width:44px;
-    flex:0 0 44px;
-    margin:0;
-  }
-
-  body.personal-mode .quick-menu{
-    top:50px;
-    right:0;
-    max-width:calc(100vw - 24px);
-  }
-
-  /* Only the message history can scroll; the page frame stays still. */
-  body.personal-mode .chat-window{
-    display:flex;
-    flex:1 1 auto;
-    flex-direction:column;
-    width:100%;
-    height:auto;
-    min-height:0;
-    max-height:none;
-    overflow:hidden;
-    overscroll-behavior:none;
-  }
-
-  body.personal-mode .chat-scroll{
-    flex:1 1 auto;
-    min-height:0;
-    overflow-x:hidden;
-    overflow-y:auto;
-    padding:18px 14px;
-    overscroll-behavior:contain;
-    -webkit-overflow-scrolling:touch;
-    touch-action:pan-y;
-  }
-
-  body.personal-mode .chat-compose{
-    flex:0 0 auto;
-    padding:10px 8px calc(10px + var(--safe-bottom));
-    touch-action:pan-y;
-  }
-
-  body.personal-mode .compose-row,
-  body.personal-mode #messageInput{
-    touch-action:pan-y;
-  }
-
-  body.personal-mode .icon-btn,
-  body.personal-mode .compose-tool,
-  body.personal-mode .send-btn{
-    -webkit-tap-highlight-color:transparent;
-  }
+:root{
+  --bg:#080d0a;
+  --panel:#101713;
+  --panel2:#141e17;
+  --green:#58e98d;
+  --green2:#2bc875;
+  --text:#edf5ef;
+  --muted:#91a096;
+  --border:#26362c;
 }
 
-@media only screen and (max-width:370px) and (hover:none) and (pointer:coarse){
+html,body{background:#080d0a;color:var(--text);color-scheme:dark}
+html{min-height:100%;overscroll-behavior-x:none}
+body{background:#080d0a;overscroll-behavior-x:none}
+button{font-family:inherit}
+
+/* Home: quieter cards, clearer hierarchy, less visual noise. */
+.app{padding-top:calc(18px + var(--safe-top))}
+header{margin-bottom:20px}
+.brand-icon{width:40px;height:40px;border-radius:13px;background:#111b14;border-color:#294433}
+.brand-name{font-size:21px;letter-spacing:.6px}
+.status{font-size:9px;letter-spacing:.7px}
+.intro{margin:34px 0 26px}
+.intro h1{font-size:clamp(29px,8vw,36px);letter-spacing:-1.1px}
+.intro p{font-size:13px;color:#9aa99f}
+.worlds{gap:12px}
+.world-card{
+  min-height:202px;
+  padding:20px;
+  border-radius:21px;
+  border:1px solid #26372c;
+  background:#101713;
+  box-shadow:none;
+  transition:border-color .18s ease,background .18s ease;
+}
+.world-card.personal,.world-card.business{background:#111a14;border-color:#2b4935}
+.world-card:active{transform:scale(.99);background:#142019}
+.card-glow{display:none}
+.robot-wrap{right:10px;top:17px;transform:scale(.88);transform-origin:top right}
+.robot-circle{box-shadow:0 0 0 1px #294b35;background:#142019;animation:none}
+.doit-robot{filter:none}
+.business-art{right:12px;top:24px;transform:scale(.86);transform-origin:top right;animation:none}
+.business-art svg{filter:none;animation:none}
+.card-tag{font-size:8px;letter-spacing:1.5px}
+.card-content h2{font-size:23px;margin:10px 0 6px}
+.card-content p{font-size:11px;color:#aab8ae}
+.card-bottom{left:20px;bottom:17px;font-size:10px;letter-spacing:.3px}
+.arrow{width:21px;height:21px}
+.footer{margin:25px 0 8px}
+
+/* Personal chat uses a true app viewport: the document cannot drift. */
+body.personal-mode{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:var(--app-height,100dvh);
+  min-height:0;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  background:#080d0a;
+  overscroll-behavior:none;
+  touch-action:pan-x pan-y;
+}
+body.personal-mode .app{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  max-width:none;
+  height:100%;
+  min-height:0;
+  margin:0;
+  padding:var(--safe-top) 0 0;
+  overflow:hidden;
+  background:#080d0a;
+  box-sizing:border-box;
+}
+body.personal-mode .app>header{display:none}
+body.personal-mode #home,body.personal-mode #business{display:none!important}
+body.personal-mode #personal.screen.active{
+  position:relative;
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  width:100%;
+  height:100%;
+  min-height:0;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  background:#080d0a;
+  animation:none;
+}
+body.personal-mode .back{display:none}
+body.personal-mode .chat-top{
+  position:relative;
+  display:flex;
+  flex:0 0 62px;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:62px;
+  min-height:62px;
+  margin:0;
+  padding:0 12px;
+  border:0;
+  border-bottom:1px solid #202d24;
+  background:#0b110d;
+  box-shadow:none;
+  z-index:5;
+}
+body.personal-mode .chat-identity{
+  position:absolute;
+  top:50%;
+  left:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:max-content;
+  max-width:calc(100% - 132px);
+  min-width:0;
+  margin:0;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+body.personal-mode .mini-robot{
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  min-width:34px;
+  flex:0 0 34px;
+  background:#142019;
+  border:1px solid #294533;
+  border-radius:11px;
+  box-shadow:none;
+}
+body.personal-mode .mini-robot svg{width:29px;height:29px;filter:none}
+body.personal-mode .chat-identity strong{font-size:13px;line-height:1.2;font-weight:700;letter-spacing:0}
+body.personal-mode .chat-identity small{font-size:8px;line-height:1.2;letter-spacing:1px;color:#8aa393}
+body.personal-mode .top-actions{
+  position:absolute;
+  inset:0 12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  height:100%;
+  margin:0;
+  padding:0;
+  pointer-events:none;
+  z-index:6;
+}
+body.personal-mode .top-actions>*{pointer-events:auto}
+body.personal-mode .top-spacer{display:none}
+body.personal-mode .icon-btn{
+  display:grid;
+  place-items:center;
+  width:40px;
+  height:40px;
+  min-width:40px;
+  min-height:40px;
+  flex:0 0 40px;
+  margin:0;
+  padding:0;
+  border:1px solid #2a3b30;
+  border-radius:12px;
+  background:#111a14;
+  color:#c7e4d0;
+  box-shadow:none;
+  touch-action:manipulation;
+}
+body.personal-mode .icon-btn:active{background:#1b2b20;transform:none}
+body.personal-mode .icon-btn svg{display:block;width:18px;height:18px}
+body.personal-mode .icon-btn.primary-icon{background:#173c26;color:#8cf0ad;border:1px solid #315d3e;box-shadow:none}
+body.personal-mode .top-menu-wrap{position:relative;display:grid;place-items:center;width:40px;height:40px;min-width:40px;flex:0 0 40px;margin:0}
+body.personal-mode .quick-menu{top:48px;right:0;width:min(238px,calc(100vw - 24px));border:1px solid #2a4031;border-radius:14px;background:#101812;box-shadow:0 12px 30px #0008;backdrop-filter:blur(12px)}
+
+body.personal-mode .chat-window{
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  width:100%;
+  height:auto;
+  min-height:0;
+  max-height:none;
+  overflow:hidden;
+  border:0;
+  border-radius:0;
+  background:#080d0a;
+}
+body.personal-mode .chat-scroll{
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  width:100%;
+  min-height:0;
+  max-width:900px;
+  margin:0 auto;
+  padding:20px 16px 18px;
+  gap:16px;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-y;
+  scrollbar-width:thin;
+  scrollbar-color:#344b3a transparent;
+}
+body.personal-mode .chat-empty{min-height:100%;padding:28px 16px;justify-content:center}
+body.personal-mode .empty-orb{width:82px;height:82px;margin-bottom:18px;background:#132019;border:1px solid #294b35;box-shadow:none;animation:none}
+body.personal-mode .empty-orb svg{filter:none}
+body.personal-mode .chat-empty h3{font-size:clamp(22px,6vw,27px);letter-spacing:-.5px;margin:0 0 8px}
+body.personal-mode .chat-empty p{max-width:330px;font-size:13px;line-height:1.55;color:#9aa99f}
+body.personal-mode .suggestions{display:grid;grid-template-columns:1fr;max-width:540px;width:100%;margin-top:20px;gap:8px}
+body.personal-mode .suggestion{padding:12px 14px;border:1px solid #293b2e;border-radius:13px;background:#101812;color:#c7d9cc;font-size:12px;box-shadow:none}
+body.personal-mode .suggestion:active{transform:none;background:#17251b;border-color:#3a6044}
+body.personal-mode .message{max-width:min(88%,720px);gap:6px}
+body.personal-mode .message-name{font-size:9px;letter-spacing:.7px;color:#82988a;padding:0 5px}
+body.personal-mode .message-bubble{padding:12px 14px;border-radius:16px;font-size:14px;line-height:1.6;box-shadow:none}
+body.personal-mode .message.user .message-bubble{background:#173c27;border:1px solid #2c6540;border-bottom-right-radius:5px}
+body.personal-mode .message.ai .message-bubble{background:#111a14;border:1px solid #26382c;border-bottom-left-radius:5px;color:#e8f0ea}
+body.personal-mode .chat-compose{
+  position:relative;
+  flex:0 0 auto;
+  width:100%;
+  padding:9px 12px calc(9px + var(--safe-bottom));
+  border-top:1px solid #202d24;
+  background:#0b110d;
+  box-shadow:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+body.personal-mode .compose-row{
+  display:flex;
+  align-items:center;
+  max-width:860px;
+  min-height:52px;
+  margin:0 auto;
+  padding:5px 6px;
+  gap:5px;
+  border:1px solid #2d4333;
+  border-radius:17px;
+  background:#111a14;
+  box-shadow:none;
+}
+body.personal-mode .compose-row:focus-within{border-color:#4b9b66;box-shadow:0 0 0 2px #58e98d12}
+body.personal-mode .compose-tool{
+  display:grid;
+  place-items:center;
+  width:36px;
+  height:38px;
+  min-width:36px;
+  flex:0 0 36px;
+  border:0;
+  border-radius:11px;
+  background:transparent;
+  color:#a5c9b0;
+}
+body.personal-mode .compose-tool svg{width:18px;height:18px}
+body.personal-mode .attach-btn{background:#17251b;color:#8fe8aa}
+body.personal-mode #messageInput{flex:1 1 auto;width:0;min-width:0;min-height:40px;max-height:140px;padding:9px 5px;font-size:16px;line-height:1.4;color:#edf5ef;background:transparent}
+body.personal-mode #messageInput::placeholder{color:#7f9184}
+body.personal-mode .send-btn{display:grid;place-items:center;width:39px;height:39px;min-width:39px;min-height:39px;flex:0 0 39px;border:0;border-radius:12px;background:#58e98d;color:#07130b;box-shadow:none}
+body.personal-mode .send-btn svg{width:19px;height:19px}
+body.personal-mode .compose-note{margin:6px auto 0;font-size:8px;letter-spacing:.8px;color:#687a6d}
+body.personal-mode .drawer{background:#0d1510;border-right:1px solid #26382b;box-shadow:12px 0 35px #0008}
+body.personal-mode .new-chat-btn{border-radius:12px;background:#173c26;border-color:#315c3d;color:#a0f1b8}
+body.personal-mode .personal-search{border-radius:12px;background:#111a14;border-color:#2a3b30}
+body.personal-mode .history-item{border-radius:11px}
+body.personal-mode .history-item.active{background:#17281d;border-color:#315b3d}
+body.personal-mode .personal-settings{z-index:30}
+
+/* Business area: same restrained visual language without changing its content. */
+.business-hero,.business-panel-card,.business-feature,.business-menu-card,.business-step,.business-plan{
+  box-shadow:none;
+}
+.business-hero{border-radius:20px;background:#111a14;border-color:#293b2e}
+.business-panel-card,.business-feature,.business-menu-card,.business-step,.business-plan{border-radius:15px;background:#101812;border-color:#293b2e}
+.business-cube{filter:none}
+
+/* Tablet/desktop layout is intentionally left to the original breakpoints. */
+@media (max-width:699px) and (hover:none) and (pointer:coarse){
+  html{height:100%;overflow-x:hidden}
+  body.personal-mode{inset:0;overflow:hidden}
+  body.personal-mode .app{height:100%;min-height:0}
+  body.personal-mode #personal.screen.active{min-height:0}
+  body.personal-mode .chat-top{flex-basis:60px;height:60px;min-height:60px}
   body.personal-mode .chat-identity{max-width:calc(100% - 116px)}
+  body.personal-mode .top-actions{inset-inline:10px}
+}
+@media (max-width:370px) and (hover:none) and (pointer:coarse){
   body.personal-mode .chat-identity strong{font-size:11px}
-  body.personal-mode .chat-identity small{font-size:6px;letter-spacing:.8px}
+  body.personal-mode .chat-identity small{font-size:7px;letter-spacing:.7px}
+  body.personal-mode .icon-btn,body.personal-mode .top-menu-wrap{width:38px;height:38px;min-width:38px;min-height:38px;flex-basis:38px}
+  body.personal-mode .top-menu-wrap{width:38px}
   body.personal-mode .top-actions{inset-inline:8px}
-  body.personal-mode .icon-btn,
-  body.personal-mode .top-menu-wrap{
-    width:42px;
-    min-width:42px;
-    height:42px;
-    min-height:42px;
-    flex-basis:42px;
-  }
+  body.personal-mode .chat-scroll{padding-inline:12px}
+  body.personal-mode .chat-compose{padding-inline:8px}
+}
+@media (min-width:700px){
+  body.personal-mode .chat-top{flex-basis:68px;height:68px;min-height:68px}
+  body.personal-mode .chat-identity{max-width:calc(100% - 160px)}
+  body.personal-mode .top-actions{inset-inline:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
 
 </style>
@@ -1659,17 +1747,17 @@ const tg=window.Telegram?.WebApp;
 
 /* Адаптация высоты под браузер, iOS-клавиатуру и Telegram */
 function syncAppViewport(){
-  const viewportHeight=window.visualViewport?.height||tg?.viewportHeight||window.innerHeight;
-  document.documentElement.style.setProperty("--app-height",viewportHeight+"px");
+  const viewportHeight = window.visualViewport?.height || tg?.viewportHeight || window.innerHeight;
+  if (Number.isFinite(viewportHeight) && viewportHeight > 0) {
+    document.documentElement.style.setProperty("--app-height", `${Math.round(viewportHeight)}px`);
+  }
 }
 
 syncAppViewport();
-window.addEventListener("resize",syncAppViewport);
-window.addEventListener("orientationchange",()=>setTimeout(syncAppViewport,150));
-
-if(window.visualViewport){
-  window.visualViewport.addEventListener("resize",syncAppViewport);
-  window.visualViewport.addEventListener("scroll",syncAppViewport);
+window.addEventListener("resize", syncAppViewport, {passive:true});
+window.addEventListener("orientationchange", () => setTimeout(syncAppViewport, 180), {passive:true});
+if (window.visualViewport) {
+  window.visualViewport.addEventListener("resize", syncAppViewport, {passive:true});
 }
 
 if(tg){
@@ -1816,7 +1904,8 @@ function showScreen(name){
     updateAssistantName();
   }
 
-  window.scrollTo({top:0,behavior:"smooth"});
+  window.scrollTo(0, 0);
+  document.documentElement.scrollTop = 0;
   syncAppViewport();
 }
 
@@ -2570,7 +2659,6 @@ async function copyBusinessLead(){
 }
 
 document.addEventListener("DOMContentLoaded",()=>{
-  initializeRobot();
   updateAssistantName();
 
   if(!currentChatId&&chats.length)currentChatId=chats[0].id;
