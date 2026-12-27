@@ -1,789 +1,514 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#090b10">
-<title>CS2 BRAIN — Play Smart</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+<meta name="theme-color" content="#090d0b">
+<title>DOIT — Your AI Assistant</title>
 
-:root{
- --bg:#090b10;--panel:#11151e;--panel2:#171d29;--line:#252d3b;
- --orange:#ff8b38;--orange2:#ffb15e;--blue:#63a8ff;
- --muted:#8792a5;--green:#57d69a;--red:#ff6672;
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+:root {
+  --bg:#090d0b;
+  --panel:#111814;
+  --panel2:#17221b;
+  --green:#42f58a;
+  --green2:#20c968;
+  --text:#f2f7f3;
+  --muted:#84938a;
+  --border:#26352b;
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#f4f6fb;font-family:Inter,Arial,sans-serif;min-height:100vh}
-button{font:inherit;cursor:pointer}
-button:disabled{opacity:.45;cursor:default}
-.app{width:100%;max-width:500px;margin:auto;padding:17px 15px 105px}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
-.brand{font-size:21px;font-weight:900;letter-spacing:-1px}
-.brand span{color:var(--orange)}
-.brand small{display:block;color:var(--muted);font-size:8px;letter-spacing:3px;margin-top:3px}
-.online{font-size:9px;color:var(--green);border:1px solid #244c3c;padding:7px 10px;border-radius:20px;letter-spacing:1px}
-.page{display:none;animation:appear .2s ease}
-.page.active{display:block}
-@keyframes appear{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
-.eyebrow{font-size:9px;color:var(--orange);font-weight:800;letter-spacing:2px}
-h1{font-size:35px;line-height:1.04;letter-spacing:-2px;margin:12px 0}
-h1 span{color:var(--orange)}
-h2{font-size:25px;letter-spacing:-1px;margin:8px 0 7px}
-h3{font-size:15px;margin:5px 0}
-p{color:var(--muted);font-size:12px;line-height:1.6}
-.panel{background:linear-gradient(145deg,#171e2b,#10141d);border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:12px}
-.hero{position:relative;overflow:hidden;min-height:235px;background:radial-gradient(ellipse at 85% 30%,#50301d 0%,#1c1c22 38%,#10141d 75%);border:1px solid #453323;border-radius:21px;padding:19px;margin-bottom:13px}
-.hero::after{content:"";position:absolute;right:-65px;bottom:-105px;width:240px;height:240px;border:1px solid #ffffff0c;border-radius:50%;box-shadow:0 0 0 25px #ffffff05,0 0 0 50px #ffffff03}
-.hero-copy{position:relative;z-index:2;max-width:65%}
-.hero h1{font-size:35px}
-.hero p{color:#c3b8ad;max-width:220px}
-.hero-art{position:absolute;right:-20px;bottom:-8px;width:61%;height:190px;object-fit:contain;object-position:center;filter:drop-shadow(0 10px 20px #0009)}
-.btn{width:100%;border:0;border-radius:12px;padding:14px;font-weight:900;font-size:12px;letter-spacing:.5px;background:linear-gradient(110deg,var(--orange),var(--orange2));color:#17100a;transition:.15s}
-.btn:active{transform:scale(.98)}
-.btn.secondary{background:#202938;border:1px solid #354257;color:white}
-.btn.blue{background:linear-gradient(110deg,#3b86df,#77b7ff);color:#061322}
-.btn.dark{background:#171d29;color:#dce4f2;border:1px solid var(--line)}
-.btn.small{width:auto;padding:10px 13px;font-size:10px}
-.btn-row{display:flex;gap:8px;margin-top:12px}
-.btn-row .btn{flex:1}
-.balance{display:flex;justify-content:space-between;align-items:center;background:#111722;border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:13px}
-.balance-label{font-size:9px;color:var(--muted);letter-spacing:1.5px}
-.balance-value{font-size:23px;font-weight:900;margin-top:4px}
-.balance-value span{color:var(--orange);font-size:12px}
-.level-pill{border:1px solid #5b412b;background:#2c2118;color:#ffb36b;border-radius:20px;padding:8px 10px;font-size:10px;font-weight:800}
-.xp-track{height:5px;background:#28303e;border-radius:9px;margin-top:9px;overflow:hidden}
-.xp-fill{height:100%;background:linear-gradient(90deg,var(--orange),#ffd08a);width:0}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin:21px 0 10px}
-.section-head strong{font-size:14px}
-.section-head span{font-size:9px;color:var(--muted)}
-.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.mode-card{position:relative;overflow:hidden;min-height:142px;text-align:left;border:1px solid var(--line);border-radius:16px;padding:13px;background:linear-gradient(145deg,#1b2230,#11151e);color:white}
-.mode-card:active{border-color:var(--orange)}
-.mode-icon{font-size:24px;margin-bottom:14px}
-.mode-name{font-size:13px;font-weight:900}
-.mode-desc{font-size:10px;color:var(--muted);line-height:1.45;margin-top:5px}
-.mode-number{position:absolute;right:11px;top:11px;font-size:9px;color:#58657a}
-.quick{background:linear-gradient(100deg,#262019,#171923);border:1px solid #57412d;border-radius:16px;padding:14px;margin-top:12px}
-.quick-title{font-size:14px;font-weight:900}
-.quick p{margin:5px 0}
-.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.stat{background:#111722;border:1px solid var(--line);border-radius:13px;padding:12px 9px}
-.stat b{font-size:19px;display:block}
-.stat span{font-size:9px;color:var(--muted)}
-.nav{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#0d1119f5;backdrop-filter:blur(15px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:9px 3px calc(9px + env(safe-area-inset-bottom))}
-.nav button{flex:1;max-width:100px;border:0;background:none;color:#788499;font-size:9px;padding:4px 1px}
-.nav button span{display:block;font-size:19px;margin-bottom:4px}
-.nav button.active{color:var(--orange)}
-.back{background:#171e2a;border:1px solid var(--line);color:#dfe6f3;padding:10px 13px;border-radius:10px;font-size:11px;margin-bottom:17px}
-.screen-head{margin-bottom:17px}
-.screen-head p{margin:5px 0}
-.mode-banner{border:1px solid #443425;border-radius:17px;background:linear-gradient(130deg,#2c2119,#171923);padding:17px;margin-bottom:13px}
-.mode-banner .big-icon{font-size:30px}
-.mode-banner h2{margin-top:8px}
-.scenario{background:#151b27;border:1px solid #2e394b;border-radius:16px;padding:16px;margin:12px 0}
-.scenario-title{font-size:17px;font-weight:900;margin:9px 0}
-.scenario-text{font-size:12px;line-height:1.65;color:#b8c2d3}
-.scenario-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-.tag{font-size:9px;color:#c2ccdd;background:#252d3c;padding:6px 9px;border-radius:20px}
-.answers{display:grid;gap:8px;margin-top:14px}
-.answer{border:1px solid #303a4d;background:#111722;color:#e9edf5;text-align:left;border-radius:12px;padding:14px;font-size:12px;line-height:1.5}
-.answer:active{border-color:var(--orange)}
-.answer.good{border-color:var(--green);background:#143326}
-.answer.bad{border-color:var(--red);background:#351c25}
-.answer:disabled{opacity:1}
-.feedback{border-radius:12px;padding:13px;margin-top:12px;font-size:11px;line-height:1.6;background:#202938;color:#dce4f2}
-.feedback.good{border:1px solid #28664c}.feedback.bad{border:1px solid #6c343b}
-.result{text-align:center;padding:24px 15px}
-.result-icon{font-size:43px}
-.result-score{font-size:42px;font-weight:900;color:var(--orange);margin:13px}
-.map-card{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;background:linear-gradient(145deg,#19202c,#11151e)}
-.map-visual{height:100px;border-radius:12px;background:radial-gradient(ellipse at center,#353a3d,#171e27);display:flex;align-items:center;justify-content:center;font-size:38px;margin-bottom:12px;position:relative;overflow:hidden}
-.map-visual:before,.map-visual:after{content:"";position:absolute;width:150%;height:1px;background:#ffffff16;transform:rotate(25deg)}
-.map-visual:after{transform:rotate(-25deg)}
-.map-top{display:flex;align-items:center;justify-content:space-between}
-.map-level{font-size:9px;color:var(--orange);font-weight:800}
-.economy-board{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0}
-.economy-box{background:#111722;border:1px solid var(--line);border-radius:13px;padding:13px}
-.economy-box strong{font-size:20px;display:block}
-.economy-box span{font-size:9px;color:var(--muted)}
-.choice-card{background:#111722;border:1px solid var(--line);border-radius:13px;padding:13px;margin:8px 0}
-.choice-card strong{font-size:12px}
-.choice-card p{margin:5px 0}
-.profile-hero{background:radial-gradient(circle at 85% 20%,#54341f,#171c28 65%);border:1px solid #4a392a;border-radius:19px;padding:18px;margin-bottom:12px}
-.avatar{width:65px;height:65px;border-radius:17px;background:#272b37;display:grid;place-items:center;font-size:25px;border:1px solid #55422f}
-.profile-name{font-size:21px;font-weight:900;margin-top:12px}
-.rank{display:inline-block;background:#35291d;color:#ffb36b;border:1px solid #60472d;border-radius:20px;padding:7px 10px;font-size:9px;font-weight:800;margin-top:8px}
-input{width:100%;padding:14px;background:#101620;border:1px solid #303b4e;border-radius:11px;color:white;font:inherit;margin:10px 0}
-.empty{text-align:center;padding:25px;color:var(--muted);font-size:12px}
-.premium{background:radial-gradient(circle at 80% 10%,#70451f,#1d1b20 52%,#11151e);border:1px solid #79502e;border-radius:20px;padding:19px;margin-bottom:13px}
-.premium-price{font-size:35px;font-weight:900;color:#ffc17a;margin:13px 0}
-.feature{font-size:11px;color:#d2d7e1;padding:9px 0;border-bottom:1px solid #ffffff12}
-.feature:before{content:"✦";color:var(--orange);margin-right:9px}
-.small{font-size:10px;color:var(--muted);line-height:1.5}
-.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#252d3b;border:1px solid #46546b;color:white;padding:11px 16px;border-radius:12px;font-size:11px;z-index:30;display:none;white-space:nowrap;box-shadow:0 8px 30px #0009}
-@media(min-width:500px){body{padding-top:12px}.app{padding-top:18px}}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+button,input,textarea {font:inherit}
+button {cursor:pointer}
+.app {
+  max-width:540px;
+  min-height:100vh;
+  margin:auto;
+  padding:22px 18px 105px;
+}
+header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:30px;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+.robot {
+  width:45px;
+  height:45px;
+  display:grid;
+  place-items:center;
+  background:#10251a;
+  border:1px solid #28583a;
+  border-radius:15px;
+  box-shadow:0 0 24px #31e87920;
+}
+.robot svg {width:33px;height:33px}
+.brand-name {
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+.brand-name span {color:var(--green)}
+.pro-small {
+  color:var(--green);
+  background:#14291c;
+  border:1px solid #28583a;
+  padding:8px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:800;
+}
+.hero {
+  background:linear-gradient(145deg,#14241a,#101713 65%,#10251a);
+  border:1px solid #294332;
+  border-radius:25px;
+  padding:23px;
+  position:relative;
+  overflow:hidden;
+  margin-bottom:25px;
+}
+.hero:after {
+  content:"";
+  position:absolute;
+  width:180px;height:180px;
+  border-radius:50%;
+  background:#36ee7b12;
+  right:-80px;top:-75px;
+}
+.eyebrow {
+  color:var(--green);
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+h1 {
+  font-size:31px;
+  line-height:1.13;
+  margin:12px 0;
+  max-width:310px;
+}
+.hero p {
+  color:#aab8ae;
+  font-size:14px;
+  line-height:1.5;
+  margin:0;
+  max-width:300px;
+}
+.hero-robot {
+  position:absolute;
+  right:12px;
+  bottom:10px;
+  opacity:.9;
+  transform:scale(1.45);
+}
+.hero-robot svg {width:90px;height:90px}
+.section-title {
+  font-size:18px;
+  font-weight:800;
+  margin:27px 0 14px;
+}
+.grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:11px;
+}
+.tile {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:19px;
+  padding:17px 14px;
+  min-height:130px;
+  text-align:left;
+  color:var(--text);
+  transition:.15s;
+}
+.tile:active {transform:scale(.97);background:var(--panel2)}
+.tile-icon {
+  width:39px;height:39px;
+  border-radius:13px;
+  background:#1b3022;
+  display:grid;
+  place-items:center;
+  font-size:20px;
+  margin-bottom:13px;
+}
+.tile b {display:block;font-size:14px;margin-bottom:5px}
+.tile small {color:var(--muted);font-size:11px;line-height:1.4}
+.bottom-note {
+  text-align:center;
+  color:#617168;
+  font-size:11px;
+  margin-top:27px;
+}
+.screen {display:none}
+.screen.active {display:block}
+.back {
+  border:0;background:transparent;color:var(--green);
+  font-weight:700;padding:8px 0;margin-bottom:15px;
+}
+.screen h2 {font-size:25px;margin:5px 0 9px}
+.description {
+  color:var(--muted);font-size:13px;line-height:1.5;
+  margin-bottom:20px;
+}
+.field-label {
+  display:block;font-size:12px;color:#aab8ae;
+  margin:17px 0 8px;
+}
+textarea,input {
+  width:100%;
+  color:var(--text);
+  background:#111914;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:15px;
+  outline:none;
+}
+textarea {min-height:130px;resize:vertical}
+textarea:focus,input:focus {border-color:var(--green)}
+.primary {
+  width:100%;
+  border:0;
+  border-radius:15px;
+  padding:16px;
+  background:var(--green);
+  color:#07140b;
+  font-weight:900;
+  margin-top:14px;
+}
+.primary:active {opacity:.8}
+.result {
+  display:none;
+  margin-top:18px;
+  padding:17px;
+  background:#122018;
+  border:1px solid #2d583b;
+  border-radius:16px;
+  line-height:1.6;
+  font-size:14px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.result.show {display:block}
+.pro-card {
+  background:linear-gradient(145deg,#14271a,#101713);
+  border:1px solid #326343;
+  border-radius:22px;
+  padding:22px;
+  margin-top:18px;
+}
+.price {font-size:34px;font-weight:900;margin:15px 0 5px}
+.price span {font-size:13px;color:var(--muted);font-weight:500}
+.feature {
+  color:#c2d0c6;
+  font-size:13px;
+  margin:13px 0;
+}
+.nav {
+  position:fixed;
+  bottom:0;left:0;right:0;
+  max-width:540px;
+  margin:auto;
+  display:flex;
+  justify-content:space-around;
+  background:#0d130fF2;
+  border-top:1px solid var(--border);
+  padding:12px 10px calc(12px + env(safe-area-inset-bottom));
+  backdrop-filter:blur(15px);
+}
+.nav button {
+  background:none;border:0;color:var(--muted);
+  font-size:11px;display:flex;flex-direction:column;
+  align-items:center;gap:5px;
+}
+.nav button.active {color:var(--green)}
+.nav span {font-size:20px}
 </style>
 </head>
+
 <body>
 <div class="app">
+
 <header>
- <div class="brand">CS2 <span>BRAIN</span><small>PLAY SMART. WIN MORE.</small></div>
- <div class="online">● BRAIN ARENA</div>
+  <div class="brand">
+    <div class="robot">
+      <svg viewBox="0 0 100 100" fill="none">
+        <path d="M50 10V20" stroke="#42f58a" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="50" cy="8" r="5" fill="#42f58a"/>
+        <rect x="17" y="23" width="66" height="55" rx="19" fill="#42f58a"/>
+        <rect x="25" y="31" width="50" height="38" rx="13" fill="#10251a"/>
+        <circle cx="39" cy="49" r="5" fill="#42f58a"/>
+        <circle cx="61" cy="49" r="5" fill="#42f58a"/>
+        <path d="M40 60Q50 68 60 60" stroke="#42f58a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M17 43H9M83 43H91" stroke="#42f58a" stroke-width="6" stroke-linecap="round"/>
+        <path d="M35 78V87M65 78V87" stroke="#42f58a" stroke-width="7" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="brand-name">DO<span>IT</span></div>
+  </div>
+  <button class="pro-small" onclick="showScreen('pro')">DOIT PRO ↗</button>
 </header>
 
-<!-- HOME -->
-<section class="page active" id="home">
- <div class="hero">
-  <div class="hero-copy">
-   <div class="eyebrow">WELCOME TO THE ARENA</div>
-   <h1>THINK.<br><span>PLAY.</span><br>DOMINATE.</h1>
-   <p>Твоя тактика. Твои решения. Твоя победа.</p>
-   <button class="btn small" onclick="quickPlay()">QUICK PLAY →</button>
+<main id="home" class="screen active">
+  <section class="hero">
+    <div class="eyebrow">YOUR EVERYDAY ASSISTANT</div>
+    <h1>Меньше рутины.<br>Больше жизни.</h1>
+    <p>Помогаю решать задачи, писать тексты и экономить твоё время.</p>
+    <div class="hero-robot">
+      <svg viewBox="0 0 100 100" fill="none">
+        <rect x="17" y="23" width="66" height="55" rx="19" fill="#42f58a"/>
+        <rect x="25" y="31" width="50" height="38" rx="13" fill="#10251a"/>
+        <circle cx="39" cy="49" r="5" fill="#42f58a"/>
+        <circle cx="61" cy="49" r="5" fill="#42f58a"/>
+        <path d="M40 60Q50 68 60 60" stroke="#42f58a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M50 10V20" stroke="#42f58a" stroke-width="5"/>
+        <circle cx="50" cy="8" r="5" fill="#42f58a"/>
+      </svg>
+    </div>
+  </section>
+
+  <div class="section-title">Что нужно сделать?</div>
+
+  <div class="grid">
+    <button class="tile" onclick="openTool('reply')">
+      <div class="tile-icon">💬</div>
+      <b>Ответить за меня</b>
+      <small>Подготовить ответ на сообщение</small>
+    </button>
+    <button class="tile" onclick="openTool('document')">
+      <div class="tile-icon">📄</div>
+      <b>Разобрать документ</b>
+      <small>Объяснить сложный текст</small>
+    </button>
+    <button class="tile" onclick="openTool('translate')">
+      <div class="tile-icon">🌍</div>
+      <b>Перевести</b>
+      <small>Перевод и объяснение текста</small>
+    </button>
+    <button class="tile" onclick="openTool('write')">
+      <div class="tile-icon">✍️</div>
+      <b>Написать текст</b>
+      <small>Письма, жалобы, посты и другое</small>
+    </button>
+    <button class="tile" onclick="openTool('calculate')">
+      <div class="tile-icon">🧮</div>
+      <b>Посчитать</b>
+      <small>Быстрые математические расчёты</small>
+    </button>
+    <button class="tile" onclick="openTool('plan')">
+      <div class="tile-icon">📅</div>
+      <b>План на день</b>
+      <small>Организовать дела и приоритеты</small>
+    </button>
   </div>
-  <img class="hero-art" src="https://raw.githubusercontent.com/minetprivet2007-dot/cs2-brain/main/A5B7A42C-BC82-48EA-8E1B-988CA8C9C42C.png" alt="Лёха и Костя">
- </div>
+  <div class="bottom-note">DOIT — сделай свою жизнь проще.</div>
+</main>
 
- <div class="balance">
-  <div>
-   <div class="balance-label">BRAIN POINTS</div>
-   <div class="balance-value"><span id="homeBP">0</span> <span>BP</span></div>
-   <div class="xp-track" style="width:155px"><div class="xp-fill" id="homeXP"></div></div>
-   <div class="small" id="homeXPText">0 / 100 XP</div>
+<section id="tool" class="screen">
+  <button class="back" onclick="showScreen('home')">← Назад</button>
+  <h2 id="toolTitle">Инструмент</h2>
+  <p class="description" id="toolDescription"></p>
+  <label class="field-label" id="fieldLabel">Введи текст</label>
+  <textarea id="userText" placeholder="Напиши сюда..."></textarea>
+  <button class="primary" onclick="runTool()">Продолжить →</button>
+  <div class="result" id="result"></div>
+</section>
+
+<section id="pro" class="screen">
+  <button class="back" onclick="showScreen('home')">← Назад</button>
+  <div class="eyebrow">UNLOCK YOUR POTENTIAL</div>
+  <h2>DOIT PRO</h2>
+  <p class="description">Больше возможностей для твоих ежедневных задач.</p>
+  <div class="pro-card">
+    <div class="eyebrow">ПОДПИСКА PRO</div>
+    <div class="price">116 ₽ <span>/ 28 дней</span></div>
+    <p class="description">Всего 29 ₽ в неделю.</p>
+    <div class="feature">✦ Доступ ко всем инструментам</div>
+    <div class="feature">✦ Помощь с повседневными задачами</div>
+    <div class="feature">✦ Быстрая работа с текстами</div>
+    <div class="feature">✦ Новые функции по мере развития</div>
+    <button class="primary" onclick="alert('Оплата будет подключена на следующем этапе.')">
+      Скоро доступно
+    </button>
   </div>
-  <div class="level-pill" id="homeLevel">LEVEL 01</div>
- </div>
-
- <div class="section-head"><strong>Выбери режим</strong><span>5 GAME MODES</span></div>
- <div class="mode-grid">
-  <button class="mode-card" onclick="startClutch()">
-   <div class="mode-number">01 / PVP</div><div class="mode-icon">🎯</div>
-   <div class="mode-name">CLUTCH MASTER</div>
-   <div class="mode-desc">Решай раунды. Выживай. Побеждай.</div>
-  </button>
-  <button class="mode-card" onclick="showPage('maps')">
-   <div class="mode-number">02 / MAPS</div><div class="mode-icon">🗺️</div>
-   <div class="mode-name">MAP MASTER</div>
-   <div class="mode-desc">Знай карты лучше соперников.</div>
-  </button>
-  <button class="mode-card" onclick="startEconomy()">
-   <div class="mode-number">03 / MONEY</div><div class="mode-icon">💰</div>
-   <div class="mode-name">ECONOMY MASTER</div>
-   <div class="mode-desc">Управляй закупкой команды.</div>
-  </button>
-  <button class="mode-card" onclick="startDefuse()">
-   <div class="mode-number">04 / LOGIC</div><div class="mode-icon">💣</div>
-   <div class="mode-name">BOMB DEFUSE</div>
-   <div class="mode-desc">Логика, скорость и внимание.</div>
-  </button>
-  <button class="mode-card" onclick="startDaily()">
-   <div class="mode-number">05 / DAILY</div><div class="mode-icon">🏆</div>
-   <div class="mode-name">BRAIN ARENA</div>
-   <div class="mode-desc">Ежедневный вызов для лучших.</div>
-  </button>
-  <button class="mode-card" onclick="showPage('profile')">
-   <div class="mode-number">PLAYER</div><div class="mode-icon">🪖</div>
-   <div class="mode-name">YOUR PROFILE</div>
-   <div class="mode-desc">Твой ранг, статистика и медали.</div>
-  </button>
- </div>
-
- <div class="quick">
-  <div class="eyebrow">TODAY'S CHALLENGE</div>
-  <div class="quick-title">Покажи, на что способен.</div>
-  <p>Каждый день — новое испытание и награда за результат.</p>
-  <button class="btn secondary" onclick="startDaily()">ИГРАТЬ СЕЙЧАС →</button>
- </div>
-
- <div class="section-head"><strong>Твой прогресс</strong><span>PLAYER STATS</span></div>
- <div class="stat-grid">
-  <div class="stat"><b id="homeGames">0</b><span>ИГР</span></div>
-  <div class="stat"><b id="homeWins">0</b><span>ПОБЕД</span></div>
-  <div class="stat"><b id="homeAccuracy">0%</b><span>ТОЧНОСТЬ</span></div>
- </div>
+  <p class="bottom-note">Подписка пока не подключена. Это демонстрационный экран.</p>
 </section>
 
-<!-- CLUTCH -->
-<section class="page" id="clutch">
- <button class="back" onclick="showPage('home')">← ГЛАВНАЯ</button>
- <div class="screen-head"><div class="eyebrow">GAME MODE 01</div><h2>CLUTCH MASTER</h2><p>Один игрок. Сложная ситуация. Одно правильное решение.</p></div>
- <div class="mode-banner"><div class="big-icon">🎯</div><h2 id="clutchRound">1 VS 3</h2><p id="clutchIntro">Твоя команда проигрывает. Всё зависит от тебя.</p><div class="scenario-meta"><span class="tag" id="clutchMap">MIRAGE</span><span class="tag" id="clutchHP">42 HP</span><span class="tag">COMPETITIVE</span></div></div>
- <div class="scenario">
-  <div class="eyebrow">TACTICAL SITUATION</div>
-  <div class="scenario-title" id="clutchTitle">Что будешь делать?</div>
-  <div class="scenario-text" id="clutchText"></div>
-  <div class="answers" id="clutchAnswers"></div>
-  <div id="clutchFeedback"></div>
-  <button class="btn" id="clutchNext" style="display:none;margin-top:12px" onclick="nextClutch()">СЛЕДУЮЩАЯ СИТУАЦИЯ →</button>
- </div>
- <div class="small" id="clutchProgress">СИТУАЦИЯ 1 ИЗ 3</div>
-</section>
-
-<!-- MAPS -->
-<section class="page" id="maps">
- <button class="back" onclick="showPage('home')">← ГЛАВНАЯ</button>
- <div class="screen-head"><div class="eyebrow">GAME MODE 02</div><h2>MAP MASTER</h2><p>Знание карты — твоё преимущество.</p></div>
- <div id="mapList"></div>
-</section>
-
-<!-- MAP QUIZ -->
-<section class="page" id="mapquiz">
- <button class="back" onclick="showPage('maps')">← К КАРТАМ</button>
- <div class="eyebrow">MAP KNOWLEDGE TEST</div>
- <h2 id="mapQuizTitle">MIRAGE</h2>
- <div class="scenario">
-  <div class="small" id="mapQuizCount">ВОПРОС 1 ИЗ 3</div>
-  <div class="xp-track"><div class="xp-fill" id="mapQuizProgress"></div></div>
-  <div class="scenario-title" id="mapQuestion"></div>
-  <div class="answers" id="mapAnswers"></div>
-  <div id="mapFeedback"></div>
-  <button class="btn" id="mapNext" style="display:none;margin-top:12px" onclick="nextMapQuestion()">ДАЛЕЕ →</button>
- </div>
-</section>
-
-<!-- ECONOMY -->
-<section class="page" id="economy">
- <button class="back" onclick="showPage('home')">← ГЛАВНАЯ</button>
- <div class="screen-head"><div class="eyebrow">GAME MODE 03</div><h2>ECONOMY MASTER</h2><p>Хорошая команда думает не только о стрельбе, но и о деньгах.</p></div>
- <div class="mode-banner">
-  <div class="eyebrow">ROUND 12 • MATCH POINT</div>
-  <h2>Решение за тобой.</h2>
-  <p>Твоя команда проигрывает. Следующий раунд может решить исход матча.</p>
-  <div class="economy-board">
-   <div class="economy-box"><strong>$2,450</strong><span>ТВОИ ДЕНЬГИ</span></div>
-   <div class="economy-box"><strong>2–9</strong><span>СЧЁТ МАТЧА</span></div>
-   <div class="economy-box"><strong>$1,900</strong><span>СРЕДНИЙ БАЛАНС КОМАНДЫ</span></div>
-   <div class="economy-box"><strong>4</strong><span>ИГРОКА В ЖИВЫХ</span></div>
-  </div>
- </div>
- <div class="scenario">
-  <div class="eyebrow">YOUR DECISION</div>
-  <div class="scenario-title">Какую стратегию закупки выбираешь?</div>
-  <div class="answers" id="economyAnswers">
-   <button class="answer" onclick="economyAnswer(0)">🛒 Полный закуп — потратить почти всё на оружие и броню.</button>
-   <button class="answer" onclick="economyAnswer(1)">💰 Эко — сохранить деньги и купить минимум.</button>
-   <button class="answer" onclick="economyAnswer(2)">⚡ Форс — купить доступное оружие и попытаться переломить раунд.</button>
-  </div>
-  <div id="economyFeedback"></div>
-  <button class="btn" id="economyAgain" style="display:none;margin-top:12px" onclick="startEconomy()">ЕЩЁ ОДНА СИТУАЦИЯ</button>
- </div>
-</section>
-
-<!-- DEFUSE -->
-<section class="page" id="defuse">
- <button class="back" onclick="showPage('home')">← ГЛАВНАЯ</button>
- <div class="screen-head"><div class="eyebrow">GAME MODE 04</div><h2>BOMB DEFUSE</h2><p>Проверь внимание и скорость принятия решений.</p></div>
- <div class="mode-banner">
-  <div class="big-icon">💣</div><h2>БОМБА АКТИВИРОВАНА</h2>
-  <p>У тебя ограниченное время. Найди правильную комбинацию.</p>
-  <div class="economy-board">
-   <div class="economy-box"><strong id="defuseTimer">30</strong><span>СЕКУНД</span></div>
-   <div class="economy-box"><strong id="defuseStage">01 / 03</strong><span>ЭТАП</span></div>
-  </div>
- </div>
- <div class="scenario">
-  <div class="eyebrow">SECURITY SYSTEM</div>
-  <div class="scenario-title" id="defuseTitle">Внимательно изучи последовательность.</div>
-  <div class="scenario-text" id="defuseText">Запомни четыре символа.</div>
-  <div class="answers" id="defuseAnswers"></div>
-  <div id="defuseFeedback"></div>
- </div>
-</section>
-
-<!-- DAILY -->
-<section class="page" id="daily">
- <button class="back" onclick="showPage('home')">← ГЛАВНАЯ</button>
- <div class="screen-head"><div class="eyebrow">GAME MODE 05</div><h2>BRAIN ARENA</h2><p>Ежедневное испытание. Один шанс показать результат.</p></div>
- <div class="premium">
-  <div class="eyebrow">DAILY CHALLENGE</div>
-  <div style="font-size:36px;margin:12px 0">🏆</div>
-  <h2>THE BRAIN TEST</h2>
-  <p>Три тактических вопроса. Чем больше правильных ответов, тем выше награда.</p>
-  <div class="scenario-meta"><span class="tag">3 ВОПРОСА</span><span class="tag">ЕЖЕДНЕВНО</span><span class="tag">BP + XP</span></div>
- </div>
- <div class="scenario">
-  <div class="eyebrow">TODAY'S CHALLENGE</div>
-  <div class="scenario-title" id="dailyQuestion"></div>
-  <div class="answers" id="dailyAnswers"></div>
-  <div id="dailyFeedback"></div>
-  <button class="btn" id="dailyNext" style="display:none;margin-top:12px" onclick="nextDaily()">ДАЛЕЕ →</button>
-  <button class="btn secondary" id="dailyStart" onclick="startDailyQuiz()">НАЧАТЬ ИСПЫТАНИЕ</button>
- </div>
-</section>
-
-<!-- PROFILE -->
-<section class="page" id="profile">
- <div class="screen-head"><div class="eyebrow">PLAYER IDENTITY</div><h2>МОЙ ПРОФИЛЬ</h2></div>
- <div class="profile-hero">
-  <div class="avatar" id="profileAvatar">🪖</div>
-  <div class="profile-name" id="profileName">PLAYER</div>
-  <div class="small" id="profileCharacter">Оперативник CS2 BRAIN</div>
-  <div class="rank" id="profileRank">ROOKIE</div>
- </div>
- <div class="stat-grid">
-  <div class="stat"><b id="profileLevel">1</b><span>LEVEL</span></div>
-  <div class="stat"><b id="profileXP">0</b><span>XP</span></div>
-  <div class="stat"><b id="profileBP">0</b><span>BP</span></div>
- </div>
- <div class="panel">
-  <div class="section-head" style="margin-top:0"><strong>СТАТИСТИКА</strong><span>CAREER</span></div>
-  <div class="stat-grid">
-   <div class="stat"><b id="profileGames">0</b><span>ИГРЫ</span></div>
-   <div class="stat"><b id="profileWins">0</b><span>ПОБЕДЫ</span></div>
-   <div class="stat"><b id="profileAccuracy">0%</b><span>ТОЧНОСТЬ</span></div>
-  </div>
- </div>
- <div class="panel">
-  <div class="section-head" style="margin-top:0"><strong>ПЕРСОНАЖ</strong><span>CHOOSE YOUR SIDE</span></div>
-  <div class="mode-grid">
-   <button class="mode-card" onclick="chooseCharacter('lekha')"><div class="mode-icon">🟠</div><div class="mode-name">ЛЁХА</div><div class="mode-desc">Уверенный, весёлый, импульсивный.</div></button>
-   <button class="mode-card" onclick="chooseCharacter('kostya')"><div class="mode-icon">🔵</div><div class="mode-name">КОСТЯ</div><div class="mode-desc">Спокойный, умный, тактичный.</div></button>
-  </div>
- </div>
- <div class="panel">
-  <strong>ИЗМЕНИТЬ НИКНЕЙМ</strong>
-  <input id="nameInput" maxlength="20" placeholder="Твой никнейм">
-  <button class="btn secondary" onclick="saveName()">СОХРАНИТЬ</button>
- </div>
-</section>
-
-<!-- PREMIUM -->
-<section class="page" id="premium">
- <button class="back" onclick="showPage('home')">← ГЛАВНАЯ</button>
- <div class="premium">
-  <div class="eyebrow">THE FULL EXPERIENCE</div>
-  <h1>CS2 BRAIN<br><span>PRO.</span></h1>
-  <p>Открой полную версию арены. Больше испытаний, статистики и возможностей.</p>
-  <div class="premium-price">$0.30</div>
-  <div class="small">РАЗОВАЯ ПОКУПКА • LIFETIME ACCESS</div>
- </div>
- <div class="panel">
-  <h3>В PRO ВЕРСИИ</h3>
-  <div class="feature">Все уровни и кампании карт</div>
-  <div class="feature">Расширенные сценарии CLUTCH MASTER</div>
-  <div class="feature">Полная статистика и история матчей</div>
-  <div class="feature">Дополнительные ежедневные испытания</div>
-  <div class="feature">Эксклюзивные ранги и медали</div>
-  <div class="feature">Новые режимы и игровые обновления</div>
- </div>
- <div class="panel">
-  <div class="eyebrow">COMING SOON</div>
-  <h3>PREMIUM ACCESS</h3>
-  <p>Платёжная система ещё не подключена. Сейчас это демонстрация будущего предложения — деньги не списываются.</p>
-  <button class="btn" disabled>СКОРО БУДЕТ ДОСТУПНО</button>
- </div>
-</section>
-
-<!-- RESULT -->
-<section class="page" id="result">
- <div class="result">
-  <div class="result-icon" id="resultIcon">🏆</div>
-  <div class="eyebrow">MATCH REPORT</div>
-  <h2 id="resultTitle">ОТЛИЧНАЯ ИГРА</h2>
-  <div class="result-score" id="resultScore">+100 XP</div>
-  <p id="resultDescription">Ты показал хороший результат.</p>
-  <div class="panel">
-   <div class="stat-grid">
-    <div class="stat"><b id="resultCorrect">0</b><span>ПРАВИЛЬНО</span></div>
-    <div class="stat"><b id="resultBP">0</b><span>НАГРАДА BP</span></div>
-    <div class="stat"><b id="resultXP">0</b><span>НАГРАДА XP</span></div>
-   </div>
-  </div>
-  <button class="btn" onclick="showPage('home')">ВЕРНУТЬСЯ НА БАЗУ</button>
-  <button class="btn secondary" style="margin-top:9px" onclick="quickPlay()">ЕЩЁ ОДИН МАТЧ</button>
- </div>
-</section>
-
-<!-- ONBOARDING -->
-<section class="page" id="welcome">
- <div class="hero" style="min-height:270px">
-  <div class="eyebrow">WELCOME, OPERATIVE</div>
-  <h1>YOUR GAME.<br><span>YOUR RULES.</span></h1>
-  <p>Добро пожаловать в CS2 BRAIN.</p>
-  <img class="hero-art" src="https://raw.githubusercontent.com/minetprivet2007-dot/cs2-brain/main/A5B7A42C-BC82-48EA-8E1B-988CA8C9C42C.png">
- </div>
- <div class="panel">
-  <h2>Как тебя зовут?</h2>
-  <input id="welcomeName" maxlength="20" placeholder="Введи игровой никнейм">
-  <h3>Выбери своего напарника</h3>
-  <div class="mode-grid">
-   <button class="mode-card" onclick="setOnboardCharacter('lekha')"><div class="mode-icon">🟠</div><div class="mode-name">ЛЁХА</div><div class="mode-desc">«Брат, погнали! Сейчас наведём тут шороху!»</div></button>
-   <button class="mode-card" onclick="setOnboardCharacter('kostya')"><div class="mode-icon">🔵</div><div class="mode-name">КОСТЯ</div><div class="mode-desc">«Сначала план. Потом победа.»</div></button>
-  </div>
-  <div class="small" id="onboardChoice">Выбери бойца и введи никнейм.</div>
-  <button class="btn" style="margin-top:13px" onclick="finishOnboarding()">ВОЙТИ В АРЕНУ →</button>
- </div>
-</section>
+</div>
 
 <nav class="nav">
- <button class="active" onclick="showPage('home',this)"><span>⌂</span>ГЛАВНАЯ</button>
- <button onclick="showPage('maps',this)"><span>▦</span>КАРТЫ</button>
- <button onclick="quickPlay()"><span>⚡</span>ИГРАТЬ</button>
- <button onclick="showPage('premium',this)"><span>✦</span>PRO</button>
- <button onclick="showPage('profile',this)"><span>◈</span>ПРОФИЛЬ</button>
+  <button class="active" id="navHome" onclick="showScreen('home')">
+    <span>⌂</span>Главная
+  </button>
+  <button id="navPro" onclick="showScreen('pro')">
+    <span>✦</span>PRO
+  </button>
 </nav>
-</div>
-<div class="toast" id="toast"></div>
 
 <script>
-const $=id=>document.getElementById(id);
-const KEY='cs2brain_';
-const read=(k,d='')=>localStorage.getItem(KEY+k)??d;
-const write=(k,v)=>localStorage.setItem(KEY+k,String(v));
-const num=(k,d=0)=>Number(read(k,d));
-const charNames={lekha:'ЛЁХА',kostya:'КОСТЯ'};
-let chosenOnboard='';
-let clutchIndex=0,clutchScore=0,clutchAnswered=false;
-let mapCurrent='Mirage',mapIndex=0,mapScore=0,mapAnswered=false;
-let dailyIndex=0,dailyScore=0,dailyAnswered=false;
-let defuseStage=0,defuseSequence=[],defuseInput=[],defuseClock=null,defuseTime=30;
-let economyDone=false;
-
-function level(){return Math.floor(num('xp')/100)+1}
-function xpProgress(){return num('xp')%100}
-function rank(){
- const l=level();
- if(l>=25)return 'BRAIN LEGEND';
- if(l>=18)return 'CS2 MASTER';
- if(l>=12)return 'ELITE BRAIN';
- if(l>=8)return 'GOLD BRAIN';
- if(l>=4)return 'SILVER BRAIN';
- return 'ROOKIE';
-}
-function addXP(v){write('xp',num('xp')+v)}
-function addBP(v){write('balance',num('balance')+v)}
-function toast(msg){
- const t=$('toast');t.textContent=msg;t.style.display='block';
- clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2300);
-}
-function showPage(id,button){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- $(id).classList.add('active');
- if(button){
-  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
-  button.classList.add('active');
- }else{
-  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
-  const index={home:0,maps:1,premium:3,profile:4}[id];
-  if(index!==undefined)document.querySelectorAll('.nav button')[index].classList.add('active');
- }
- updateUI();window.scrollTo(0,0);
-}
-function quickPlay(){
- startClutch();
-}
-function updateUI(){
- const xp=num('xp'),bp=num('balance'),lv=level();
- $('homeBP').textContent=bp.toLocaleString('ru-RU');
- $('homeXP').style.width=xpProgress()+'%';
- $('homeXPText').textContent=xpProgress()+' / 100 XP';
- $('homeLevel').textContent='LEVEL '+String(lv).padStart(2,'0');
- $('homeGames').textContent=num('games');
- $('homeWins').textContent=num('wins');
- $('homeAccuracy').textContent=num('answers')?Math.round(num('correct')/num('answers')*100)+'%':'0%';
- $('profileName').textContent=read('nickname','PLAYER');
- $('profileCharacter').textContent='Оперативник '+(charNames[read('character')]||'CS2 BRAIN');
- $('profileAvatar').textContent=read('character')==='lekha'?'🟠':'🔵';
- $('profileRank').textContent=rank();
- $('profileLevel').textContent=lv;
- $('profileXP').textContent=xp;
- $('profileBP').textContent=bp;
- $('profileGames').textContent=num('games');
- $('profileWins').textContent=num('wins');
- $('profileAccuracy').textContent=num('answers')?Math.round(num('correct')/num('answers')*100)+'%':'0%';
- $('nameInput').value=read('nickname');
- renderMaps();
-}
-function setOnboardCharacter(c){
- chosenOnboard=c;$('onboardChoice').textContent='Выбран боец: '+charNames[c];
-}
-function finishOnboarding(){
- const n=$('welcomeName').value.trim();
- if(!n){toast('Сначала введи никнейм');return}
- if(!chosenOnboard){toast('Выбери бойца');return}
- write('nickname',n);write('character',chosenOnboard);
- showPage('home');
-}
-function chooseCharacter(c){
- write('character',c);toast('Теперь с тобой '+charNames[c]);updateUI();
-}
-function saveName(){
- const n=$('nameInput').value.trim();
- if(!n)return toast('Введи никнейм');
- write('nickname',n);toast('Никнейм обновлён');updateUI();
-}
-function finishGame(correct,total,mode){
- const bp=correct*35+20,xp=correct*40+15;
- addBP(bp);addXP(xp);
- write('games',num('games')+1);
- write('answers',num('answers')+total);
- write('correct',num('correct')+correct);
- if(correct===total)write('wins',num('wins')+1);
- $('resultIcon').textContent=correct===total?'🏆':correct>0?'🎯':'🧠';
- $('resultTitle').textContent=correct===total?'ИДЕАЛЬНО!':correct>0?'ХОРОШАЯ ИГРА':'ЕСТЬ КУДА РАСТИ';
- $('resultScore').textContent='+'+xp+' XP';
- $('resultDescription').textContent=mode+' • '+correct+' из '+total+' правильных решений. '+(correct===total?'Безупречная работа.':'Каждая игра делает тебя сильнее.');
- $('resultCorrect').textContent=correct+'/'+total;
- $('resultBP').textContent=bp;
- $('resultXP').textContent=xp;
- showPage('result');
-}
-function answerButtons(container,answers,correct,callback){
- container.innerHTML='';
- answers.forEach((a,i)=>{
-  const b=document.createElement('button');b.className='answer';b.textContent=a;
-  b.onclick=()=>callback(i,b,correct);
-  container.appendChild(b);
- });
-}
-function lockAnswers(container,correctIndex,selected){
- [...container.children].forEach((b,i)=>{
-  b.disabled=true;
-  if(i===correctIndex)b.classList.add('good');
-  else if(i===selected)b.classList.add('bad');
- });
+const tg = window.Telegram?.WebApp;
+if (tg) {
+  tg.ready();
+  tg.expand();
 }
 
-/* CLUTCH MASTER */
-const clutchScenarios=[
- {round:'1 VS 3',map:'MIRAGE',hp:'42 HP',intro:'Ты остался один. На кону весь раунд.',title:'Бомба установлена на A. Что делать?',text:'Ты играешь за CT. До взрыва осталось около 25 секунд. У тебя 42 HP. Известно, что противник может держать выход с Palace.',answers:['Бежать прямо через открытый A','Использовать укрытия и проверить опасные позиции','Спрятаться на респауне'],correct:1,explain:'Укрытия и последовательная проверка позиций уменьшают риск получить урон сразу от нескольких противников.'},
- {round:'1 VS 2',map:'DUST2',hp:'65 HP',intro:'Ты знаешь, что один соперник был замечен у Long.',title:'Как использовать информацию?',text:'Ты защищаешь B. Один противник замечен на Long, второй не раскрыт. У тебя есть возможность изменить позицию.',answers:['Игнорировать информацию и стоять на месте','Сразу выбежать на Long','Учитывать позицию первого и не забывать о втором'],correct:2,explain:'Информация помогает, но неизвестная позиция остаётся угрозой. Нельзя отдавать всю карту ради одного контакта.'},
- {round:'1 VS 1',map:'INFERNO',hp:'28 HP',intro:'Последний соперник. Решение определит раунд.',title:'Соперник может ожидать твоего выхода.',text:'Ты атакующий. Бомба установлена. Противник не раскрывает позицию. У тебя мало здоровья, но есть время.',answers:['Проверить возможные позиции и не торопиться','Прыгнуть в открытую зону','Отменить атаку и уйти на респаун'],correct:0,explain:'Контроль времени и аккуратная проверка позиций помогают не отдавать преимущество.'}
-];
-function startClutch(){clutchIndex=0;clutchScore=0;showPage('clutch');renderClutch()}
-function renderClutch(){
- const s=clutchScenarios[clutchIndex];clutchAnswered=false;
- $('clutchRound').textContent=s.round;$('clutchMap').textContent=s.map;$('clutchHP').textContent=s.hp;
- $('clutchIntro').textContent=s.intro;$('clutchTitle').textContent=s.title;$('clutchText').textContent=s.text;
- $('clutchProgress').textContent='СИТУАЦИЯ '+(clutchIndex+1)+' ИЗ '+clutchScenarios.length;
- $('clutchFeedback').innerHTML='';$('clutchNext').style.display='none';
- answerButtons($('clutchAnswers'),s.answers,s.correct,(i,b)=>{
-  if(clutchAnswered)return;clutchAnswered=true;
-  const ok=i===s.correct;if(ok)clutchScore++;
-  lockAnswers($('clutchAnswers'),s.correct,i);
-  $('clutchFeedback').innerHTML='<div class="feedback '+(ok?'good':'bad')+'">'+(ok?'✓ ПРАВИЛЬНО. ':'✕ НЕ СОВСЕМ. ')+s.explain+'</div>';
-  $('clutchNext').style.display='block';
-  $('clutchNext').textContent=clutchIndex===2?'ЗАВЕРШИТЬ МАТЧ':'СЛЕДУЮЩАЯ СИТУАЦИЯ →';
- });
-}
-function nextClutch(){
- if(clutchIndex<2){clutchIndex++;renderClutch()}
- else finishGame(clutchScore,3,'CLUTCH MASTER');
+const API_URL = "";
+
+const tools = {
+  reply: {
+    title:"Ответить за меня",
+    desc:"Вставь сообщение, на которое нужно ответить. Мы подготовим вариант ответа.",
+    label:"Сообщение",
+    placeholder:"Вставь сообщение сюда..."
+  },
+  document: {
+    title:"Разобрать документ",
+    desc:"Вставь текст документа — разберём его простыми словами.",
+    label:"Текст документа",
+    placeholder:"Вставь текст документа..."
+  },
+  translate: {
+    title:"Перевести текст",
+    desc:"Вставь текст и укажи язык, на который нужно перевести.",
+    label:"Текст и язык перевода",
+    placeholder:"Например: Hello! Переведи на русский..."
+  },
+  write: {
+    title:"Написать текст",
+    desc:"Опиши, что нужно написать, и укажи желаемый стиль.",
+    label:"Твоя задача",
+    placeholder:"Например: напиши вежливую жалобу..."
+  },
+  calculate: {
+    title:"Посчитать",
+    desc:"Введи математическое выражение.",
+    label:"Пример",
+    placeholder:"Например: 1250 * 0.15"
+  },
+  plan: {
+    title:"План на день",
+    desc:"Перечисли свои дела — поможем расставить приоритеты.",
+    label:"Твои задачи",
+    placeholder:"1. Работа\n2. Покупки\n3. Тренировка..."
+  }
+};
+
+let currentTool = "";
+
+function showScreen(name) {
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById(name).classList.add("active");
+  document.getElementById("navHome").classList.toggle("active",name==="home");
+  document.getElementById("navPro").classList.toggle("active",name==="pro");
+  window.scrollTo(0,0);
 }
 
-/* MAP MASTER */
-const mapData=[
- {name:'Mirage',level:1,icon:'🏜️',desc:'Классическая карта с открытым центром.',q:[
-  ['Как называется центральная зона карты Mirage?',['Mid','Long','Banana'],0,'Mid — центральная часть карты.'],
-  ['Какая зона обозначается буквой A?',['Точка установки A','Респаун CT','Центр карты'],0,'A — одна из двух точек установки бомбы.'],
-  ['Что важно контролировать при игре через центр?',['Только собственный респаун','Информацию о проходах и позициях','Только количество патронов'],1,'Контроль центра даёт информацию о перемещениях противника.']
- ]},
- {name:'Dust2',level:3,icon:'🌵',desc:'Открытые линии и важный контроль центра.',q:[
-  ['Как называется длинный проход на Dust2?',['Long A','Banana','Connector'],0,'Long A — длинный проход в сторону точки A.'],
-  ['Какой объект соединяет центральные зоны карты?',['Mid Doors','Palace','Apartments'],0,'Mid Doors — важная часть центрального маршрута.'],
-  ['Почему контроль центра важен?',['Он всегда гарантирует победу','Даёт варианты ротации и информацию','Отключает таймер'],1,'Контроль Mid влияет на перемещение и принятие решений.']
- ]},
- {name:'Inferno',level:5,icon:'🔥',desc:'Узкие проходы и борьба за пространство.',q:[
-  ['Как игроки обычно называют узкий проход у точки B?',['Banana','Long','Ramp'],0,'Banana — характерный проход на Inferno.'],
-  ['Как называется точка установки у церкви?',['B','A','Mid'],0,'Церковь расположена в районе B.'],
-  ['Что особенно важно на узких проходах?',['Игнорировать гранаты','Контролировать пространство и утилити','Всегда идти одному'],1,'Гранаты и командная работа особенно важны в узких проходах.']
- ]},
- {name:'Nuke',level:8,icon:'☢️',desc:'Вертикальная структура и сложные ротации.',q:[
-  ['Что особенно отличает Nuke?',['Вертикальные уровни','Только открытая пустыня','Отсутствие закрытых помещений'],0,'На Nuke важны верхний и нижний уровни.'],
-  ['Как называется нижняя точка?',['B','A','Long'],0,'Нижняя точка установки — B.'],
-  ['Что нужно учитывать при ротации?',['Только число патронов','Разницу между верхним и нижним уровнем','Цвет команды'],1,'Вертикальная структура меняет маршруты и время ротации.']
- ]},
- {name:'Ancient',level:12,icon:'🏛️',desc:'Руины, узкие маршруты и контроль центра.',q:[
-  ['Какой тип карты Ancient?',['Древние руины','Космическая станция','Промышленный завод'],0,'Ancient оформлена в тематике древних руин.'],
-  ['Что даёт контроль центра?',['Варианты выхода и ротации','Автоматическую победу','Дополнительные деньги'],0,'Центр открывает варианты перемещения по карте.'],
-  ['Как лучше действовать на сложном маршруте?',['Проверять позиции и работать командой','Бежать без информации','Не учитывать гранаты'],0,'Информация и командная игра снижают риск.']
- ]},
- {name:'Anubis',level:15,icon:'🐍',desc:'Сложные проходы и борьба за контроль.',q:[
-  ['В какой тематике оформлена Anubis?',['Древний Египет','Космос','Снежная база'],0,'Anubis использует тематику древнего Египта.'],
-  ['Что важно при игре на карте с несколькими проходами?',['Контроль информации','Игнорирование мини-карты','Постоянный одиночный выход'],0,'Контроль информации помогает выбирать направление.'],
-  ['Что помогает команде занять точку?',['Согласованные действия','Случайные перемещения','Отказ от коммуникации'],0,'Согласованная команда эффективнее занимает точку.']
- ]}
-];
-function renderMaps(){
- const list=$('mapList');if(!list)return;list.innerHTML='';
- mapData.forEach(m=>{
-  const unlocked=level()>=m.level;
-  const card=document.createElement('div');card.className='map-card';
-  card.innerHTML='<div class="map-visual">'+m.icon+'</div><div class="map-top"><strong>'+m.name+'</strong><span class="map-level">'+(unlocked?'OPEN':'LEVEL '+m.level)+'</span></div><p>'+m.desc+'</p><button class="btn '+(unlocked?'':'secondary')+'" '+(!unlocked?'disabled':'')+'>'+(unlocked?'НАЧАТЬ ТРЕНИРОВКУ →':'ЗАБЛОКИРОВАНО')+'</button>';
-  card.querySelector('button').onclick=()=>startMapQuiz(m.name);
-  list.appendChild(card);
- });
-}
-function startMapQuiz(name){
- const m=mapData.find(x=>x.name===name);if(!m||level()<m.level)return;
- mapCurrent=name;mapIndex=0;mapScore=0;showPage('mapquiz');renderMapQuestion();
-}
-function renderMapQuestion(){
- const m=mapData.find(x=>x.name===mapCurrent),q=m.q[mapIndex];mapAnswered=false;
- $('mapQuizTitle').textContent=m.name.toUpperCase();
- $('mapQuizCount').textContent='ВОПРОС '+(mapIndex+1)+' ИЗ 3';
- $('mapQuizProgress').style.width=((mapIndex+1)/3*100)+'%';
- $('mapQuestion').textContent=q[0];$('mapFeedback').innerHTML='';$('mapNext').style.display='none';
- answerButtons($('mapAnswers'),q[1],q[2],(i)=>{
-  if(mapAnswered)return;mapAnswered=true;
-  if(i===q[2])mapScore++;
-  lockAnswers($('mapAnswers'),q[2],i);
-  $('mapFeedback').innerHTML='<div class="feedback '+(i===q[2]?'good':'bad')+'">'+(i===q[2]?'✓ Верно. ':'✕ Неверно. ')+q[3]+'</div>';
-  $('mapNext').style.display='block';
-  $('mapNext').textContent=mapIndex===2?'ЗАВЕРШИТЬ ТЕСТ':'ДАЛЕЕ →';
- });
-}
-function nextMapQuestion(){
- if(mapIndex<2){mapIndex++;renderMapQuestion()}
- else finishGame(mapScore,3,'MAP MASTER • '+mapCurrent.toUpperCase());
+function openTool(name) {
+  currentTool = name;
+  const t = tools[name];
+  document.getElementById("toolTitle").textContent = t.title;
+  document.getElementById("toolDescription").textContent = t.desc;
+  document.getElementById("fieldLabel").textContent = t.label;
+  document.getElementById("userText").placeholder = t.placeholder;
+  document.getElementById("userText").value = "";
+  document.getElementById("result").classList.remove("show");
+  showScreen("tool");
 }
 
-/* ECONOMY MASTER */
-function startEconomy(){
- economyDone=false;$('economyFeedback').innerHTML='';$('economyAgain').style.display='none';
- $('economyAnswers').style.display='grid';
- [...$('economyAnswers').children].forEach(b=>b.disabled=false);
- showPage('economy');
-}
-function economyAnswer(i){
- if(economyDone)return;economyDone=true;
- const good=i===1;
- const explanations=[
-  'Полный закуп может быть слишком рискованным при слабом командном бюджете. Важно оценить экономику всей команды.',
-  'Сохранение денег может дать возможность сделать более сильный закуп в следующем раунде. Но нужно учитывать счёт и ситуацию.',
-  'Форс может застать противника врасплох, но команда рискует потерять остатки экономики.'
- ];
- if(good)write('correct',num('correct')+1);
- write('answers',num('answers')+1);
- const buttons=[...$('economyAnswers').children];
- buttons.forEach((b,j)=>{b.disabled=true;if(j===1)b.classList.add('good');else if(j===i)b.classList.add('bad')});
- $('economyFeedback').innerHTML='<div class="feedback '+(good?'good':'bad')+'">'+(good?'✓ ХОРОШЕЕ РЕШЕНИЕ. ':'ТАКОЖЕ ВОЗМОЖНЫЙ ВАРИАНТ, НО НЕ ЛУЧШИЙ. ')+explanations[i]+'</div>';
- $('economyAgain').style.display='block';
- addXP(good?35:15);addBP(good?35:15);write('games',num('games')+1);
- if(good)write('wins',num('wins')+1);
- updateUI();
-}
+async function runTool() {
+  const value = document.getElementById("userText").value.trim();
+  const result = document.getElementById("result");
 
-/* BOMB DEFUSE */
-function startDefuse(){
- stopDefuse();defuseStage=0;defuseTime=30;defuseInput=[];
- showPage('defuse');renderDefuse();
- defuseClock=setInterval(()=>{
-  defuseTime--;$('defuseTimer').textContent=defuseTime;
-  if(defuseTime<=0){stopDefuse();finishGame(0,3,'BOMB DEFUSE');}
- },1000);
-}
-function stopDefuse(){if(defuseClock){clearInterval(defuseClock);defuseClock=null}}
-function renderDefuse(){
- $('defuseStage').textContent=String(defuseStage+1).padStart(2,'0')+' / 03';
- $('defuseFeedback').innerHTML='';
- const icons=['▲','●','◆','■'];
- if(defuseStage===0){
-  defuseSequence=Array.from({length:4},()=>Math.floor(Math.random()*4));
-  $('defuseTitle').textContent='ЗАПОМНИ ПОСЛЕДОВАТЕЛЬНОСТЬ';
-  $('defuseText').textContent='Изучи код. Через три секунды символы исчезнут.';
-  $('defuseAnswers').innerHTML='<div class="feedback" style="text-align:center;font-size:24px;letter-spacing:8px">'+defuseSequence.map(x=>icons[x]).join('')+'</div>';
-  setTimeout(()=>{
-   if(!$('defuse').classList.contains('active')||defuseStage!==0)return;
-   $('defuseAnswers').innerHTML='';
-   $('defuseText').textContent='Повтори последовательность, нажимая на символы по порядку.';
-   icons.forEach((icon,i)=>{
-    const b=document.createElement('button');b.className='answer';b.textContent=icon;b.style.fontSize='23px';b.style.textAlign='center';
-    b.onclick=()=>defuseTap(i);$('defuseAnswers').appendChild(b);
-   });
-  },3000);
- }else if(defuseStage===1){
-  $('defuseTitle').textContent='ПРОВЕРКА КОДА';
-  $('defuseText').textContent='Сколько будет 7 × 6 − 8?';
-  answerButtons($('defuseAnswers'),['32','34','36','40'],1,(i)=>{
-   lockAnswers($('defuseAnswers'),1,i);
-   $('defuseFeedback').innerHTML='<div class="feedback '+(i===1?'good':'bad')+'">'+(i===1?'Верно!':'Неверно. Правильный ответ — 34.')+'</div>';
-   setTimeout(()=>advanceDefuse(i===1),700);
-  });
- }else{
-  $('defuseTitle').textContent='ПОСЛЕДНИЙ ШАГ';
-  $('defuseText').textContent='Какой провод нужно отключить? В инструкции указан синий провод.';
-  const colors=['🔴 Красный','🔵 Синий','🟡 Жёлтый','🟢 Зелёный'];
-  answerButtons($('defuseAnswers'),colors,1,(i)=>{
-   lockAnswers($('defuseAnswers'),1,i);
-   $('defuseFeedback').innerHTML='<div class="feedback '+(i===1?'good':'bad')+'">'+(i===1?'Система отключена!':'Неверный провод.')+'</div>';
-   setTimeout(()=>{stopDefuse();finishGame(i===1?3:2,3,'BOMB DEFUSE')},800);
-  });
- }
-}
-function defuseTap(i){
- const expected=defuseSequence[defuseInput.length];
- if(i!==expected){
-  $('defuseFeedback').innerHTML='<div class="feedback bad">Ошибка последовательности. Попробуй заново.</div>';
-  defuseInput=[];return;
- }
- defuseInput.push(i);
- if(defuseInput.length===4){
-  $('defuseFeedback').innerHTML='<div class="feedback good">Код принят!</div>';
-  setTimeout(()=>advanceDefuse(true),650);
- }
-}
-function advanceDefuse(success){
- if(!success){stopDefuse();finishGame(1,3,'BOMB DEFUSE');return}
- defuseStage++;
- if(defuseStage>=3){stopDefuse();finishGame(3,3,'BOMB DEFUSE')}
- else renderDefuse();
-}
+  if (!value) {
+    alert("Сначала введи текст.");
+    return;
+  }
 
-/* DAILY CHALLENGE */
-const dailyQuestions=[
- {q:'Твоя команда проигрывает по деньгам. Что важнее всего оценить перед закупкой?',a:['Только своё оружие','Экономику всей команды и следующий раунд','Цвет скинов'],c:1},
- {q:'Ты получил информацию о двух противниках на одном направлении. Что делать?',a:['Передать информацию команде и оценить свободные зоны','Молча идти в одиночку','Игнорировать информацию'],c:0},
- {q:'В клатче 1 на 1 противник не раскрывает позицию. Что разумнее?',a:['Сразу выбежать на открытое место','Учитывать таймер и проверять вероятные позиции','Отдать оружие'],c:1}
-];
-function startDaily(){
- const today=new Date().toDateString();
- if(read('dailyDate')===today){toast('Сегодняшнее испытание уже пройдено');return showPage('daily')}
- dailyIndex=0;dailyScore=0;dailyAnswered=false;
- showPage('daily');
- $('dailyStart').style.display='block';$('dailyStart').textContent='НАЧАТЬ ИСПЫТАНИЕ';
- $('dailyQuestion').textContent='Готов проверить свои решения?';
- $('dailyAnswers').innerHTML='';$('dailyFeedback').innerHTML='';$('dailyNext').style.display='none';
-}
-function startDailyQuiz(){
- if(read('dailyDate')===new Date().toDateString())return toast('Испытание уже пройдено');
- dailyIndex=0;dailyScore=0;
- $('dailyStart').style.display='none';renderDaily();
-}
-function renderDaily(){
- const q=dailyQuestions[dailyIndex];dailyAnswered=false;
- $('dailyQuestion').textContent='ВОПРОС '+(dailyIndex+1)+': '+q.q;
- $('dailyFeedback').innerHTML='';$('dailyNext').style.display='none';
- answerButtons($('dailyAnswers'),q.a,q.c,(i)=>{
-  if(dailyAnswered)return;dailyAnswered=true;
-  if(i===q.c)dailyScore++;
-  lockAnswers($('dailyAnswers'),q.c,i);
-  $('dailyFeedback').innerHTML='<div class="feedback '+(i===q.c?'good':'bad')+'">'+(i===q.c?'✓ Отлично!':'✕ Не совсем. Подумай о ситуации ещё раз.')+'</div>';
-  $('dailyNext').style.display='block';
-  $('dailyNext').textContent=dailyIndex===2?'ЗАВЕРШИТЬ':'СЛЕДУЮЩИЙ ВОПРОС →';
- });
-}
-function nextDaily(){
- if(dailyIndex<2){dailyIndex++;renderDaily()}
- else{
-  write('dailyDate',new Date().toDateString());
-  finishGame(dailyScore,3,'BRAIN ARENA • DAILY');
- }
-}
+  if (currentTool === "calculate") {
+    try {
+      const expression = value.replace(/\s/g,"");
+      if (!/^[0-9+\-*/().%]+$/.test(expression)) throw Error();
+      const tokens = expression.match(/(?:\d+\.?\d*|\.\d+|[()+\-*/%])/g);
+      if (!tokens || tokens.join("") !== expression) throw Error();
 
-/* START */
-if(read('xp')==='')write('xp',0);
-if(read('balance')==='')write('balance',0);
-if(read('games')==='')write('games',0);
-if(read('wins')==='')write('wins',0);
-if(read('answers')==='')write('answers',0);
-if(read('correct')==='')write('correct',0);
+      let pos = 0;
+      function factor() {
+        if (tokens[pos] === "-") { pos++; return -factor(); }
+        if (tokens[pos] === "+") { pos++; return factor(); }
+        if (tokens[pos] === "(") {
+          pos++;
+          const v = sum();
+          if (tokens[pos++] !== ")") throw Error();
+          return v;
+        }
+        const v = Number(tokens[pos++]);
+        if (!Number.isFinite(v)) throw Error();
+        return v;
+      }
+      function product() {
+        let v = factor();
+        while (["*","/","%"].includes(tokens[pos])) {
+          const op = tokens[pos++];
+          const n = factor();
+          if ((op === "/" || op === "%") && n === 0) throw Error();
+          v = op === "*" ? v*n : op === "/" ? v/n : v%n;
+        }
+        return v;
+      }
+      function sum() {
+        let v = product();
+        while (tokens[pos] === "+" || tokens[pos] === "-") {
+          const op = tokens[pos++];
+          const n = product();
+          v = op === "+" ? v+n : v-n;
+        }
+        return v;
+      }
+      const answer = sum();
+      if (pos !== tokens.length || !Number.isFinite(answer)) throw Error();
+      result.textContent = "Результат: " + answer;
+    } catch(e) {
+      result.textContent = "Не получилось распознать выражение. Проверь запись.";
+    }
+    result.classList.add("show");
+    return;
+  }
 
-if(!read('nickname')||!read('character')){
- showPage('welcome');
-}else{
- showPage('home');
+  if (!API_URL) {
+    result.textContent =
+      "Твой запрос принят!\n\nСейчас мы подключаем интеллектуальный движок DOIT. Эта функция заработает после подключения защищённого серверного API.\n\nТвой текст:\n" + value;
+    result.classList.add("show");
+    return;
+  }
+
+  result.textContent = "Обрабатываем запрос...";
+  result.classList.add("show");
+
+  try {
+    const response = await fetch(API_URL,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({tool:currentTool,text:value})
+    });
+    const data = await response.json();
+    if (!response.ok) throw Error(data.error || "Ошибка сервера");
+    result.textContent = data.answer || "Ответ получен.";
+  } catch(e) {
+    result.textContent = "Не удалось выполнить запрос. Попробуй позже.";
+  }
 }
 </script>
 </body>
