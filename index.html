@@ -120,7 +120,14 @@ header{
   box-shadow:0 0 25px #42f58a30,inset 0 0 25px #42f58a13,0 15px 35px #0009;
   animation:float 4s ease-in-out infinite;
 }
-.robot-circle svg{width:112px;height:112px;filter:drop-shadow(0 0 10px #42f58a45)}
+..robot-circle img{
+  display:block;
+  width:112px;
+  height:112px;
+  object-fit:contain;
+  border-radius:50%;
+}
+}
 @keyframes float{
   0%,100%{transform:translateY(0)}
   50%{transform:translateY(-7px)}
@@ -164,6 +171,12 @@ header{
   box-shadow:0 0 15px #42f58a20;
 }
 .mini-robot svg{width:34px}
+.mini-robot img{
+  width:34px;
+  height:34px;
+  object-fit:contain;
+  border-radius:50%;
+}
 .chat-identity strong{font-size:15px;display:block}
 .chat-identity small{color:var(--green);font-size:10px;letter-spacing:1px;display:block;margin-top:3px}
 .top-actions{display:flex;gap:7px;flex-shrink:0}
@@ -206,6 +219,11 @@ header{
   animation:float 4s ease-in-out infinite;
 }
 .empty-orb svg{width:65px}
+.empty-orb img{
+  width:65px;
+  height:65px;
+  object-fit:contain;
+}
 .chat-empty h3{font-size:21px;margin:0 0 9px}
 .chat-empty p{color:var(--muted);font-size:12px;line-height:1.6;max-width:250px;margin:0}
 .suggestions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:23px}
@@ -617,7 +635,11 @@ header{
   <div class="worlds">
     <button class="world-card personal" onclick="showScreen('personal')">
       <div class="card-glow"></div>
-      <div class="robot-wrap"><div class="robot-circle"><svg viewBox="0 0 140 140" fill="none"><path d="M70 13V25" stroke="#42f58a" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="10" r="5" fill="#42f58a"/><rect x="25" y="29" width="90" height="78" rx="29" fill="url(#body)"/><rect x="35" y="39" width="70" height="57" rx="21" fill="#111d15" stroke="#42f58a" stroke-opacity=".4"/><ellipse cx="54" cy="63" rx="7" ry="9" fill="#42f58a"/><ellipse cx="86" cy="63" rx="7" ry="9" fill="#42f58a"/><path d="M55 80Q70 92 85 80" stroke="#42f58a" stroke-width="3.5" stroke-linecap="round"/><path d="M25 57H15M115 57H125" stroke="#42f58a" stroke-width="6" stroke-linecap="round"/><path d="M48 107V119M92 107V119" stroke="#42f58a" stroke-width="7" stroke-linecap="round"/><defs><linearGradient id="body" x1="30" y1="25" x2="105" y2="110"><stop stop-color="#65796a"/><stop offset=".45" stop-color="#263b2d"/><stop offset="1" stop-color="#101711"/></linearGradient></defs></svg></div></div>
+      <div class="robot-wrap">
+        <div class="robot-circle">
+          <img src="IMG_7563.jpeg" alt="DOIT robot">
+        </div>
+      </div>
       <div class="card-content"><div class="card-tag">YOUR PERSONAL INTELLIGENCE</div><h2>PERSONAL</h2><p>Твой личный ИИ. Один чат, собственная память и безграничные возможности.</p></div>
       <div class="card-bottom">ENTER PERSONAL <span class="arrow">→</span></div>
     </button>
@@ -635,7 +657,9 @@ header{
   <button class="back" onclick="showScreen('home')">← ВСЕ МИРЫ</button>
   <div class="chat-top">
     <div class="chat-identity">
-      <div class="mini-robot"><svg viewBox="0 0 100 100" fill="none"><rect x="16" y="23" width="68" height="57" rx="19" fill="#263b2d" stroke="#42f58a"/><rect x="25" y="32" width="50" height="37" rx="12" fill="#101711"/><circle cx="39" cy="49" r="5" fill="#42f58a"/><circle cx="61" cy="49" r="5" fill="#42f58a"/><path d="M40 60Q50 67 60 60" stroke="#42f58a" stroke-width="3" stroke-linecap="round"/></svg></div>
+      <div class="mini-robot">
+        <img src="IMG_7563.jpeg" alt="DOIT robot">
+      </div>
       <div><strong id="assistantDisplayName">DOIT Personal</strong><small>YOUR AI ASSISTANT</small></div>
     </div>
     <div class="top-actions">
@@ -898,7 +922,7 @@ function renderMessages(){
   if(!chat.messages.length){
     const empty=document.createElement("div");empty.className="chat-empty";
     const orb=document.createElement("div");orb.className="empty-orb";
-    orb.innerHTML='<svg viewBox="0 0 100 100" fill="none"><rect x="16" y="23" width="68" height="57" rx="19" fill="#263b2d" stroke="#42f58a"/><rect x="25" y="32" width="50" height="37" rx="12" fill="#101711"/><circle cx="39" cy="49" r="5" fill="#42f58a"/><circle cx="61" cy="49" r="5" fill="#42f58a"/><path d="M40 60Q50 67 60 60" stroke="#42f58a" stroke-width="3" stroke-linecap="round"/></svg>';
+    orb.innerHTML='<img src="IMG_7563.jpeg" alt="DOIT robot">';
     const h=document.createElement("h3");h.textContent="Чем могу помочь?";
     const p=document.createElement("p");p.textContent="Я DOIT — твой интеллектуальный помощник. Напиши, что у тебя на уме.";
     const sug=document.createElement("div");sug.className="suggestions";
@@ -1222,6 +1246,5 @@ document.addEventListener("DOMContentLoaded",()=>{
   syncAppViewport();
 });
 </script>
-  sb_publishable_JBl9Hr6Wvk-VwrPSl9mMxA_Lt227RUZ
 </body>
 </html>
