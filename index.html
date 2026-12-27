@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -867,6 +868,93 @@ header {
   margin:0;
 }
 
+/* SUBSCRIPTION */
+.subscription-price {
+  color:var(--green);
+  font-size:30px;
+  font-weight:950;
+  margin:12px 0 3px;
+}
+.subscription-period {
+  color:var(--muted);
+  font-size:11px;
+}
+.subscription-features {
+  display:grid;
+  gap:10px;
+  margin:17px 0;
+}
+.subscription-features div {
+  display:flex;
+  gap:9px;
+  font-size:11px;
+  color:#c6d2c9;
+  line-height:1.5;
+}
+.subscription-features span {color:var(--green)}
+.subscription-plan-label {
+  color:var(--green);
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:1.5px;
+}
+.checkout-total {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px;
+  margin:15px 0;
+  border:1px solid #304537;
+  border-radius:14px;
+  background:#0c130e;
+}
+.checkout-total strong {
+  color:var(--green);
+  font-size:23px;
+}
+.terms-content {
+  color:#c6d2c9;
+  font-size:12px;
+  line-height:1.75;
+}
+.terms-content h3 {
+  color:var(--text);
+  font-size:14px;
+  margin:22px 0 7px;
+}
+.terms-content p {margin:8px 0}
+.terms-content ul {padding-left:19px}
+.terms-content li {margin:6px 0}
+.terms-warning {
+  padding:14px;
+  border:1px solid #66512a;
+  border-radius:13px;
+  background:#292315;
+  color:#e8c879;
+  font-size:11px;
+  line-height:1.6;
+  margin:15px 0;
+}
+.terms-check {
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  color:#c6d2c9;
+  font-size:11px;
+  line-height:1.5;
+  margin:17px 0;
+}
+.terms-check input {
+  accent-color:var(--green);
+  width:17px;
+  height:17px;
+  flex-shrink:0;
+}
+.disabled-payment {
+  opacity:.45;
+  cursor:not-allowed;
+}
+
 @media(max-width:380px) {
   .robot-wrap {right:3px;transform:scale(.88)}
   .business-art {right:8px;transform:scale(.9)}
@@ -1077,7 +1165,6 @@ header {
       СОЗДАТЬ СВОЕГО БОТА →
     </button>
 
-    <!-- BUSINESS MENU -->
     <div class="business-section">
       <h3 class="business-section-title">Панель DOIT</h3>
       <p class="business-section-subtitle">Управляй своими цифровыми помощниками в одном пространстве.</p>
@@ -1232,7 +1319,8 @@ header {
 
     <div class="business-legal">
       DOIT — INTELLIGENCE WITHOUT LIMITS<br>
-      Условия заказа и обработки данных будут опубликованы перед запуском приёма реальных заявок.
+      <a href="#" onclick="event.preventDefault();openBusinessPanel('terms')" style="color:var(--green)">Пользовательское соглашение</a><br>
+      Документ является предварительным проектом и требует заполнения реквизитов перед запуском.
     </div>
 
   </div>
@@ -1637,6 +1725,43 @@ async function sendMessage() {
   }
 }
 
+/* BUSINESS SUBSCRIPTIONS */
+
+const subscriptionPlans = {
+  START: {
+    price:290,
+    description:"Базовый уровень обслуживания для небольшого Telegram-проекта.",
+    features:[
+      "Базовая поддержка по работе проекта",
+      "Консультации по стандартным вопросам",
+      "Информация о состоянии обслуживания"
+    ]
+  },
+  SMART: {
+    price:590,
+    description:"Расширенный уровень обслуживания для развивающегося бизнеса.",
+    features:[
+      "Всё из START",
+      "Приоритетная обработка обращений",
+      "Консультации по настройке проекта",
+      "Помощь с развитием функций"
+    ]
+  },
+  BUSINESS: {
+    price:990,
+    description:"Максимальный уровень сопровождения DOIT.",
+    features:[
+      "Всё из SMART",
+      "Максимальный приоритет поддержки",
+      "Персональные консультации",
+      "Помощь с развитием проекта",
+      "Расширенное сопровождение"
+    ]
+  }
+};
+
+let selectedSubscription = "START";
+
 /* BUSINESS PANELS */
 
 function openBusinessPanel(panel) {
@@ -1728,27 +1853,107 @@ function openBusinessPanel(panel) {
 
     subscription: `
       <div class="page-heading">
-        <div class="eyebrow">YOUR DOIT PLAN</div>
-        <h2>Подписка.</h2>
-        <p>В будущем здесь будет управление обслуживанием и возможностями твоих ботов.</p>
+        <div class="eyebrow">DOIT SUBSCRIPTION</div>
+        <h2>Твоя подписка.</h2>
+        <p>Выбери подходящий уровень обслуживания своего проекта DOIT.</p>
       </div>
 
-      <div class="business-panel-card">
-        <div class="business-demo-label">SUBSCRIPTION CENTER</div>
-        <h3>Управление подпиской</h3>
-        <p>Здесь можно будет просматривать активный план, дату продления, доступные функции и состояние оплаты.</p>
-        <div class="business-status">СИСТЕМА ОПЛАТЫ В РАЗРАБОТКЕ</div>
+      <div class="business-info" style="margin-bottom:17px">
+        <h3>Разработка отдельно. Подписка отдельно.</h3>
+        <p>Разработка бота оплачивается один раз по согласованному техническому заданию. Подписка — отдельный ежемесячный тариф.</p>
       </div>
 
-      <div class="business-panel-card">
-        <h3>Разработка и подписка — отдельно</h3>
-        <p>Стоимость START, SMART и BUSINESS относится к созданию и первоначальной настройке бота. Условия ежемесячного обслуживания и подписки будут определены отдельно.</p>
+      <div class="business-plans">
+        ${renderSubscriptionCard("START")}
+        ${renderSubscriptionCard("SMART")}
+        ${renderSubscriptionCard("BUSINESS")}
       </div>
 
-      <div class="business-panel-card">
-        <h3>Платежи пока недоступны</h3>
-        <p>Этот экран демонстрационный. Подключение платежей, оформление подписки и автоматическое продление пока не работают.</p>
+      <div class="business-panel-card" style="margin-top:17px">
+        <div class="business-status">ДЕМО-РЕЖИМ</div>
+        <h3 style="margin-top:12px">Оплата пока не подключена</h3>
+        <p>Сейчас можно ознакомиться с тарифами и пройти демонстрационный экран оформления. Реальное списание денег и активация подписки пока недоступны.</p>
       </div>
+
+      <button class="business-secondary" onclick="openBusinessPanel('terms')">
+        ПОЛЬЗОВАТЕЛЬСКОЕ СОГЛАШЕНИЕ
+      </button>
+    `,
+
+    checkout: renderCheckout(),
+
+    terms: `
+      <div class="page-heading">
+        <div class="eyebrow">DOIT LEGAL</div>
+        <h2>Пользовательское соглашение.</h2>
+        <p>Предварительный проект условий использования платформы DOIT.</p>
+      </div>
+
+      <div class="terms-warning">
+        Важно: это предварительный шаблон. Перед публикацией и приёмом реальных платежей необходимо заполнить реквизиты оператора и проверить документ с юристом.
+      </div>
+
+      <div class="business-panel-card terms-content">
+
+        <h3>1. Общие положения</h3>
+        <p>Настоящее соглашение определяет общие условия использования платформы DOIT, её интерфейсов, инструментов и услуг по разработке Telegram-ботов.</p>
+        <p>Используя платформу, пользователь подтверждает, что ознакомился с условиями соглашения.</p>
+
+        <h3>2. Разработка Telegram-ботов</h3>
+        <p>Разработка ботов START, SMART и BUSINESS является отдельной услугой и не входит автоматически в стоимость ежемесячной подписки.</p>
+        <ul>
+          <li>START — 7 900 ₽;</li>
+          <li>SMART — 19 900 ₽;</li>
+          <li>BUSINESS — от 39 900 ₽.</li>
+        </ul>
+        <p>Окончательная стоимость, сроки, состав функций и результат работ согласовываются сторонами до начала выполнения заказа.</p>
+
+        <h3>3. Порядок начала работ и предоплата</h3>
+        <p>Работа над индивидуальным проектом начинается после согласования технического задания, стоимости, сроков и получения согласованной предоплаты.</p>
+        <p>Предоплата засчитывается в общую стоимость заказа и не является отдельным штрафом за отказ от договора.</p>
+        <p>При отказе заказчика от договора исполнитель вправе требовать оплату фактически выполненной части работ и документально подтверждённых фактических расходов в случаях и порядке, предусмотренных законодательством РФ.</p>
+        <p>Оставшаяся сумма возвращается заказчику в соответствии с применимым законодательством. Условие о безусловном невозврате всей предоплаты не применяется.</p>
+
+        <h3>4. Ежемесячная подписка</h3>
+        <p>Подписка является отдельной услугой обслуживания и предоставления предусмотренных выбранным тарифом возможностей.</p>
+        <ul>
+          <li>START — 290 ₽ в месяц;</li>
+          <li>SMART — 590 ₽ в месяц;</li>
+          <li>BUSINESS — 990 ₽ в месяц.</li>
+        </ul>
+        <p>Состав услуг, ограничения, доступность поддержки и дополнительные условия определяются выбранным тарифом и отдельным описанием услуг.</p>
+        <p>Подписка предоставляется на один месяц. Продление осуществляется после отдельного подтверждения и оплаты следующего периода. Автоматическое продление в текущей демонстрационной версии не действует.</p>
+
+        <h3>5. Отмена подписки</h3>
+        <p>Пользователь вправе отказаться от дальнейшего продления подписки. Порядок возврата денежных средств за оплаченный период определяется законодательством РФ с учётом фактически оказанных услуг и применимых требований закона.</p>
+
+        <h3>6. Оплата</h3>
+        <p>На момент публикации данного демонстрационного интерфейса приём платежей не подключён. Оформление подписки и оплата через DOIT пока недоступны.</p>
+        <p>До подключения платёжной системы никакие платежи через этот экран не осуществляются.</p>
+
+        <h3>7. Персональные данные</h3>
+        <p>Для обработки заявок могут запрашиваться имя, контактные данные и описание проекта. Обработка персональных данных должна осуществляться на законных основаниях и в соответствии с отдельной политикой обработки персональных данных.</p>
+        <p>Оператор должен опубликовать информацию о целях, сроках и порядке обработки данных, а также о способах реализации прав пользователя.</p>
+
+        <h3>8. Ответственность и ограничения</h3>
+        <p>Стороны несут ответственность в соответствии с законодательством РФ. Ничто в соглашении не ограничивает права потребителя, предоставленные ему законом.</p>
+
+        <h3>9. Реквизиты оператора</h3>
+        <p><b>Наименование:</b> [Указать ФИО или наименование организации / ИП]</p>
+        <p><b>ИНН:</b> [Указать ИНН]</p>
+        <p><b>Адрес:</b> [Указать юридический или почтовый адрес]</p>
+        <p><b>Электронная почта:</b> [Указать контактный email]</p>
+        <p><b>Контакт:</b> [Указать Telegram или телефон]</p>
+
+      </div>
+
+      <div class="terms-warning">
+        Этот текст является проектом документа, а не окончательной юридической офертой. До реального запуска необходимо заполнить реквизиты, подготовить политику персональных данных и провести юридическую проверку.
+      </div>
+
+      <button class="business-primary" onclick="openBusinessPanel('subscription')">
+        ВЕРНУТЬСЯ К ТАРИФАМ →
+      </button>
     `
   };
 
@@ -1760,6 +1965,94 @@ function openBusinessPanel(panel) {
     panels[panel] || panels.bots;
 
   window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderSubscriptionCard(name) {
+  const plan = subscriptionPlans[name];
+
+  return `
+    <div class="business-plan ${name === "SMART" ? "featured" : ""}">
+      ${name === "SMART" ? '<div class="plan-popular">ПОПУЛЯРНЫЙ ВЫБОР</div>' : ''}
+      <div class="subscription-plan-label">DOIT ${name}</div>
+      <div class="plan-name">${name}</div>
+      <div class="subscription-price">${plan.price} ₽</div>
+      <div class="subscription-period">в месяц</div>
+      <div class="plan-description">${plan.description}</div>
+
+      <div class="subscription-features">
+        ${plan.features.map(item => `
+          <div><span>✓</span>${item}</div>
+        `).join("")}
+      </div>
+
+      <button class="plan-button"
+        onclick="openSubscriptionCheckout('${name}')">
+        ОФОРМИТЬ ПОДПИСКУ
+      </button>
+    </div>
+  `;
+}
+
+function openSubscriptionCheckout(plan) {
+  if (!subscriptionPlans[plan]) return;
+  selectedSubscription = plan;
+  openBusinessPanel("checkout");
+}
+
+function renderCheckout() {
+  const plan = subscriptionPlans[selectedSubscription];
+
+  return `
+    <div class="page-heading">
+      <div class="eyebrow">SUBSCRIPTION CHECKOUT</div>
+      <h2>Оформление.</h2>
+      <p>Проверь выбранный тариф и ознакомься с условиями.</p>
+    </div>
+
+    <div class="business-panel-card">
+      <div class="business-demo-label">SELECTED PLAN</div>
+      <h3>DOIT ${selectedSubscription}</h3>
+      <p>${plan.description}</p>
+
+      <div class="checkout-total">
+        <div>
+          <div style="font-size:11px;color:var(--muted)">Стоимость за месяц</div>
+          <strong>${plan.price} ₽</strong>
+        </div>
+        <div style="color:var(--green);font-size:12px;font-weight:900">
+          / МЕСЯЦ
+        </div>
+      </div>
+
+      <div class="business-status">ОПЛАТА НЕ ПОДКЛЮЧЕНА</div>
+    </div>
+
+    <div class="business-panel-card">
+      <h3>Перед оформлением</h3>
+      <p>Ознакомься с пользовательским соглашением. В демонстрационной версии подтверждение согласия не запускает оплату и не активирует тариф.</p>
+
+      <label class="terms-check">
+        <input type="checkbox" id="subscriptionAgreement">
+        <span>Я ознакомился с проектом пользовательского соглашения.</span>
+      </label>
+
+      <button class="business-primary disabled-payment" type="button" disabled>
+        ОПЛАТА ПОКА НЕДОСТУПНА
+      </button>
+
+      <p class="business-note">
+        Платёжная система ещё не подключена. Не вводи здесь данные банковской карты и не отправляй деньги. Подписка не будет активирована.
+      </p>
+    </div>
+
+    <button class="business-secondary" onclick="openBusinessPanel('terms')">
+      ПРОЧИТАТЬ СОГЛАШЕНИЕ
+    </button>
+
+    <button class="business-secondary" onclick="openBusinessPanel('subscription')">
+      ← ВЕРНУТЬСЯ К ТАРИФАМ
+    </button>
+  `;
 }
 
 function closeBusinessPanel() {
