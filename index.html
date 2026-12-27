@@ -132,6 +132,8 @@ header{
   pointer-events:none;background:var(--green);
 }
 
+/* PERSONAL ROBOT */
+
 .robot-wrap{
   position:absolute;right:13px;top:20px;width:160px;height:160px;
   display:grid;place-items:center;
@@ -140,9 +142,13 @@ header{
 .robot-circle{
   width:142px;height:142px;border-radius:50%;
   display:grid;place-items:center;
-  background:radial-gradient(circle at 35% 25%,#405c49 0%,#1d3024 42%,#080d0a 78%);
+  background:
+    radial-gradient(circle at 35% 25%,#405c49 0%,#1d3024 42%,#080d0a 78%);
   border:1px solid #4d9565;
-  box-shadow:0 0 25px #42f58a30,inset 0 0 25px #42f58a13,0 15px 35px #0009;
+  box-shadow:
+    0 0 25px #42f58a30,
+    inset 0 0 25px #42f58a13,
+    0 15px 35px #0009;
   animation:float 4s ease-in-out infinite;
   position:relative;
 }
@@ -176,8 +182,13 @@ header{
   animation:robotAntenna 3s ease-in-out infinite;
 }
 
-.doit-robot .robot-antenna-light{animation:robotPulse 2.2s ease-in-out infinite}
-.doit-robot .robot-face-glow{animation:robotFaceGlow 3.5s ease-in-out infinite}
+.doit-robot .robot-antenna-light{
+  animation:robotPulse 2.2s ease-in-out infinite;
+}
+
+.doit-robot .robot-face-glow{
+  animation:robotFaceGlow 3.5s ease-in-out infinite;
+}
 
 @keyframes robotBlink{
   0%,43%,47%,100%{transform:scaleY(1)}
@@ -204,6 +215,8 @@ header{
   50%{transform:translateY(-7px)}
 }
 
+/* BUSINESS CUBE */
+
 .business-art{
   position:absolute;right:18px;top:28px;width:145px;height:145px;
   display:grid;place-items:center;
@@ -217,8 +230,12 @@ header{
 }
 
 @keyframes cubeGlow{
-  0%,100%{filter:drop-shadow(0 0 10px #42f58a35) drop-shadow(0 0 20px #20c96820)}
-  50%{filter:drop-shadow(0 0 17px #42f58a75) drop-shadow(0 0 32px #20c96845)}
+  0%,100%{
+    filter:drop-shadow(0 0 10px #42f58a35) drop-shadow(0 0 20px #20c96820);
+  }
+  50%{
+    filter:drop-shadow(0 0 17px #42f58a75) drop-shadow(0 0 32px #20c96845);
+  }
 }
 
 .card-content{position:relative;z-index:2;max-width:225px}
@@ -337,10 +354,8 @@ header{
 }
 
 .message.ai .message-bubble{
-  background:rgba(255,255,255,.03);
-  border:1px solid rgba(255,255,255,.08);
+  background:#17211a;border:1px solid #293a2e;
   border-bottom-left-radius:5px;color:#e7f0e9;
-  backdrop-filter:blur(8px);
 }
 
 .message-time{color:#647269;font-size:9px;padding:0 5px}
@@ -373,78 +388,23 @@ header{
 
 .compose-row:focus-within{border-color:var(--green)}
 
-.compose-tool{
-  width:38px;height:38px;flex-shrink:0;
-  border:0;border-radius:11px;
-  background:transparent;color:#a8b8ad;
-  display:grid;place-items:center;font-size:16px;
-  cursor:pointer;transition:all .15s ease;
-}
-
-.compose-tool:active{background:#1a2a20;color:var(--green)}
-
 #messageInput{
   flex:1;min-width:0;min-height:42px;max-height:120px;
   resize:none;border:0;outline:none;background:transparent;
-  color:var(--text);padding:10px 4px;font-size:15px;line-height:1.45;
+  color:var(--text);padding:10px 7px;font-size:16px;line-height:1.45;
 }
 
 #messageInput::placeholder{color:#68776d}
 
 .send-btn{
   flex-shrink:0;width:43px;height:43px;min-height:43px;
-  border:0;border-radius:50%;background:var(--green);
+  border:0;border-radius:13px;background:var(--green);
   color:#07140b;font-size:19px;font-weight:900;display:grid;place-items:center;
 }
 
 .send-btn:disabled{opacity:.4}
 .compose-note{color:#65746a;font-size:9px;text-align:center;margin-top:9px}
 
-/* ===== PERSONAL DASHBOARD ===== */
-.personal-dashboard{padding:4px 0 0}
-.pd-hero{margin-bottom:20px}
-.pd-eyebrow{color:var(--green);font-size:10px;font-weight:900;letter-spacing:2px;margin-bottom:8px}
-.pd-title{font-size:27px;line-height:1.15;letter-spacing:-.6px;margin:0 0 6px}
-.pd-subtitle{color:var(--muted);font-size:13px;line-height:1.5;margin:0}
-.pd-chips{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:22px}
-.pd-chip{
-  display:inline-flex;align-items:center;gap:7px;
-  padding:10px 14px;border-radius:30px;
-  border:1px solid #294633;background:#111914;
-  color:#dbe8de;font-size:12px;font-weight:600;
-  cursor:pointer;transition:all .15s ease;
-}
-.pd-chip:active{transform:scale(.97);border-color:var(--green);background:#14291c}
-.pd-chip-icon{font-size:13px;line-height:1}
-.pd-recent{
-  border:1px solid var(--border);border-radius:18px;
-  background:linear-gradient(145deg,#141e17,#0d130f);
-  padding:14px 14px 10px;
-}
-.pd-recent-head{
-  display:flex;justify-content:space-between;align-items:center;
-  font-size:12px;color:#a8b8ad;margin-bottom:10px;font-weight:700;
-}
-.pd-recent-all{color:var(--green);font-size:11px;font-weight:800}
-.pd-recent-list{display:flex;flex-direction:column;gap:6px}
-.pd-recent-item{
-  display:flex;align-items:center;gap:10px;
-  padding:11px 10px;border-radius:12px;
-  background:#0f1611;border:1px solid #1e2b22;
-  cursor:pointer;transition:all .15s ease;
-  font-size:12px;color:#c8d6cb;
-}
-.pd-recent-item:active{border-color:var(--green);background:#14291c}
-.pd-recent-ic{
-  width:30px;height:30px;flex-shrink:0;
-  display:grid;place-items:center;
-  border-radius:9px;background:#14291c;color:var(--green);
-  font-size:14px;
-}
-.pd-recent-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pd-recent-arrow{color:var(--green);font-size:14px;opacity:.7}
-
-/* drawer / settings / business — без изменений */
 .drawer-backdrop{display:none;position:fixed;inset:0;background:#000b;z-index:20}
 .drawer-backdrop.open{display:block}
 
@@ -457,7 +417,11 @@ header{
   animation:slide .25s ease;
 }
 
-@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+@keyframes slide{
+  from{transform:translateX(-100%)}
+  to{transform:translateX(0)}
+}
+
 .drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
 .drawer-head strong{font-size:17px}
 
@@ -496,6 +460,186 @@ header{
 .history-delete{width:38px;height:38px;flex-shrink:0;border:0;border-radius:9px;background:transparent;color:#84938a}
 .history-empty{color:#718076;font-size:12px;line-height:1.6;padding:10px 3px}
 
+.business-hero{
+  position:relative;overflow:hidden;padding:25px 20px;min-height:250px;
+  border:1px solid #28583a;border-radius:24px;
+  background:radial-gradient(circle at 85% 25%,#214d32 0%,transparent 40%),linear-gradient(145deg,#17271d,#0c120e);
+}
+
+.hero-label{color:var(--green);font-size:10px;font-weight:900;letter-spacing:2px}
+.business-hero h2{font-size:31px;line-height:1.12;letter-spacing:-1px;margin:17px 0 10px;max-width:260px}
+.business-hero h2 span{color:var(--green)}
+.business-hero p{color:#aab8ae;font-size:12px;line-height:1.6;max-width:245px;position:relative;z-index:2}
+
+.business-cube{
+  position:absolute;right:-8px;bottom:5px;width:145px;opacity:.9;
+  filter:drop-shadow(0 0 20px #42f58a45);
+  animation:float 4s ease-in-out infinite;pointer-events:none;
+}
+
+.business-primary{
+  width:100%;min-height:46px;border:0;border-radius:14px;
+  padding:16px;margin-top:18px;background:var(--green);
+  color:#07140b;font-size:13px;font-weight:950;
+}
+
+.business-primary:active{transform:scale(.98)}
+.business-section{margin-top:30px}
+.business-section-title{font-size:21px;letter-spacing:-.5px;margin:0 0 7px}
+.business-section-subtitle{color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 16px}
+
+.business-feature-grid,.business-menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.business-feature,.business-menu-card{
+  min-height:135px;padding:16px 13px;
+  border:1px solid var(--border);border-radius:17px;
+  background:linear-gradient(145deg,#17221b,#101611);
+}
+
+.business-feature-icon,.business-menu-icon{
+  width:37px;height:37px;display:grid;place-items:center;
+  border-radius:12px;background:#193b26;color:var(--green);
+  font-size:19px;margin-bottom:13px;
+}
+
+.business-feature strong,.business-menu-card strong{display:block;font-size:12px;margin-bottom:6px}
+.business-feature p,.business-menu-card small{color:var(--muted);font-size:10px;line-height:1.5;margin:0}
+.business-menu-card{color:var(--text);text-align:left}
+.business-menu-card:active{border-color:var(--green);transform:scale(.98)}
+
+.business-process{display:grid;gap:10px}
+
+.business-step{
+  display:flex;align-items:flex-start;gap:13px;padding:15px;
+  border:1px solid var(--border);border-radius:15px;background:#111914;
+}
+
+.business-step-number{color:var(--green);font-size:12px;font-weight:950;padding-top:2px}
+.business-step strong{display:block;font-size:13px;margin-bottom:5px}
+.business-step p{color:var(--muted);font-size:11px;line-height:1.5;margin:0}
+
+.business-plans{display:grid;gap:12px}
+
+.business-plan{
+  position:relative;padding:19px;border:1px solid #304537;
+  border-radius:19px;background:linear-gradient(145deg,#17231b,#101611);
+  min-width:0;
+}
+
+.business-plan.featured{border-color:var(--green);box-shadow:0 0 22px #42f58a12}
+
+.plan-popular{
+  display:inline-block;color:#07140b;background:var(--green);
+  border-radius:20px;padding:5px 9px;font-size:9px;
+  font-weight:950;letter-spacing:1px;margin-bottom:12px;
+}
+
+.plan-name{font-size:19px;font-weight:950;letter-spacing:1px}
+.plan-price,.subscription-price{font-size:27px;font-weight:950;margin:9px 0;color:var(--green)}
+.plan-description{color:var(--muted);font-size:11px;line-height:1.5;margin-bottom:15px}
+.plan-includes,.subscription-features{display:grid;gap:10px;margin:15px 0}
+.plan-includes div,.subscription-features div{display:flex;gap:9px;color:#c6d2c9;font-size:11px;line-height:1.4}
+.plan-includes span,.subscription-features span{color:var(--green)}
+
+.plan-button{
+  width:100%;min-height:44px;padding:13px;border-radius:12px;
+  border:1px solid #34764c;background:#14291c;
+  color:var(--green);font-size:12px;font-weight:900;
+}
+
+.business-plan.featured .plan-button{background:var(--green);color:#07140b;border-color:var(--green)}
+.business-note,.business-legal{color:#718076;font-size:10px;line-height:1.6;margin-top:13px}
+.business-legal{text-align:center;margin:25px 5px 10px}
+.business-legal a{color:var(--green)}
+
+.business-field{margin-bottom:13px}
+.business-field label,.settings-field label{display:block;color:#aab8ae;font-size:11px;margin-bottom:7px}
+
+.business-field input,.business-field select,.business-field textarea,
+.settings-field input,.settings-field textarea,.settings-field select{
+  width:100%;padding:14px;border-radius:12px;
+  border:1px solid #304537;outline:none;
+  background:#0c130e;color:var(--text);font-size:16px;
+}
+
+.business-field textarea,.settings-field textarea{min-height:105px;resize:vertical}
+
+.business-field input:focus,.business-field select:focus,.business-field textarea:focus,
+.settings-field input:focus,.settings-field textarea:focus,.settings-field select:focus{border-color:var(--green)}
+
+.business-success{
+  display:none;text-align:center;padding:35px 20px;
+  border:1px solid #28583a;border-radius:20px;
+  background:#111914;margin-top:20px;
+}
+
+.business-success-icon{
+  width:65px;height:65px;display:grid;place-items:center;
+  margin:0 auto 18px;border-radius:50%;
+  color:#07140b;background:var(--green);font-size:30px;
+}
+
+.business-success p,.business-panel-card p{color:var(--muted);font-size:12px;line-height:1.6}
+
+.business-secondary{
+  width:100%;min-height:44px;padding:13px;
+  border:1px solid var(--border);border-radius:12px;
+  background:#17221b;color:var(--text);font-size:12px;
+  font-weight:800;margin-top:10px;
+}
+
+.business-panel-card{
+  padding:17px;margin-bottom:11px;
+  border:1px solid var(--border);border-radius:17px;
+  background:linear-gradient(145deg,#17221b,#101611);
+}
+
+.business-panel-card h3{font-size:15px;margin:0 0 7px}
+
+.business-status{
+  display:inline-block;padding:6px 9px;margin-top:12px;
+  border:1px solid #66512a;border-radius:20px;
+  background:#292315;color:#e8c879;font-size:9px;font-weight:900;
+}
+
+.business-demo-label{color:var(--green);font-size:9px;font-weight:900;letter-spacing:1.5px;margin-bottom:9px}
+
+.business-command{
+  padding:13px;margin-top:9px;border:1px solid #304537;
+  border-radius:12px;background:#0c130e;color:#c6d2c9;
+  font-size:12px;line-height:1.5;
+}
+
+.business-info{
+  padding:20px;border:1px solid #28583a;border-radius:18px;
+  background:linear-gradient(145deg,#17271d,#0c120e);
+}
+
+.business-info h3{font-size:19px;margin:0 0 8px}
+.business-info p{color:var(--muted);font-size:12px;line-height:1.6}
+.subscription-plan-label{color:var(--green);font-size:9px;font-weight:900;letter-spacing:1.5px}
+.subscription-period{color:var(--muted);font-size:11px}
+
+.checkout-total{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px;margin:15px 0;border:1px solid #304537;
+  border-radius:14px;background:#0c130e;
+}
+
+.checkout-total strong{color:var(--green);font-size:23px}
+.terms-content{color:#c6d2c9;font-size:12px;line-height:1.75}
+.terms-content h3{color:var(--text);font-size:14px;margin:22px 0 7px}
+.terms-content p{margin:8px 0}
+
+.terms-warning{
+  padding:14px;border:1px solid #66512a;border-radius:13px;
+  background:#292315;color:#e8c879;font-size:11px;line-height:1.6;margin:15px 0;
+}
+
+.terms-check{display:flex;align-items:flex-start;gap:10px;color:#c6d2c9;font-size:11px;line-height:1.5;margin:17px 0}
+.terms-check input{accent-color:var(--green);width:17px;height:17px;flex-shrink:0}
+.disabled-payment{opacity:.45;cursor:not-allowed}
+
 .personal-settings{
   position:fixed;inset:0;z-index:50;display:none;
   align-items:flex-end;justify-content:center;
@@ -514,108 +658,477 @@ header{
   overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
 }
 
-@keyframes settingsUp{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes settingsUp{
+  from{transform:translateY(40px);opacity:0}
+  to{transform:translateY(0);opacity:1}
+}
+
 .settings-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px}
 .settings-heading h2{margin:7px 0;font-size:22px}
 .settings-description{color:var(--muted);font-size:11px;line-height:1.6}
 .settings-section{margin-top:23px}
 .settings-section-title{color:var(--green);font-size:10px;font-weight:900;letter-spacing:1.8px;margin-bottom:12px}
 .settings-field{margin-bottom:14px}
-.settings-field label{display:block;color:#aab8ae;font-size:11px;margin-bottom:7px}
-.settings-field input,.settings-field textarea,.settings-field select{
-  width:100%;padding:14px;border-radius:12px;
-  border:1px solid #304537;outline:none;
-  background:#0c130e;color:var(--text);font-size:16px;
-}
-.settings-field textarea{min-height:105px;resize:vertical}
-.settings-field input:focus,.settings-field textarea:focus,.settings-field select:focus{border-color:var(--green)}
+
 .settings-memory-note{
   padding:12px;border:1px solid #304537;border-radius:12px;
   background:#101712;color:#9eafa3;font-size:10px;line-height:1.6;
 }
+
 .settings-save{
   width:100%;min-height:46px;padding:15px;border:0;border-radius:13px;
   background:var(--green);color:#07140b;font-size:12px;
   font-weight:950;margin-top:20px;
 }
+
 .settings-danger{
   width:100%;min-height:44px;padding:13px;margin-top:10px;
   border:1px solid #633b3b;border-radius:12px;
   background:#241313;color:#ff9999;font-size:11px;font-weight:800;
 }
 
-/* BUSINESS (без изменений) */
-.business-hero{position:relative;overflow:hidden;padding:25px 20px;min-height:250px;border:1px solid #28583a;border-radius:24px;background:radial-gradient(circle at 85% 25%,#214d32 0%,transparent 40%),linear-gradient(145deg,#17271d,#0c120e)}
-.hero-label{color:var(--green);font-size:10px;font-weight:900;letter-spacing:2px}
-.business-hero h2{font-size:31px;line-height:1.12;letter-spacing:-1px;margin:17px 0 10px;max-width:260px}
-.business-hero h2 span{color:var(--green)}
-.business-hero p{color:#aab8ae;font-size:12px;line-height:1.6;max-width:245px;position:relative;z-index:2}
-.business-cube{position:absolute;right:-8px;bottom:5px;width:145px;opacity:.9;filter:drop-shadow(0 0 20px #42f58a45);animation:float 4s ease-in-out infinite;pointer-events:none}
-.business-primary{width:100%;min-height:46px;border:0;border-radius:14px;padding:16px;margin-top:18px;background:var(--green);color:#07140b;font-size:13px;font-weight:950}
-.business-primary:active{transform:scale(.98)}
-.business-section{margin-top:30px}
-.business-section-title{font-size:21px;letter-spacing:-.5px;margin:0 0 7px}
-.business-section-subtitle{color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 16px}
-.business-feature-grid,.business-menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.business-feature,.business-menu-card{min-height:135px;padding:16px 13px;border:1px solid var(--border);border-radius:17px;background:linear-gradient(145deg,#17221b,#101611)}
-.business-feature-icon,.business-menu-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:#193b26;color:var(--green);font-size:19px;margin-bottom:13px}
-.business-feature strong,.business-menu-card strong{display:block;font-size:12px;margin-bottom:6px}
-.business-feature p,.business-menu-card small{color:var(--muted);font-size:10px;line-height:1.5;margin:0}
-.business-menu-card{color:var(--text);text-align:left}
-.business-menu-card:active{border-color:var(--green);transform:scale(.98)}
-.business-process{display:grid;gap:10px}
-.business-step{display:flex;align-items:flex-start;gap:13px;padding:15px;border:1px solid var(--border);border-radius:15px;background:#111914}
-.business-step-number{color:var(--green);font-size:12px;font-weight:950;padding-top:2px}
-.business-step strong{display:block;font-size:13px;margin-bottom:5px}
-.business-step p{color:var(--muted);font-size:11px;line-height:1.5;margin:0}
-.business-plans{display:grid;gap:12px}
-.business-plan{position:relative;padding:19px;border:1px solid #304537;border-radius:19px;background:linear-gradient(145deg,#17231b,#101611);min-width:0}
-.business-plan.featured{border-color:var(--green);box-shadow:0 0 22px #42f58a12}
-.plan-popular{display:inline-block;color:#07140b;background:var(--green);border-radius:20px;padding:5px 9px;font-size:9px;font-weight:950;letter-spacing:1px;margin-bottom:12px}
-.plan-name{font-size:19px;font-weight:950;letter-spacing:1px}
-.plan-price,.subscription-price{font-size:27px;font-weight:950;margin:9px 0;color:var(--green)}
-.plan-description{color:var(--muted);font-size:11px;line-height:1.5;margin-bottom:15px}
-.plan-includes,.subscription-features{display:grid;gap:10px;margin:15px 0}
-.plan-includes div,.subscription-features div{display:flex;gap:9px;color:#c6d2c9;font-size:11px;line-height:1.4}
-.plan-includes span,.subscription-features span{color:var(--green)}
-.plan-button{width:100%;min-height:44px;padding:13px;border-radius:12px;border:1px solid #34764c;background:#14291c;color:var(--green);font-size:12px;font-weight:900}
-.business-plan.featured .plan-button{background:var(--green);color:#07140b;border-color:var(--green)}
-.business-note,.business-legal{color:#718076;font-size:10px;line-height:1.6;margin-top:13px}
-.business-legal{text-align:center;margin:25px 5px 10px}
-.business-legal a{color:var(--green)}
-.business-field{margin-bottom:13px}
-.business-field label{display:block;color:#aab8ae;font-size:11px;margin-bottom:7px}
-.business-field input,.business-field select,.business-field textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #304537;outline:none;background:#0c130e;color:var(--text);font-size:16px}
-.business-field textarea{min-height:105px;resize:vertical}
-.business-field input:focus,.business-field select:focus,.business-field textarea:focus{border-color:var(--green)}
-.business-success{display:none;text-align:center;padding:35px 20px;border:1px solid #28583a;border-radius:20px;background:#111914;margin-top:20px}
-.business-success-icon{width:65px;height:65px;display:grid;place-items:center;margin:0 auto 18px;border-radius:50%;color:#07140b;background:var(--green);font-size:30px}
-.business-success p,.business-panel-card p{color:var(--muted);font-size:12px;line-height:1.6}
-.business-secondary{width:100%;min-height:44px;padding:13px;border:1px solid var(--border);border-radius:12px;background:#17221b;color:var(--text);font-size:12px;font-weight:800;margin-top:10px}
-.business-panel-card{padding:17px;margin-bottom:11px;border:1px solid var(--border);border-radius:17px;background:linear-gradient(145deg,#17221b,#101611)}
-.business-panel-card h3{font-size:15px;margin:0 0 7px}
-.business-status{display:inline-block;padding:6px 9px;margin-top:12px;border:1px solid #66512a;border-radius:20px;background:#292315;color:#e8c879;font-size:9px;font-weight:900}
-.business-demo-label{color:var(--green);font-size:9px;font-weight:900;letter-spacing:1.5px;margin-bottom:9px}
-.business-command{padding:13px;margin-top:9px;border:1px solid #304537;border-radius:12px;background:#0c130e;color:#c6d2c9;font-size:12px;line-height:1.5}
-.business-info{padding:20px;border:1px solid #28583a;border-radius:18px;background:linear-gradient(145deg,#17271d,#0c120e)}
-.business-info h3{font-size:19px;margin:0 0 8px}
-.business-info p{color:var(--muted);font-size:12px;line-height:1.6}
-.subscription-plan-label{color:var(--green);font-size:9px;font-weight:900;letter-spacing:1.5px}
-.subscription-period{color:var(--muted);font-size:11px}
-.checkout-total{display:flex;align-items:center;justify-content:space-between;padding:16px;margin:15px 0;border:1px solid #304537;border-radius:14px;background:#0c130e}
-.checkout-total strong{color:var(--green);font-size:23px}
-.terms-content{color:#c6d2c9;font-size:12px;line-height:1.75}
-.terms-content h3{color:var(--text);font-size:14px;margin:22px 0 7px}
-.terms-content p{margin:8px 0}
-.terms-warning{padding:14px;border:1px solid #66512a;border-radius:13px;background:#292315;color:#e8c879;font-size:11px;line-height:1.6;margin:15px 0}
-.terms-check{display:flex;align-items:flex-start;gap:10px;color:#c6d2c9;font-size:11px;line-height:1.5;margin:17px 0}
-.terms-check input{accent-color:var(--green);width:17px;height:17px;flex-shrink:0}
-.disabled-payment{opacity:.45;cursor:not-allowed}
-
+/* Маленькие смартфоны */
 @media(max-width:380px){
   .app{padding-left:13px;padding-right:13px}
   .robot-wrap{right:3px;transform:scale(.82);transform-origin:top right}
-  .business-art{
+  .business-art{right:8px;transform:scale(.84);transform-origin:top right}
+  .card-content{max-width:205px}
+  .chat-window{height:calc(var(--app-height) - 285px);min-height:340px}
+  .business-hero h2{font-size:27px}
+  .business-cube{width:125px;right:-15px}
+  .top-actions{gap:4px}
+  .icon-btn{width:36px;min-width:36px;height:39px}
+  .intro h1{font-size:31px}
+}
+
+/* Смартфоны */
+@media(min-width:381px) and (max-width:699px){
+  .app{padding-left:18px;padding-right:18px}
+  .chat-window{height:calc(var(--app-height) - 300px)}
+}
+
+/* Планшеты: iPad portrait */
+@media(min-width:700px){
+  .app{
+    max-width:900px;
+    padding:calc(28px + var(--safe-top)) 30px calc(35px + var(--safe-bottom));
+  }
+
+  header{margin-bottom:35px}
+  .brand-name{font-size:26px}
+  .intro{margin:55px 0 42px}
+  .intro h1{font-size:46px}
+  .intro p{max-width:430px;font-size:15px}
+  .worlds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .world-card{min-height:290px;padding:24px}
+  .card-content{max-width:58%}
+  .card-content h2{font-size:27px}
+  .card-content p{max-width:210px}
+  .robot-wrap{right:5px;top:28px;transform:scale(.9);transform-origin:top right}
+  .business-art{right:5px;top:38px;transform:scale(.9);transform-origin:top right}
+  .card-bottom{left:24px;bottom:23px}
+  .page-heading h2{font-size:36px}
+
+  .chat-window{
+    height:clamp(520px,calc(var(--app-height) - 245px),900px);
+    min-height:520px;max-height:900px;
+  }
+
+  .chat-scroll{padding:24px;gap:18px}
+  .message{max-width:78%}
+  .message-bubble{font-size:15px;padding:14px 17px}
+  .chat-compose{padding:15px}
+  .business-hero{min-height:290px;padding:32px}
+  .business-hero h2{font-size:38px}
+  .business-hero p{font-size:14px;max-width:390px}
+  .business-cube{width:175px}
+  .business-feature-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .business-menu{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .business-plans{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .business-process{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .business-step{min-height:125px}
+  .business-section-title{font-size:24px}
+  .business-section-subtitle{font-size:14px}
+  .business-feature,.business-menu-card{min-height:155px;padding:18px}
+  .business-feature strong,.business-menu-card strong{font-size:13px}
+  .business-feature p,.business-menu-card small{font-size:11px}
+  .business-panel-card{padding:22px}
+  .business-order,#businessOrder{max-width:720px;margin:0 auto}
+  .settings-sheet{width:min(620px,100%);border-radius:25px;margin:auto;max-height:88dvh}
+  .personal-settings{align-items:center;padding:20px}
+}
+
+/* Большие планшеты и Desktop */
+@media(min-width:1024px){
+  .app{max-width:1180px;padding-left:38px;padding-right:38px}
+  .intro{margin-top:65px}
+  .intro h1{font-size:52px}
+  .world-card{min-height:320px;padding:30px}
+  .robot-wrap{transform:scale(1.05);transform-origin:top right}
+  .business-art{transform:scale(1.05);transform-origin:top right}
+  .business-plans{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .business-process{gap:15px}
+  .business-feature-grid,.business-menu{gap:15px}
+
+  .chat-window{
+    height:clamp(580px,calc(var(--app-height) - 250px),950px);
+    max-height:950px;
+  }
+
+  .message{max-width:72%}
+}
+
+/* Горизонтальная ориентация */
+@media(orientation:landscape) and (max-height:600px){
+  .app{padding-top:calc(12px + var(--safe-top))}
+  header{margin-bottom:14px}
+  .chat-window{height:calc(var(--app-height) - 180px);min-height:260px}
+  .intro{margin:18px 0 22px}
+  .intro h1{font-size:30px;margin:8px 0}
+  .world-card{min-height:220px}
+  .settings-sheet{max-height:92dvh}
+}
+
+/* Уменьшение анимации по настройкам устройства */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
+
+/* =========================================================
+   DOIT PERSONAL — CHATGPT-STYLE RESPONSIVE INTERFACE
+   Changes are intentionally scoped to the Personal screen.
+   Home and Business retain their original design.
+   ========================================================= */
+
+@supports selector(.app:has(#personal.active)) {
+  body:has(#personal.active) {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  .app:has(#personal.active) {
+    width: 100%;
+    max-width: none;
+    height: var(--app-height);
+    min-height: 0;
+    padding: var(--safe-top) 0 var(--safe-bottom);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .app:has(#personal.active) > header {
+    display: none;
+  }
+
+  .app:has(#personal.active) #personal.active {
+    width: 100%;
+    max-width: 1120px;
+    height: 100%;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 10px clamp(14px, 3vw, 34px) 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: none;
+  }
+}
+
+#personal .back {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  margin: 0 0 7px;
+  padding: 7px 11px;
+  border: 1px solid #26382c;
+  border-radius: 12px;
+  background: #101712;
+  color: #b6c8bb;
+  font-size: 11px;
+  letter-spacing: .2px;
+  transition: background .2s ease,border-color .2s ease;
+}
+
+#personal .back:active { background: #17251b; border-color: #39784e; }
+
+#personal .chat-top {
+  width: 100%;
+  max-width: 1000px;
+  min-height: 58px;
+  margin: 0 auto 8px;
+  padding: 5px 0 10px;
+  border-bottom: 1px solid #1e2b22;
+}
+
+#personal .chat-identity { gap: 11px; }
+#personal .mini-robot { width: 39px; height: 39px; }
+#personal .mini-robot svg { width: 31px; height: 31px; }
+#personal .chat-identity strong { font-size: 14px; letter-spacing: .1px; }
+#personal .chat-identity small { font-size: 9px; letter-spacing: 1.4px; }
+#personal .top-actions { gap: 6px; }
+#personal .icon-btn {
+  width: 37px;
+  min-width: 37px;
+  height: 37px;
+  min-height: 37px;
+  border-radius: 12px;
+  background: #111914;
+  border-color: #26372b;
+  color: #b6d9c0;
+  font-size: 16px;
+}
+#personal .icon-btn:hover { border-color: #39784e; background: #17241b; }
+
+#personal .chat-window {
+  width: 100%;
+  max-width: 1000px;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+  max-height: none;
+  margin: 0 auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+#personal .chat-scroll {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 26px clamp(4px, 2vw, 20px) 28px;
+  gap: 22px;
+  scroll-padding-bottom: 24px;
+}
+
+#personal .chat-empty {
+  width: 100%;
+  min-height: min(590px, 100%);
+  padding: 30px 12px 42px;
+  justify-content: center;
+}
+
+#personal .empty-orb {
+  width: 76px;
+  height: 76px;
+  margin-bottom: 23px;
+  border-color: #326b45;
+  box-shadow: 0 0 38px #42f58a19,inset 0 0 25px #42f58a13;
+}
+#personal .empty-orb svg { width: 57px; height: 57px; }
+#personal .chat-empty h3 {
+  margin: 0 0 10px;
+  color: #f1f7f2;
+  font-size: clamp(25px, 4vw, 34px);
+  font-weight: 750;
+  letter-spacing: -1.1px;
+}
+#personal .chat-empty p {
+  max-width: 390px;
+  color: #91a096;
+  font-size: 13px;
+  line-height: 1.7;
+}
+#personal .suggestions {
+  width: min(100%, 680px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 30px;
+}
+#personal .suggestion {
+  min-height: 58px;
+  padding: 11px 12px;
+  border: 1px solid #26392d;
+  border-radius: 15px;
+  background: linear-gradient(145deg,#141f18,#101712);
+  color: #c5d5ca;
+  font-size: 11px;
+  line-height: 1.4;
+  transition: border-color .2s ease,transform .2s ease,background .2s ease;
+}
+#personal .suggestion:hover { border-color: #438557; background: #17251b; }
+#personal .suggestion:active { transform: scale(.98); }
+
+#personal .message {
+  width: fit-content;
+  max-width: min(82%, 760px);
+  gap: 4px;
+}
+#personal .message-name { display: none; }
+#personal .message-bubble {
+  padding: 13px 17px;
+  border: 1px solid transparent;
+  border-radius: 19px;
+  font-size: 14px;
+  line-height: 1.72;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#personal .message.user .message-bubble {
+  color: #f0fff4;
+  background: linear-gradient(145deg,#183c27,#142b1d);
+  border-color: #2b5739;
+  border-bottom-right-radius: 6px;
+}
+#personal .message.ai {
+  width: 100%;
+  max-width: 100%;
+  align-self: stretch;
+  align-items: flex-start;
+}
+#personal .message.ai .message-bubble {
+  width: 100%;
+  padding: 2px 3px 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #e4ece6;
+  font-size: 14px;
+  line-height: 1.82;
+}
+#personal .message-time { display: none; }
+#personal .typing {
+  padding: 13px 15px;
+  border: 1px solid #26392d;
+  border-radius: 15px;
+  background: #121b15;
+}
+
+#personal .chat-compose {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px));
+  border: 0;
+  background: linear-gradient(180deg,rgba(9,13,11,0),#090d0b 16%);
+  flex-shrink: 0;
+}
+#personal .compose-row {
+  align-items: flex-end;
+  gap: 9px;
+  min-height: 58px;
+  padding: 7px 8px 7px 14px;
+  border: 1px solid #304537;
+  border-radius: 22px;
+  background: #121a15;
+  box-shadow: 0 8px 30px #0005,inset 0 1px 0 #ffffff05;
+  transition: border-color .2s ease,box-shadow .2s ease;
+}
+#personal .compose-row:focus-within {
+  border-color: #438557;
+  box-shadow: 0 0 0 3px #42f58a0d,0 8px 30px #0005;
+}
+#personal #messageInput {
+  min-height: 42px;
+  max-height: 180px;
+  padding: 10px 2px;
+  color: #f0f6f1;
+  font-size: 16px;
+  line-height: 1.5;
+  caret-color: var(--green);
+}
+#personal #messageInput::placeholder { color: #78877d; }
+#personal .send-btn {
+  width: 43px;
+  height: 43px;
+  min-height: 43px;
+  border-radius: 15px;
+  background: linear-gradient(145deg,#58f99a,#27c96b);
+  color: #06120a;
+  box-shadow: 0 3px 12px #42f58a20;
+  transition: transform .15s ease,filter .15s ease;
+}
+#personal .send-btn:active { transform: scale(.94); }
+#personal .send-btn:disabled { filter: grayscale(.4); box-shadow: none; }
+#personal .compose-note {
+  margin-top: 8px;
+  color: #64736a;
+  font-size: 9px;
+  letter-spacing: .5px;
+}
+
+#personal .drawer {
+  background: #0d140f;
+  border-right-color: #293a2e;
+}
+#personal .history-item { min-height: 48px; }
+#personal .history-item.active { background: #17271c; border-color: #315a3b; }
+
+@media (max-width: 420px) {
+  #personal .chat-top { gap: 6px; }
+  #personal .chat-identity { gap: 8px; }
+  #personal .mini-robot { width: 35px; height: 35px; }
+  #personal .mini-robot svg { width: 28px; height: 28px; }
+  #personal .chat-identity strong { font-size: 13px; }
+  #personal .top-actions { gap: 4px; }
+  #personal .icon-btn { width: 34px; min-width: 34px; height: 35px; min-height: 35px; border-radius: 10px; }
+  #personal .chat-scroll { padding: 20px 2px 22px; gap: 18px; }
+  #personal .chat-empty { padding-left: 4px; padding-right: 4px; }
+  #personal .suggestions { grid-template-columns: 1fr; max-width: 320px; margin-top: 24px; }
+  #personal .suggestion { min-height: 43px; }
+  #personal .message { max-width: 90%; }
+  #personal .message.ai { max-width: 100%; }
+  #personal .message-bubble { font-size: 14px; }
+  #personal .chat-compose { padding-top: 8px; }
+}
+
+@media (min-width: 700px) {
+  #personal .back { margin-top: 4px; }
+  #personal .chat-top { min-height: 64px; margin-bottom: 12px; }
+  #personal .chat-scroll { padding-top: 34px; padding-bottom: 34px; gap: 26px; }
+  #personal .message-bubble { font-size: 15px; }
+  #personal .message.ai .message-bubble { font-size: 15px; }
+  #personal .chat-compose { padding-bottom: 18px; }
+  #personal .compose-note { font-size: 10px; }
+}
+
+@media (min-width: 1024px) {
+  #personal .chat-scroll { max-width: 850px; }
+  #personal .chat-compose { max-width: 850px; }
+  #personal .message { max-width: 78%; }
+  #personal .message.ai { max-width: 100%; }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  #personal .back { min-height: 30px; margin-bottom: 2px; padding: 4px 9px; }
+  #personal .chat-top { min-height: 45px; margin-bottom: 3px; padding-bottom: 5px; }
+  #personal .chat-scroll { padding-top: 10px; padding-bottom: 10px; gap: 12px; }
+  #personal .chat-empty { min-height: 220px; padding-top: 8px; padding-bottom: 8px; }
+  #personal .empty-orb { width: 54px; height: 54px; margin-bottom: 9px; }
+  #personal .empty-orb svg { width: 42px; height: 42px; }
+  #personal .chat-empty h3 { font-size: 23px; }
+  #personal .suggestions { margin-top: 12px; }
+  #personal .suggestion { min-height: 42px; }
+  #personal .chat-compose { padding-top: 5px; padding-bottom: 5px; }
+  #personal .compose-row { min-height: 48px; }
+  #personal #messageInput { min-height: 34px; }
+  #personal .send-btn { width: 38px; height: 38px; min-height: 38px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #personal *, #personal *::before, #personal *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+</style>
+</head>
+
 <body>
 <div class="app">
 
@@ -645,34 +1158,66 @@ header{
   </section>
 
   <div class="worlds">
+
     <button class="world-card personal" onclick="showScreen('personal')">
       <div class="card-glow"></div>
+
       <div class="robot-wrap">
         <div class="robot-circle">
-          <svg class="doit-robot" data-doit-robot viewBox="0 0 120 120" fill="none" aria-label="DOIT AI Robot"></svg>
+          <svg class="doit-robot" data-doit-robot viewBox="0 0 120 120" fill="none" aria-label="DOIT AI Robot">
+            <g class="robot-antenna">
+              <path d="M60 17V8" stroke="#42f58a" stroke-width="4" stroke-linecap="round"/>
+              <circle class="robot-antenna-light" cx="60" cy="7" r="5" fill="#42f58a"/>
+            </g>
+            <path d="M24 45C24 31 35 21 49 21H71C85 21 96 31 96 45V78C96 91 86 101 73 101H47C34 101 24 91 24 78V45Z" fill="#18251D" stroke="#42F58A" stroke-width="2.5"/>
+            <path d="M31 46C31 36 39 29 49 29H71C81 29 89 36 89 46V75C89 85 81 93 71 93H49C39 93 31 85 31 75V46Z" fill="#26392D"/>
+            <path d="M35 44C35 37 41 33 49 33H71C79 33 85 37 85 44" stroke="#76FFA5" stroke-width="1.5" opacity=".55"/>
+            <rect x="12" y="51" width="12" height="24" rx="6" fill="#1B2C21" stroke="#42F58A" stroke-width="2"/>
+            <rect x="96" y="51" width="12" height="24" rx="6" fill="#1B2C21" stroke="#42F58A" stroke-width="2"/>
+            <g class="robot-face-glow">
+              <rect x="37" y="49" width="16" height="18" rx="7" fill="#0B1710"/>
+              <rect x="67" y="49" width="16" height="18" rx="7" fill="#0B1710"/>
+              <ellipse class="robot-eye" cx="45" cy="58" rx="4" ry="5" fill="#63FFA0"/>
+              <ellipse class="robot-eye" cx="75" cy="58" rx="4" ry="5" fill="#63FFA0"/>
+              <circle cx="46" cy="56" r="1.5" fill="#E0FFE9"/>
+              <circle cx="76" cy="56" r="1.5" fill="#E0FFE9"/>
+            </g>
+            <path d="M49 78C53 82 67 82 71 78" stroke="#42F58A" stroke-width="3" stroke-linecap="round"/>
+            <path d="M44 101V106H76V101" stroke="#42F58A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M50 106V110M60 106V112M70 106V110" stroke="#42F58A" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="29" cy="37" r="2" fill="#42F58A" opacity=".7"/>
+            <circle cx="91" cy="37" r="2" fill="#42F58A" opacity=".7"/>
+            <path d="M39 25L44 22M81 25L76 22" stroke="#A3FFC0" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+          </svg>
         </div>
       </div>
+
       <div class="card-content">
         <div class="card-tag">YOUR PERSONAL INTELLIGENCE</div>
         <h2>PERSONAL</h2>
         <p>Твой личный ИИ. Один чат, собственная память и безграничные возможности.</p>
       </div>
+
       <div class="card-bottom">ENTER PERSONAL <span class="arrow">→</span></div>
     </button>
 
     <button class="world-card business" onclick="showScreen('business')">
       <div class="card-glow"></div>
+
       <div class="business-art">
         <svg viewBox="0 0 160 160" fill="none">
           <defs>
             <linearGradient id="pixelTop" x1="40" y1="20" x2="120" y2="90">
-              <stop stop-color="#9affbd"/><stop offset="1" stop-color="#42f58a"/>
+              <stop stop-color="#9affbd"/>
+              <stop offset="1" stop-color="#42f58a"/>
             </linearGradient>
             <linearGradient id="pixelLeft" x1="30" y1="65" x2="80" y2="140">
-              <stop stop-color="#42f58a"/><stop offset="1" stop-color="#15984d"/>
+              <stop stop-color="#42f58a"/>
+              <stop offset="1" stop-color="#15984d"/>
             </linearGradient>
             <linearGradient id="pixelRight" x1="85" y1="65" x2="140" y2="130">
-              <stop stop-color="#20c968"/><stop offset="1" stop-color="#075c32"/>
+              <stop stop-color="#20c968"/>
+              <stop offset="1" stop-color="#075c32"/>
             </linearGradient>
           </defs>
           <path d="M80 13L96 22H112V31H128V47H144V95H128V111H112V127H96V143H64V127H48V111H32V95H16V63H32V47H48V31H64V22H80V13Z" fill="#10251a" stroke="#42f58a" stroke-width="2" stroke-linejoin="round"/>
@@ -688,13 +1233,16 @@ header{
           <rect x="33" y="127" width="6" height="6" fill="#20c968"/>
         </svg>
       </div>
+
       <div class="card-content">
         <div class="card-tag">YOUR BUSINESS INTELLIGENCE</div>
         <h2>BUSINESS</h2>
         <p>Создавай AI-ботов, автоматизируй процессы и управляй бизнесом.</p>
       </div>
+
       <div class="card-bottom">ENTER BUSINESS <span class="arrow">→</span></div>
     </button>
+
   </div>
 
   <div class="footer">DOIT — INTELLIGENCE WITHOUT LIMITS</div>
@@ -706,47 +1254,53 @@ header{
   <div class="chat-top">
     <div class="chat-identity">
       <div class="mini-robot">
-        <svg class="doit-robot" data-doit-robot viewBox="0 0 120 120" fill="none" aria-label="DOIT AI Robot"></svg>
+        <svg class="doit-robot" data-doit-robot viewBox="0 0 120 120" fill="none" aria-label="DOIT AI Robot">
+          <g class="robot-antenna">
+            <path d="M60 17V8" stroke="#42f58a" stroke-width="4" stroke-linecap="round"/>
+            <circle class="robot-antenna-light" cx="60" cy="7" r="5" fill="#42f58a"/>
+          </g>
+          <path d="M24 45C24 31 35 21 49 21H71C85 21 96 31 96 45V78C96 91 86 101 73 101H47C34 101 24 91 24 78V45Z" fill="#18251D" stroke="#42F58A" stroke-width="2.5"/>
+          <path d="M31 46C31 36 39 29 49 29H71C81 29 89 36 89 46V75C89 85 81 93 71 93H49C39 93 31 85 31 75V46Z" fill="#26392D"/>
+          <path d="M35 44C35 37 41 33 49 33H71C79 33 85 37 85 44" stroke="#76FFA5" stroke-width="1.5" opacity=".55"/>
+          <rect x="12" y="51" width="12" height="24" rx="6" fill="#1B2C21" stroke="#42F58A" stroke-width="2"/>
+          <rect x="96" y="51" width="12" height="24" rx="6" fill="#1B2C21" stroke="#42F58A" stroke-width="2"/>
+          <g class="robot-face-glow">
+            <rect x="37" y="49" width="16" height="18" rx="7" fill="#0B1710"/>
+            <rect x="67" y="49" width="16" height="18" rx="7" fill="#0B1710"/>
+            <ellipse class="robot-eye" cx="45" cy="58" rx="4" ry="5" fill="#63FFA0"/>
+            <ellipse class="robot-eye" cx="75" cy="58" rx="4" ry="5" fill="#63FFA0"/>
+            <circle cx="46" cy="56" r="1.5" fill="#E0FFE9"/>
+            <circle cx="76" cy="56" r="1.5" fill="#E0FFE9"/>
+          </g>
+          <path d="M49 78C53 82 67 82 71 78" stroke="#42F58A" stroke-width="3" stroke-linecap="round"/>
+          <path d="M44 101V106H76V101" stroke="#42F58A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M50 106V110M60 106V112M70 106V110" stroke="#42F58A" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="29" cy="37" r="2" fill="#42F58A" opacity=".7"/>
+          <circle cx="91" cy="37" r="2" fill="#42F58A" opacity=".7"/>
+          <path d="M39 25L44 22M81 25L76 22" stroke="#A3FFC0" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+        </svg>
       </div>
+
       <div>
-        <strong id="assistantDisplayName">DOIT</strong>
+        <strong id="assistantDisplayName">DOIT Personal</strong>
         <small>YOUR AI ASSISTANT</small>
       </div>
     </div>
+
     <div class="top-actions">
       <button class="icon-btn" onclick="openHistory()" aria-label="История">☰</button>
+      <button class="icon-btn" onclick="exportChats()" aria-label="Экспорт">⇩</button>
       <button class="icon-btn" onclick="openSettings()" aria-label="Настройки">⚙</button>
       <button class="icon-btn" onclick="newChat()" aria-label="Новый чат">＋</button>
     </div>
   </div>
 
-  <!-- ДАШБОРД -->
-  <div class="personal-dashboard" id="personalDashboard">
-    <div class="pd-hero">
-      <div class="pd-eyebrow">DOIT PERSONAL</div>
-      <h1 class="pd-title" id="pdGreeting">Привет 👋</h1>
-      <p class="pd-subtitle">Готов взяться за дела?</p>
-    </div>
-    <div class="pd-chips" id="pdChips"></div>
-    <div class="pd-recent">
-      <div class="pd-recent-head">
-        <span>Recently Used Tools</span>
-        <span class="pd-recent-all">See All</span>
-      </div>
-      <div class="pd-recent-list" id="pdRecent"></div>
-    </div>
-  </div>
-
-  <!-- ЧАТ -->
-  <div class="chat-window" id="personalChatWindow" style="display:none">
+  <div class="chat-window">
     <div class="chat-scroll" id="chatMessages"></div>
+
     <div class="chat-compose">
       <div class="compose-row">
-        <button class="compose-tool" onclick="insertTool('attach')" aria-label="Прикрепить">📎</button>
-        <button class="compose-tool" onclick="insertTool('web')" aria-label="Веб">🌐</button>
-        <button class="compose-tool" onclick="insertTool('idea')" aria-label="Идея">💡</button>
-        <button class="compose-tool" onclick="insertTool('voice')" aria-label="Голос">🎤</button>
-        <textarea id="messageInput" rows="1" maxlength="20000" placeholder="Ask Anything" oninput="resizeInput(this)" onkeydown="handleInputKey(event)"></textarea>
+        <textarea id="messageInput" rows="1" maxlength="20000" placeholder="Напиши сообщение DOIT..." oninput="resizeInput(this)" onkeydown="handleInputKey(event)"></textarea>
         <button class="send-btn" id="sendButton" onclick="sendMessage()">↑</button>
       </div>
       <div class="compose-note">DOIT AI · ТВОЙ ЛИЧНЫЙ ИНТЕЛЛЕКТ</div>
@@ -760,6 +1314,7 @@ header{
       <strong>Твои переписки</strong>
       <button class="icon-btn" onclick="closeHistory()">×</button>
     </div>
+
     <button class="new-chat-btn" onclick="newChat()">＋ Новый чат</button>
     <input class="personal-search" id="historySearch" placeholder="⌕  Поиск по перепискам..." oninput="renderHistory()">
     <div class="history-caption">ИСТОРИЯ ЧАТОВ</div>
@@ -827,6 +1382,7 @@ header{
     <div class="hero-label">YOUR BUSINESS INTELLIGENCE</div>
     <h2>Бизнес,<br>который работает <span>умнее.</span></h2>
     <p>Создавай Telegram-ботов, автоматизируй процессы и управляй бизнесом с помощью искусственного интеллекта.</p>
+
     <svg class="business-cube" viewBox="0 0 160 160" fill="none">
       <path d="M80 13L119 35L119 80L80 103L41 80L41 35L80 13Z" fill="#42f58a"/>
       <path d="M80 13L119 35L80 58L41 35L80 13Z" fill="#a5ffc0"/>
@@ -845,22 +1401,26 @@ header{
   <div class="business-section">
     <h3 class="business-section-title">Панель DOIT</h3>
     <p class="business-section-subtitle">Управляй своими цифровыми помощниками в одном пространстве.</p>
+
     <div class="business-menu">
       <button class="business-menu-card" onclick="openBusinessPanel('bots')">
         <div class="business-menu-icon">▣</div>
         <strong>Мои боты</strong>
         <small>Твои проекты и их состояние</small>
       </button>
+
       <button class="business-menu-card" onclick="openBusinessPanel('create')">
         <div class="business-menu-icon">＋</div>
         <strong>Создать бота</strong>
         <small>Выбери решение для бизнеса</small>
       </button>
+
       <button class="business-menu-card" onclick="openBusinessPanel('ai')">
         <div class="business-menu-icon">✦</div>
         <strong>AI-управление</strong>
         <small>Управление ботом обычными словами</small>
       </button>
+
       <button class="business-menu-card" onclick="openBusinessPanel('subscription')">
         <div class="business-menu-icon">◇</div>
         <strong>Подписка</strong>
@@ -872,22 +1432,26 @@ header{
   <div class="business-section">
     <h3 class="business-section-title">Возможности DOIT</h3>
     <p class="business-section-subtitle">Инструменты для развития и автоматизации бизнеса.</p>
+
     <div class="business-feature-grid">
       <div class="business-feature">
         <div class="business-feature-icon">✦</div>
         <strong>AI Telegram-боты</strong>
         <p>Умные боты для общения с клиентами и решения задач.</p>
       </div>
+
       <div class="business-feature">
         <div class="business-feature-icon">▦</div>
         <strong>Каталоги товаров</strong>
         <p>Товары, фотографии, категории, цены и наличие.</p>
       </div>
+
       <div class="business-feature">
         <div class="business-feature-icon">↗</div>
         <strong>Автоматизация</strong>
         <p>Сокращай ручную работу и ускоряй процессы.</p>
       </div>
+
       <div class="business-feature">
         <div class="business-feature-icon">⌘</div>
         <strong>AI-управление</strong>
@@ -899,6 +1463,7 @@ header{
   <div class="business-section">
     <h3 class="business-section-title">Как это работает</h3>
     <p class="business-section-subtitle">От идеи до собственного цифрового помощника.</p>
+
     <div class="business-process">
       <div class="business-step">
         <div class="business-step-number">01</div>
@@ -907,6 +1472,7 @@ header{
           <p>Определяешь тариф и рассказываешь, что должен делать бот.</p>
         </div>
       </div>
+
       <div class="business-step">
         <div class="business-step-number">02</div>
         <div>
@@ -914,6 +1480,7 @@ header{
           <p>Разрабатываем интерфейс, функции и бизнес-логику.</p>
         </div>
       </div>
+
       <div class="business-step">
         <div class="business-step-number">03</div>
         <div>
@@ -927,6 +1494,7 @@ header{
   <div class="business-section" id="businessPlans">
     <h3 class="business-section-title">Выбери свой тариф</h3>
     <p class="business-section-subtitle">Стоимость разработки и настройки бота.</p>
+
     <div class="business-plans">
       <div class="business-plan">
         <div class="plan-name">START</div>
@@ -971,6 +1539,7 @@ header{
         <button class="plan-button" onclick="openBusinessForm('BUSINESS')">ВЫБРАТЬ BUSINESS</button>
       </div>
     </div>
+
     <p class="business-note">Указана стоимость разработки и первоначальной настройки. Итоговая цена зависит от технического задания. Внешние интеграции и дополнительные сервисы согласовываются отдельно.</p>
   </div>
 
@@ -996,6 +1565,7 @@ header{
 
 <div id="businessOrder" style="display:none">
   <button class="back" onclick="closeBusinessForm()">← НАЗАД В BUSINESS</button>
+
   <div class="page-heading">
     <div class="eyebrow">LET'S BUILD SOMETHING</div>
     <h2>Создадим твоего бота.</h2>
@@ -1007,10 +1577,12 @@ header{
       <label>Как тебя зовут?</label>
       <input id="businessName" name="name" placeholder="Твоё имя" required maxlength="80">
     </div>
+
     <div class="business-field">
       <label>Контакт для связи</label>
       <input id="businessContact" name="contact" placeholder="Telegram @username или телефон" required maxlength="120">
     </div>
+
     <div class="business-field">
       <label>Выбери тариф</label>
       <select id="businessTariff" name="tariff" required>
@@ -1021,10 +1593,12 @@ header{
         <option value="Пока не знаю">Пока не знаю</option>
       </select>
     </div>
+
     <div class="business-field">
       <label>Что должен делать бот?</label>
       <textarea id="businessTask" name="task" placeholder="Например: принимать заказы, показывать каталог..." required maxlength="3000"></textarea>
     </div>
+
     <button class="business-primary" type="submit">ПОДГОТОВИТЬ ЗАЯВКУ →</button>
   </form>
 
@@ -1039,7 +1613,8 @@ header{
   </div>
 </div>
 </section>
-</div>    
+</div>
+
 <script>
 const tg=window.Telegram?.WebApp;
 
@@ -1061,6 +1636,7 @@ if(window.visualViewport){
 if(tg){
   tg.ready();
   tg.expand();
+
   if(typeof tg.onEvent==="function"){
     tg.onEvent("viewportChanged",syncAppViewport);
   }
@@ -1074,29 +1650,52 @@ function robotSvg(){
         <path d="M60 17V8" stroke="#42f58a" stroke-width="4" stroke-linecap="round"/>
         <circle class="robot-antenna-light" cx="60" cy="7" r="5" fill="#42f58a"/>
       </g>
-      <path d="M24 45C24 31 35 21 49 21H71C85 21 96 31 96 45V78C96 91 86 101 73 101H47C34 101 24 91 24 78V45Z" fill="#18251D" stroke="#42F58A" stroke-width="2.5"/>
-      <path d="M31 46C31 36 39 29 49 29H71C81 29 89 36 89 46V75C89 85 81 93 71 93H49C39 93 31 85 31 75V46Z" fill="#26392D"/>
-      <path d="M35 44C35 37 41 33 49 33H71C79 33 85 37 85 44" stroke="#76FFA5" stroke-width="1.5" opacity=".55"/>
-      <rect x="12" y="51" width="12" height="24" rx="6" fill="#1B2C21" stroke="#42F58A" stroke-width="2"/>
-      <rect x="96" y="51" width="12" height="24" rx="6" fill="#1B2C21" stroke="#42F58A" stroke-width="2"/>
+
+      <path d="M24 45C24 31 35 21 49 21H71C85 21 96 31 96 45V78C96 91 86 101 73 101H47C34 101 24 91 24 78V45Z"
+        fill="#18251D" stroke="#42F58A" stroke-width="2.5"/>
+
+      <path d="M31 46C31 36 39 29 49 29H71C81 29 89 36 89 46V75C89 85 81 93 71 93H49C39 93 31 85 31 75V46Z"
+        fill="#26392D"/>
+
+      <path d="M35 44C35 37 41 33 49 33H71C79 33 85 37 85 44"
+        stroke="#76FFA5" stroke-width="1.5" opacity=".55"/>
+
+      <rect x="12" y="51" width="12" height="24" rx="6"
+        fill="#1B2C21" stroke="#42F58A" stroke-width="2"/>
+
+      <rect x="96" y="51" width="12" height="24" rx="6"
+        fill="#1B2C21" stroke="#42F58A" stroke-width="2"/>
+
       <g class="robot-face-glow">
         <rect x="37" y="49" width="16" height="18" rx="7" fill="#0B1710"/>
         <rect x="67" y="49" width="16" height="18" rx="7" fill="#0B1710"/>
+
         <ellipse class="robot-eye" cx="45" cy="58" rx="4" ry="5" fill="#63FFA0"/>
         <ellipse class="robot-eye" cx="75" cy="58" rx="4" ry="5" fill="#63FFA0"/>
+
         <circle cx="46" cy="56" r="1.5" fill="#E0FFE9"/>
         <circle cx="76" cy="56" r="1.5" fill="#E0FFE9"/>
       </g>
-      <path d="M49 78C53 82 67 82 71 78" stroke="#42F58A" stroke-width="3" stroke-linecap="round"/>
-      <path d="M44 101V106H76V101" stroke="#42F58A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M50 106V110M60 106V112M70 106V110" stroke="#42F58A" stroke-width="2" stroke-linecap="round"/>
+
+      <path d="M49 78C53 82 67 82 71 78"
+        stroke="#42F58A" stroke-width="3" stroke-linecap="round"/>
+
+      <path d="M44 101V106H76V101"
+        stroke="#42F58A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <path d="M50 106V110M60 106V112M70 106V110"
+        stroke="#42F58A" stroke-width="2" stroke-linecap="round"/>
+
       <circle cx="29" cy="37" r="2" fill="#42F58A" opacity=".7"/>
       <circle cx="91" cy="37" r="2" fill="#42F58A" opacity=".7"/>
-      <path d="M39 25L44 22M81 25L76 22" stroke="#A3FFC0" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+
+      <path d="M39 25L44 22M81 25L76 22"
+        stroke="#A3FFC0" stroke-width="2" stroke-linecap="round" opacity=".7"/>
     </svg>
   `;
 }
 
+/* Подстановка единой модели во все статические места */
 function initializeRobot(){
   document.querySelectorAll("[data-doit-robot]").forEach(el=>{
     el.outerHTML=robotSvg();
@@ -1119,25 +1718,48 @@ function loadChats(){
 }
 
 function saveChats(){
-  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(chats));}
-  catch(e){console.error(e);alert("Не удалось сохранить историю на устройстве.");}
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(chats));
+  }catch(e){
+    console.error(e);
+    alert("Не удалось сохранить историю на устройстве.");
+  }
 }
 
 function loadSettings(){
-  try{return{...defaults,...JSON.parse(localStorage.getItem(SETTINGS_KEY)||"{}")};}
-  catch{return{...defaults};}
+  try{
+    return{...defaults,...JSON.parse(localStorage.getItem(SETTINGS_KEY)||"{}")};
+  }catch{
+    return{...defaults};
+  }
 }
 
 function saveSettingsData(){
-  try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(personalSettings));}
-  catch(e){console.error(e);alert("Не удалось сохранить настройки на устройстве.");}
+  try{
+    localStorage.setItem(SETTINGS_KEY,JSON.stringify(personalSettings));
+  }catch(e){
+    console.error(e);
+    alert("Не удалось сохранить настройки на устройстве.");
+  }
 }
 
-function makeId(){return"chat_"+Date.now()+"_"+Math.random().toString(36).slice(2,8)}
-function getCurrentChat(){return chats.find(c=>c.id===currentChatId)||null}
+function makeId(){
+  return"chat_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
+}
+
+function getCurrentChat(){
+  return chats.find(c=>c.id===currentChatId)||null;
+}
 
 function createChat(){
-  const c={id:makeId(),title:"Новый чат",createdAt:Date.now(),updatedAt:Date.now(),messages:[]};
+  const c={
+    id:makeId(),
+    title:"Новый чат",
+    createdAt:Date.now(),
+    updatedAt:Date.now(),
+    messages:[]
+  };
+
   chats.unshift(c);
   currentChatId=c.id;
   saveChats();
@@ -1150,7 +1772,6 @@ function showScreen(name){
 
   if(name==="personal"){
     if(!currentChatId||!getCurrentChat())createChat();
-    renderPersonalDashboard();
     renderMessages();
     updateAssistantName();
   }
@@ -1161,6 +1782,7 @@ function showScreen(name){
 
 function newChat(){
   if(requestInProgress)return;
+
   createChat();
   closeHistory();
   renderMessages();
@@ -1179,6 +1801,7 @@ function closeHistory(e){
 
 function selectChat(id){
   if(requestInProgress)return;
+
   currentChatId=id;
   closeHistory();
   renderMessages();
@@ -1187,6 +1810,7 @@ function selectChat(id){
 
 function formatDate(t){
   const d=new Date(t),today=new Date();
+
   return d.toDateString()===today.toDateString()
     ?d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})
     :d.toLocaleDateString("ru-RU",{day:"2-digit",month:"2-digit"});
@@ -1195,6 +1819,7 @@ function formatDate(t){
 function renderHistory(){
   const list=document.getElementById("historyList");
   const q=(document.getElementById("historySearch")?.value||"").trim().toLowerCase();
+
   list.replaceChildren();
 
   const filtered=chats.filter(c=>
@@ -1250,7 +1875,9 @@ function deleteChat(id){
 
   if(currentChatId===id){
     currentChatId=chats[0]?.id||null;
+
     if(!currentChatId)createChat();
+
     renderMessages();
   }
 
@@ -1262,15 +1889,18 @@ function exportChats(){
   const blob=new Blob([JSON.stringify(chats,null,2)],{type:"application/json"});
   const url=URL.createObjectURL(blob);
   const a=document.createElement("a");
+
   a.href=url;
   a.download="doit-personal-history.json";
   a.click();
+
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
 function renderMessages(){
   const box=document.getElementById("chatMessages");
   box.replaceChildren();
+
   const chat=getCurrentChat();
   if(!chat)return;
 
@@ -1371,22 +2001,28 @@ function buildContext(value){
     creative:"Используй творческий и оригинальный подход.",
     supportive:"Будь внимательным, бережным и поддерживающим."
   };
+
   let p=[
     "Инструкции персонального ассистента DOIT.",
     tones[personalSettings.tone]||tones.friendly,
     "Имя ассистента: "+personalSettings.assistantName
   ];
+
   if(personalSettings.about)p.push("Информация о пользователе: "+personalSettings.about);
   if(personalSettings.memory)p.push("Персональные предпочтения и контекст: "+personalSettings.memory);
+
   p.push("Учитывай этот контекст, но не выдумывай факты.","Сообщение пользователя: "+value);
+
   return p.join("\n\n");
 }
 
 async function sendMessage(){
   if(requestInProgress)return;
+
   const input=document.getElementById("messageInput");
   const button=document.getElementById("sendButton");
   const value=input.value.trim();
+
   if(!value)return;
 
   if(value.length>20000){
@@ -1395,12 +2031,19 @@ async function sendMessage(){
   }
 
   if(!currentChatId||!getCurrentChat())createChat();
+
   const chat=getCurrentChat();
 
-  chat.messages.push({role:"user",content:value,timestamp:Date.now()});
+  chat.messages.push({
+    role:"user",
+    content:value,
+    timestamp:Date.now()
+  });
+
   if(chat.title==="Новый чат"){
     chat.title=value.length>35?value.slice(0,35)+"...":value;
   }
+
   chat.updatedAt=Date.now();
 
   input.value="";
@@ -1420,29 +2063,44 @@ async function sendMessage(){
     });
 
     let data;
-    try{data=await response.json();}
-    catch{throw new Error("Сервер вернул некорректный ответ.");}
+
+    try{
+      data=await response.json();
+    }catch{
+      throw new Error("Сервер вернул некорректный ответ.");
+    }
 
     if(!response.ok)throw new Error(data.error||"Ошибка сервера.");
     if(!data.answer)throw new Error("ИИ не вернул ответ.");
 
-    chat.messages.push({role:"assistant",content:String(data.answer),timestamp:Date.now()});
+    chat.messages.push({
+      role:"assistant",
+      content:String(data.answer),
+      timestamp:Date.now()
+    });
+
   }catch(error){
     console.error("DOIT:",error);
+
     chat.messages.push({
       role:"assistant",
       content:"Не удалось получить ответ.\n\n"+error.message,
       timestamp:Date.now(),
       error:true
     });
+
   }finally{
     requestInProgress=false;
     button.disabled=false;
+
     chat.updatedAt=Date.now();
+
     saveChats();
     renderMessages();
     renderHistory();
+
     if(document.visibilityState==="visible")input.focus();
+
     syncAppViewport();
   }
 }
@@ -1452,6 +2110,7 @@ function openSettings(){
   document.getElementById("settingTone").value=personalSettings.tone;
   document.getElementById("settingAbout").value=personalSettings.about;
   document.getElementById("settingMemory").value=personalSettings.memory;
+
   document.getElementById("personalSettings").classList.add("open");
 }
 
@@ -1466,10 +2125,12 @@ function saveSettings(){
     about:document.getElementById("settingAbout").value.trim(),
     memory:document.getElementById("settingMemory").value.trim()
   };
+
   saveSettingsData();
   updateAssistantName();
   closeSettings();
   renderMessages();
+
   alert("Настройки сохранены.");
 }
 
@@ -1480,131 +2141,60 @@ function updateAssistantName(){
 
 function clearMemory(){
   if(!confirm("Очистить персональную память DOIT?"))return;
+
   personalSettings.about="";
   personalSettings.memory="";
+
   saveSettingsData();
+
   document.getElementById("settingAbout").value="";
   document.getElementById("settingMemory").value="";
+
   alert("Персональная память очищена.");
 }
 
-/* ===== PERSONAL DASHBOARD ===== */
-const PD_CHIPS=[
-  {icon:"🖼",label:"Create image",prompt:"Создай изображение: "},
-  {icon:"📝",label:"Summarize text",prompt:"Сократи текст: "},
-  {icon:"🧭",label:"Make a plan",prompt:"Составь план: "},
-  {icon:"✍️",label:"Help me write",prompt:"Помоги написать: "},
-  {icon:"💡",label:"Brainstorm",prompt:"Предложи идеи для: "},
-  {icon:"📊",label:"Analyze data",prompt:"Проанализируй данные: "},
-  {icon:"🌐",label:"Translate",prompt:"Переведи текст: "},
-  {icon:"🔍",label:"Explain",prompt:"Объясни простыми словами: "}
-];
-
-const PD_RECENT=[
-  {icon:"🖼",label:"Search by image"},
-  {icon:"📊",label:"Analyze my report"},
-  {icon:"🎯",label:"What is a wild animal?"}
-];
-
-function renderPersonalDashboard(){
-  const hour=new Date().getHours();
-  const greet=hour<5?"Доброй ночи":hour<12?"Доброе утро":hour<18?"Добрый день":"Добрый вечер";
-
-  const pdGreeting=document.getElementById("pdGreeting");
-  if(pdGreeting)pdGreeting.textContent=greet+"!";
-
-  const chipsBox=document.getElementById("pdChips");
-  if(chipsBox){
-    chipsBox.replaceChildren();
-    PD_CHIPS.forEach(c=>{
-      const b=document.createElement("button");
-      b.className="pd-chip";
-      b.innerHTML=`<span class="pd-chip-icon">${c.icon}</span>${c.label}`;
-      b.onclick=()=>{
-        const input=document.getElementById("messageInput");
-        input.value=c.prompt;
-        showChatView();
-        input.focus();
-        resizeInput(input);
-      };
-      chipsBox.append(b);
-    });
-  }
-
-  const recentBox=document.getElementById("pdRecent");
-  if(recentBox){
-    recentBox.replaceChildren();
-    PD_RECENT.forEach(r=>{
-      const b=document.createElement("button");
-      b.className="pd-recent-item";
-      b.innerHTML=`
-        <span class="pd-recent-ic">${r.icon}</span>
-        <span class="pd-recent-label">${r.label}</span>
-        <span class="pd-recent-arrow">↗</span>
-      `;
-      b.onclick=()=>{
-        const input=document.getElementById("messageInput");
-        input.value=r.label;
-        showChatView();
-        input.focus();
-      };
-      recentBox.append(b);
-    });
-  }
-}
-
-function showChatView(){
-  const dash=document.getElementById("personalDashboard");
-  const chat=document.getElementById("personalChatWindow");
-  if(dash)dash.style.display="none";
-  if(chat)chat.style.display="flex";
-}
-
-function showDashboardView(){
-  const dash=document.getElementById("personalDashboard");
-  const chat=document.getElementById("personalChatWindow");
-  if(dash)dash.style.display="block";
-  if(chat)chat.style.display="none";
-}
-
-function insertTool(type){
-  const input=document.getElementById("messageInput");
-  const map={attach:"[файл] ",web:"[поиск в интернете] ",idea:"[идея] ",voice:""};
-  input.value+=(map[type]||"");
-  showChatView();
-  input.focus();
-}
-
-const _origRenderMessages=renderMessages;
-renderMessages=function(){
-  const chat=getCurrentChat();
-  const hasMessages=chat&&chat.messages.length>0;
-  if(hasMessages||requestInProgress){showChatView();}
-  else{showDashboardView();}
-  _origRenderMessages();
-  if(hasMessages)scrollToBottom();
-};
-
-const _origShowScreen=showScreen;
-showScreen=function(name){
-  _origShowScreen(name);
-  if(name==="personal"){
-    renderPersonalDashboard();
-    renderMessages();
-  }
-};
-
 /* BUSINESS */
+
 const subscriptionPlans={
-  START:{price:290,description:"Базовый уровень обслуживания для небольшого Telegram-проекта.",features:["Базовая поддержка по работе проекта","Консультации по стандартным вопросам","Информация о состоянии обслуживания"]},
-  SMART:{price:590,description:"Расширенный уровень обслуживания для развивающегося бизнеса.",features:["Всё из START","Приоритетная обработка обращений","Консультации по настройке проекта","Помощь с развитием функций"]},
-  BUSINESS:{price:990,description:"Максимальный уровень сопровождения DOIT.",features:["Всё из SMART","Максимальный приоритет поддержки","Персональные консультации","Помощь с развитием проекта","Расширенное сопровождение"]}
+  START:{
+    price:290,
+    description:"Базовый уровень обслуживания для небольшого Telegram-проекта.",
+    features:[
+      "Базовая поддержка по работе проекта",
+      "Консультации по стандартным вопросам",
+      "Информация о состоянии обслуживания"
+    ]
+  },
+
+  SMART:{
+    price:590,
+    description:"Расширенный уровень обслуживания для развивающегося бизнеса.",
+    features:[
+      "Всё из START",
+      "Приоритетная обработка обращений",
+      "Консультации по настройке проекта",
+      "Помощь с развитием функций"
+    ]
+  },
+
+  BUSINESS:{
+    price:990,
+    description:"Максимальный уровень сопровождения DOIT.",
+    features:[
+      "Всё из SMART",
+      "Максимальный приоритет поддержки",
+      "Персональные консультации",
+      "Помощь с развитием проекта",
+      "Расширенное сопровождение"
+    ]
+  }
 };
 
 let selectedSubscription="START";
 
 function renderSubscriptionCard(name){
   const p=subscriptionPlans[name];
+
   return `<div class="business-plan ${name==="SMART"?"featured":""}">
     ${name==="SMART"?'<div class="plan-popular">ПОПУЛЯРНЫЙ ВЫБОР</div>':""}
     <div class="subscription-plan-label">DOIT ${name}</div>
@@ -1619,15 +2209,18 @@ function renderSubscriptionCard(name){
 
 function renderCheckout(){
   const p=subscriptionPlans[selectedSubscription];
+
   return `<div class="page-heading">
     <div class="eyebrow">SUBSCRIPTION CHECKOUT</div>
     <h2>Оформление.</h2>
     <p>Проверь выбранный тариф и ознакомься с условиями.</p>
   </div>
+
   <div class="business-panel-card">
     <div class="business-demo-label">SELECTED PLAN</div>
     <h3>DOIT ${selectedSubscription}</h3>
     <p>${p.description}</p>
+
     <div class="checkout-total">
       <div>
         <div style="font-size:11px;color:var(--muted)">Стоимость за месяц</div>
@@ -1635,36 +2228,189 @@ function renderCheckout(){
       </div>
       <div style="color:var(--green);font-size:12px;font-weight:900">/ МЕСЯЦ</div>
     </div>
+
     <div class="business-status">ОПЛАТА НЕ ПОДКЛЮЧЕНА</div>
   </div>
+
   <div class="business-panel-card">
     <h3>Перед оформлением</h3>
     <p>В демонстрационной версии подтверждение согласия не запускает оплату и не активирует тариф.</p>
+
     <label class="terms-check">
       <input type="checkbox" id="subscriptionAgreement">
       <span>Я ознакомился с проектом пользовательского соглашения.</span>
     </label>
+
     <button class="business-primary disabled-payment" disabled>ОПЛАТА ПОКА НЕДОСТУПНА</button>
     <p class="business-note">Платёжная система ещё не подключена. Не вводи здесь данные банковской карты.</p>
   </div>
+
   <button class="business-secondary" onclick="openBusinessPanel('terms')">ПРОЧИТАТЬ СОГЛАШЕНИЕ</button>
   <button class="business-secondary" onclick="openBusinessPanel('subscription')">← ВЕРНУТЬСЯ К ТАРИФАМ</button>`;
 }
 
 function openSubscriptionCheckout(plan){
   if(!subscriptionPlans[plan])return;
+
   selectedSubscription=plan;
   openBusinessPanel("checkout");
 }
 
 function openBusinessPanel(panel){
   const panels={
-    bots:`<div class="page-heading"><div class="eyebrow">YOUR DIGITAL TEAM</div><h2>Мои боты.</h2><p>Все твои бизнес-помощники будут собраны здесь.</p></div><div class="business-panel-card"><div class="business-demo-label">DEMO PROJECT</div><h3>Мой первый бот</h3><p>Демонстрационная карточка будущего Telegram-бота. Здесь будут отображаться название и состояние подключения.</p><div class="business-status">ОЖИДАЕТ ПОДКЛЮЧЕНИЯ</div></div><div class="business-panel-card"><h3>Пока здесь пусто?</h3><p>После создания и подключения настоящего бота он появится в этом разделе. Управление реальными ботами пока не подключено.</p><button class="business-primary" onclick="openBusinessForm()">СОЗДАТЬ БОТА →</button></div>`,
-    create:`<div class="page-heading"><div class="eyebrow">BUILD YOUR BOT</div><h2>Создать бота.</h2><p>Выбери уровень разработки.</p></div>${["START","SMART","BUSINESS"].map((n,i)=>`<div class="business-panel-card"><h3>${n} — ${["15 000","25 000","45 000"][i]} ₽</h3><p>${["Базовый бот: приветствие, меню и сбор заявок.","Каталог товаров, расширенные сценарии и автоматизация.","Индивидуальная разработка и сложные интеграции."][i]}</p><button class="plan-button" onclick="openBusinessForm('${n}')">ВЫБРАТЬ ${n}</button></div>`).join("")}<p class="business-note">Финальная цена зависит от технического задания.</p>`,
-    ai:`<div class="page-heading"><div class="eyebrow">NATURAL LANGUAGE CONTROL</div><h2>AI-управление.</h2><p>В перспективе ты сможешь управлять своим ботом простыми сообщениями.</p></div><div class="business-panel-card"><div class="business-demo-label">ПРИМЕР БУДУЩИХ КОМАНД</div><h3>Управляй словами</h3><div class="business-command">«Добавь товар: чёрная футболка, цена 2 990 ₽»</div><div class="business-command">«Измени цену на кроссовки на 5 490 ₽»</div><div class="business-command">«Отметь этот товар как отсутствующий»</div><div class="business-command">«Добавь новую категорию — аксессуары»</div></div><div class="business-panel-card"><h3>Как это будет работать</h3><p>AI распознаёт намерение, проверяет данные и предлагает изменение. После подтверждения обновляет данные конкретного бота.</p><div class="business-status">ПОКА НЕ ПОДКЛЮЧЕНО</div></div>`,
-    subscription:`<div class="page-heading"><div class="eyebrow">DOIT SUBSCRIPTION</div><h2>Твоя подписка.</h2><p>Выбери подходящий уровень обслуживания.</p></div><div class="business-info"><h3>Разработка отдельно. Подписка отдельно.</h3><p>Разработка бота оплачивается один раз. Подписка — отдельный ежемесячный тариф.</p></div><div class="business-plans">${renderSubscriptionCard("START")}${renderSubscriptionCard("SMART")}${renderSubscriptionCard("BUSINESS")}</div><div class="business-panel-card"><div class="business-status">ДЕМО-РЕЖИМ</div><h3>Оплата пока не подключена</h3><p>Реальное списание денег и активация подписки недоступны.</p></div><button class="business-secondary" onclick="openBusinessPanel('terms')">ПОЛЬЗОВАТЕЛЬСКОЕ СОГЛАШЕНИЕ</button>`,
+
+    bots:`<div class="page-heading">
+      <div class="eyebrow">YOUR DIGITAL TEAM</div>
+      <h2>Мои боты.</h2>
+      <p>Все твои бизнес-помощники будут собраны здесь.</p>
+    </div>
+
+    <div class="business-panel-card">
+      <div class="business-demo-label">DEMO PROJECT</div>
+      <h3>Мой первый бот</h3>
+      <p>Демонстрационная карточка будущего Telegram-бота. Здесь будут отображаться название и состояние подключения.</p>
+      <div class="business-status">ОЖИДАЕТ ПОДКЛЮЧЕНИЯ</div>
+    </div>
+
+    <div class="business-panel-card">
+      <h3>Пока здесь пусто?</h3>
+      <p>После создания и подключения настоящего бота он появится в этом разделе. Управление реальными ботами пока не подключено.</p>
+      <button class="business-primary" onclick="openBusinessForm()">СОЗДАТЬ БОТА →</button>
+    </div>`,
+
+    create:`<div class="page-heading">
+      <div class="eyebrow">BUILD YOUR BOT</div>
+      <h2>Создать бота.</h2>
+      <p>Выбери уровень разработки.</p>
+    </div>
+
+    ${["START","SMART","BUSINESS"].map((n,i)=>`
+      <div class="business-panel-card">
+        <h3>${n} — ${["15 000","25 000","45 000"][i]} ₽</h3>
+        <p>${[
+          "Базовый бот: приветствие, меню и сбор заявок.",
+          "Каталог товаров, расширенные сценарии и автоматизация.",
+          "Индивидуальная разработка и сложные интеграции."
+        ][i]}</p>
+        <button class="plan-button" onclick="openBusinessForm('${n}')">ВЫБРАТЬ ${n}</button>
+      </div>
+    `).join("")}
+
+    <p class="business-note">Финальная цена зависит от технического задания.</p>`,
+
+    ai:`<div class="page-heading">
+      <div class="eyebrow">NATURAL LANGUAGE CONTROL</div>
+      <h2>AI-управление.</h2>
+      <p>В перспективе ты сможешь управлять своим ботом простыми сообщениями.</p>
+    </div>
+
+    <div class="business-panel-card">
+      <div class="business-demo-label">ПРИМЕР БУДУЩИХ КОМАНД</div>
+      <h3>Управляй словами</h3>
+
+      <div class="business-command">«Добавь товар: чёрная футболка, цена 2 990 ₽»</div>
+      <div class="business-command">«Измени цену на кроссовки на 5 490 ₽»</div>
+      <div class="business-command">«Отметь этот товар как отсутствующий»</div>
+      <div class="business-command">«Добавь новую категорию — аксессуары»</div>
+    </div>
+
+    <div class="business-panel-card">
+      <h3>Как это будет работать</h3>
+      <p>AI распознаёт намерение, проверяет данные и предлагает изменение. После подтверждения обновляет данные конкретного бота.</p>
+      <div class="business-status">ПОКА НЕ ПОДКЛЮЧЕНО</div>
+    </div>`,
+
+    subscription:`<div class="page-heading">
+      <div class="eyebrow">DOIT SUBSCRIPTION</div>
+      <h2>Твоя подписка.</h2>
+      <p>Выбери подходящий уровень обслуживания.</p>
+    </div>
+
+    <div class="business-info">
+      <h3>Разработка отдельно. Подписка отдельно.</h3>
+      <p>Разработка бота оплачивается один раз. Подписка — отдельный ежемесячный тариф.</p>
+    </div>
+
+    <div class="business-plans">
+      ${renderSubscriptionCard("START")}
+      ${renderSubscriptionCard("SMART")}
+      ${renderSubscriptionCard("BUSINESS")}
+    </div>
+
+    <div class="business-panel-card">
+      <div class="business-status">ДЕМО-РЕЖИМ</div>
+      <h3>Оплата пока не подключена</h3>
+      <p>Реальное списание денег и активация подписки недоступны.</p>
+    </div>
+
+    <button class="business-secondary" onclick="openBusinessPanel('terms')">ПОЛЬЗОВАТЕЛЬСКОЕ СОГЛАШЕНИЕ</button>`,
+
     checkout:renderCheckout(),
-    terms:`<div class="page-heading"><div class="eyebrow">DOIT LEGAL</div><h2>Пользовательское соглашение.</h2><p>Предварительный проект условий использования платформы DOIT.</p></div><div class="terms-warning">Это предварительный шаблон. Перед публикацией и приёмом реальных платежей необходимо заполнить реквизиты оператора и проверить документ с юристом.</div><div class="business-panel-card terms-content"><h3>1. Общие положения</h3><p>Настоящее соглашение определяет условия использования платформы DOIT, её интерфейсов, инструментов и услуг по разработке Telegram-ботов.</p><h3>2. Разработка Telegram-ботов</h3><p>Разработка является отдельной услугой и не входит автоматически в стоимость подписки.</p><ul><li>START — 15 000 ₽;</li><li>SMART — 25 000 ₽;</li><li>BUSINESS — 45 000 ₽.</li></ul><p>Окончательная стоимость, сроки и состав функций согласовываются сторонами до начала работ.</p><h3>3. Порядок начала работ и предоплата</h3><p>Работа над индивидуальным проектом начинается после согласования технического задания, стоимости, сроков и получения согласованной предоплаты.</p><p>Предоплата засчитывается в общую стоимость заказа и не является отдельным штрафом за отказ от договора.</p><p>При отказе заказчика исполнитель вправе требовать оплату фактически выполненной части работ и документально подтверждённых фактических расходов в случаях и порядке, предусмотренных законодательством РФ.</p><p>Оставшаяся сумма возвращается заказчику в соответствии с применимым законодательством. Условие о безусловном невозврате всей предоплаты не применяется.</p><h3>4. Ежемесячная подписка</h3><ul><li>START — 290 ₽ в месяц;</li><li>SMART — 590 ₽ в месяц;</li><li>BUSINESS — 990 ₽ в месяц.</li></ul><p>Подписка является отдельной услугой обслуживания. Продление осуществляется после отдельного подтверждения и оплаты следующего периода.</p><h3>5. Отмена подписки</h3><p>Пользователь вправе отказаться от дальнейшего продления подписки. Возврат средств определяется законодательством РФ с учётом фактически оказанных услуг.</p><h3>6. Оплата</h3><p>На момент публикации демонстрационного интерфейса приём платежей не подключён. Оплата через DOIT недоступна.</p><h3>7. Персональные данные</h3><p>Для обработки заявок могут запрашиваться имя, контактные данные и описание проекта. Обработка должна осуществляться на законных основаниях и в соответствии с отдельной политикой обработки персональных данных.</p><h3>8. Ответственность</h3><p>Стороны несут ответственность в соответствии с законодательством РФ. Ничто в соглашении не ограничивает права потребителя, предоставленные ему законом.</p><h3>9. Реквизиты оператора</h3><p><b>Наименование:</b> [Указать ФИО или наименование организации / ИП]</p><p><b>ИНН:</b> [Указать ИНН]</p><p><b>Адрес:</b> [Указать адрес]</p><p><b>Email:</b> [Указать контактный email]</p><p><b>Контакт:</b> [Указать Telegram или телефон]</p></div><div class="terms-warning">Это проект документа, а не окончательная юридическая оферта. Перед запуском необходимо заполнить реквизиты, подготовить политику персональных данных и провести юридическую проверку.</div><button class="business-primary" onclick="openBusinessPanel('subscription')">ВЕРНУТЬСЯ К ТАРИФАМ →</button>`
+
+    terms:`<div class="page-heading">
+      <div class="eyebrow">DOIT LEGAL</div>
+      <h2>Пользовательское соглашение.</h2>
+      <p>Предварительный проект условий использования платформы DOIT.</p>
+    </div>
+
+    <div class="terms-warning">
+      Это предварительный шаблон. Перед публикацией и приёмом реальных платежей необходимо заполнить реквизиты оператора и проверить документ с юристом.
+    </div>
+
+    <div class="business-panel-card terms-content">
+      <h3>1. Общие положения</h3>
+      <p>Настоящее соглашение определяет условия использования платформы DOIT, её интерфейсов, инструментов и услуг по разработке Telegram-ботов.</p>
+
+      <h3>2. Разработка Telegram-ботов</h3>
+      <p>Разработка является отдельной услугой и не входит автоматически в стоимость подписки.</p>
+
+      <ul>
+        <li>START — 15 000 ₽;</li>
+        <li>SMART — 25 000 ₽;</li>
+        <li>BUSINESS — 45 000 ₽.</li>
+      </ul>
+
+      <p>Окончательная стоимость, сроки и состав функций согласовываются сторонами до начала работ.</p>
+
+      <h3>3. Порядок начала работ и предоплата</h3>
+      <p>Работа над индивидуальным проектом начинается после согласования технического задания, стоимости, сроков и получения согласованной предоплаты.</p>
+      <p>Предоплата засчитывается в общую стоимость заказа и не является отдельным штрафом за отказ от договора.</p>
+      <p>При отказе заказчика исполнитель вправе требовать оплату фактически выполненной части работ и документально подтверждённых фактических расходов в случаях и порядке, предусмотренных законодательством РФ.</p>
+      <p>Оставшаяся сумма возвращается заказчику в соответствии с применимым законодательством. Условие о безусловном невозврате всей предоплаты не применяется.</p>
+
+      <h3>4. Ежемесячная подписка</h3>
+      <ul>
+        <li>START — 290 ₽ в месяц;</li>
+        <li>SMART — 590 ₽ в месяц;</li>
+        <li>BUSINESS — 990 ₽ в месяц.</li>
+      </ul>
+      <p>Подписка является отдельной услугой обслуживания. Продление осуществляется после отдельного подтверждения и оплаты следующего периода.</p>
+
+      <h3>5. Отмена подписки</h3>
+      <p>Пользователь вправе отказаться от дальнейшего продления подписки. Возврат средств определяется законодательством РФ с учётом фактически оказанных услуг.</p>
+
+      <h3>6. Оплата</h3>
+      <p>На момент публикации демонстрационного интерфейса приём платежей не подключён. Оплата через DOIT недоступна.</p>
+
+      <h3>7. Персональные данные</h3>
+      <p>Для обработки заявок могут запрашиваться имя, контактные данные и описание проекта. Обработка должна осуществляться на законных основаниях и в соответствии с отдельной политикой обработки персональных данных.</p>
+
+      <h3>8. Ответственность</h3>
+      <p>Стороны несут ответственность в соответствии с законодательством РФ. Ничто в соглашении не ограничивает права потребителя, предоставленные ему законом.</p>
+
+      <h3>9. Реквизиты оператора</h3>
+      <p><b>Наименование:</b> [Указать ФИО или наименование организации / ИП]</p>
+      <p><b>ИНН:</b> [Указать ИНН]</p>
+      <p><b>Адрес:</b> [Указать адрес]</p>
+      <p><b>Email:</b> [Указать контактный email]</p>
+      <p><b>Контакт:</b> [Указать Telegram или телефон]</p>
+    </div>
+
+    <div class="terms-warning">
+      Это проект документа, а не окончательная юридическая оферта. Перед запуском необходимо заполнить реквизиты, подготовить политику персональных данных и провести юридическую проверку.
+    </div>
+
+    <button class="business-primary" onclick="openBusinessPanel('subscription')">ВЕРНУТЬСЯ К ТАРИФАМ →</button>`
   };
 
   document.getElementById("businessMain").style.display="none";
@@ -1679,6 +2425,7 @@ function openBusinessPanel(panel){
 function closeBusinessPanel(){
   document.getElementById("businessPanel").style.display="none";
   document.getElementById("businessMain").style.display="block";
+
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -1688,7 +2435,13 @@ function openBusinessForm(tariff=""){
   document.getElementById("businessOrder").style.display="block";
   document.getElementById("businessSuccess").style.display="none";
   document.getElementById("businessLeadForm").style.display="grid";
-  document.getElementById("businessTariff").value=({"START":"START — 15 000 ₽","SMART":"SMART — 25 000 ₽","BUSINESS":"BUSINESS — 45 000 ₽"})[tariff]||"";
+
+  document.getElementById("businessTariff").value=({
+    "START":"START — 15 000 ₽",
+    "SMART":"SMART — 25 000 ₽",
+    "BUSINESS":"BUSINESS — 45 000 ₽"
+  })[tariff]||"";
+
   window.scrollTo({top:0,behavior:"smooth"});
   syncAppViewport();
 }
@@ -1696,4 +2449,59 @@ function openBusinessForm(tariff=""){
 function closeBusinessForm(){
   document.getElementById("businessOrder").style.display="none";
   document.getElementById("businessPanel").style.display="none";
-  document.getElementById("businessMain").style.display="block";    
+  document.getElementById("businessMain").style.display="block";
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function submitBusinessForm(e){
+  e.preventDefault();
+
+  const f=new FormData(document.getElementById("businessLeadForm"));
+
+  businessLeadText=`ЗАЯВКА В DOIT BUSINESS
+
+Имя: ${f.get("name").trim()}
+Контакт: ${f.get("contact").trim()}
+Тариф: ${f.get("tariff")}
+
+Задача:
+${f.get("task").trim()}
+
+Отправлено через DOIT.`;
+
+  document.getElementById("businessLeadForm").style.display="none";
+  document.getElementById("businessSuccess").style.display="block";
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function copyBusinessLead(){
+  if(!businessLeadText)return;
+
+  try{
+    await navigator.clipboard.writeText(businessLeadText);
+    alert("Заявка скопирована.");
+  }catch{
+    const t=document.createElement("textarea");
+    t.value=businessLeadText;
+    document.body.append(t);
+    t.select();
+    document.execCommand("copy");
+    t.remove();
+    alert("Заявка скопирована.");
+  }
+}
+
+document.addEventListener("DOMContentLoaded",()=>{
+  initializeRobot();
+  updateAssistantName();
+
+  if(!currentChatId&&chats.length)currentChatId=chats[0].id;
+
+  syncAppViewport();
+});
+</script>
+
+</body>
+</html>
