@@ -881,6 +881,49 @@ body.personal-mode .personal-settings{z-index:30}
 @media(max-width:370px){body.personal-mode .top-actions{gap:3px}body.personal-mode .icon-btn{width:32px;min-width:32px;height:34px}body.personal-mode .chat-identity strong{font-size:12px}}
 @media(orientation:landscape) and (max-height:600px){body.personal-mode .chat-top{height:52px;min-height:52px}body.personal-mode .chat-scroll{padding-top:12px;padding-bottom:12px}body.personal-mode .chat-compose{padding-top:7px}}
 
+
+/* DOIT compact tool layout */
+body.personal-mode .chat-top{height:60px;min-height:60px;padding:0 14px;gap:8px}
+body.personal-mode .chat-identity{margin:0 auto;gap:8px}
+body.personal-mode .mini-robot{width:34px;height:34px;flex:0 0 34px}
+body.personal-mode .chat-identity strong{font-size:13px}
+body.personal-mode .chat-identity small{font-size:8px;letter-spacing:1.1px}
+body.personal-mode .top-actions{position:absolute;left:12px;right:12px;top:0;height:60px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+body.personal-mode .top-actions>*{pointer-events:auto}
+body.personal-mode .top-spacer{flex:1}
+body.personal-mode .icon-btn{width:36px;height:36px;min-width:36px;border-radius:12px}
+body.personal-mode .icon-btn svg{width:18px;height:18px}
+body.personal-mode .top-menu-wrap{position:relative}
+body.personal-mode .emerald-dots{color:#5df49a;border-color:#286b46;background:linear-gradient(145deg,#173b27,#102319);box-shadow:0 0 16px #42f58a18}
+.quick-menu{display:none;position:absolute;right:0;top:46px;width:238px;padding:10px;border:1px solid #2b5940;border-radius:18px;background:rgba(10,20,14,.97);box-shadow:0 18px 55px #0009;z-index:20;backdrop-filter:blur(18px)}
+.quick-menu.open{display:block;animation:quickIn .16s ease-out}
+@keyframes quickIn{from{opacity:0;transform:translateY(-5px) scale(.98)}to{opacity:1;transform:none}}
+.quick-menu-label{padding:7px 9px 10px;color:#75d99a;font-size:9px;font-weight:800;letter-spacing:1.6px;border-bottom:1px solid #203b2a;margin-bottom:5px}
+.quick-menu-label span{float:right;color:#54ed91}
+.quick-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 8px;border:0;border-radius:11px;background:transparent;color:#e6f4e9;text-align:left}
+.quick-menu button:active{background:#183724}
+.quick-menu button b{display:block;font-size:12px;font-weight:650}
+.quick-menu button small{display:block;margin-top:3px;color:#8da696;font-size:10px}
+.quick-ico{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border:1px solid #2e6946;border-radius:10px;background:linear-gradient(145deg,#1b432c,#102319);color:#65f49c;font-size:17px}
+body.personal-mode .chat-compose{padding:10px 12px calc(10px + var(--safe-bottom))}
+body.personal-mode .compose-row{max-width:860px;min-height:54px;padding:5px 6px;gap:5px;border-radius:19px}
+body.personal-mode #messageInput{min-width:0;min-height:40px;padding:9px 5px;font-size:15px}
+body.personal-mode .compose-tool{display:grid;place-items:center;width:34px;height:36px;min-width:34px;border:1px solid transparent;border-radius:12px;background:transparent;color:#75d99a;flex:0 0 34px}
+body.personal-mode .compose-tool svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+body.personal-mode .attach-btn{background:#14291c;border-color:#284c34;color:#69ef98}
+body.personal-mode .mic-btn{color:#a6c8b1}
+body.personal-mode .mic-btn.recording{background:#572b2b;color:#ff8e8e;border-color:#a34a4a;animation:micPulse 1s infinite}
+@keyframes micPulse{50%{box-shadow:0 0 0 5px #ff626222}}
+body.personal-mode .send-btn{width:38px;height:38px;min-height:38px;min-width:38px;border-radius:13px;flex:0 0 38px}
+body.personal-mode .send-btn svg{width:19px;height:19px}
+.attachment-tray{max-width:860px;margin:8px auto 0;display:flex;gap:7px;flex-wrap:wrap}
+.attachment-chip{display:flex;align-items:center;gap:6px;max-width:180px;padding:6px 9px;border:1px solid #315b40;border-radius:10px;background:#13251a;color:#ccebd5;font-size:10px}
+.attachment-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.attachment-chip button{border:0;background:transparent;color:#80eaa4;font-size:15px;padding:0 2px}
+body.personal-mode .compose-note{font-size:8px;letter-spacing:1.3px;margin-top:7px}
+@media(max-width:600px){body.personal-mode .chat-top{padding:0 8px}body.personal-mode .top-actions{left:8px;right:8px}body.personal-mode .chat-identity{transform:translateX(0)}body.personal-mode .icon-btn{width:34px;height:34px;min-width:34px}body.personal-mode .chat-compose{padding-left:8px;padding-right:8px}body.personal-mode .compose-row{gap:3px;padding:5px}body.personal-mode .compose-tool{width:31px;min-width:31px;flex-basis:31px}body.personal-mode .send-btn{width:36px;height:36px;min-width:36px;min-height:36px;flex-basis:36px}}
+@media(max-width:370px){body.personal-mode .chat-identity strong{font-size:11px}body.personal-mode .chat-identity small{font-size:7px}body.personal-mode .mini-robot{width:30px;height:30px;flex-basis:30px}body.personal-mode #messageInput{font-size:14px}}
+
 </style>
 </head>
 
@@ -1043,11 +1086,18 @@ body.personal-mode .personal-settings{z-index:30}
     </div>
 
     <div class="top-actions">
-      <button class="icon-btn" onclick="showScreen('home')" aria-label="На главную" title="На главную"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-6v-6h-4v6H4z"/></svg></button>
-      <button class="icon-btn" onclick="openHistory()" aria-label="История чатов" title="История чатов"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-      <button class="icon-btn" onclick="exportChats()" aria-label="Экспорт чатов" title="Экспорт"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg></button>
-      <button class="icon-btn" onclick="openSettings()" aria-label="Настройки" title="Настройки"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.5 2.6-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.9h-3l-.3-1.9a8 8 0 0 1-1.7-1l-1.7.7-1.5-2.6 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.5-2.6 1.7.7a8 8 0 0 1 1.7-1L12 7h3l.3 1.9a8 8 0 0 1 1.7 1l1.7-.7 1.5 2.6-1.4 1.1a7 7 0 0 1 0 2Z"/></svg></button>
-      <button class="icon-btn primary-icon" onclick="newChat()" aria-label="Новый чат" title="Новый чат"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button class="icon-btn menu-trigger" onclick="openHistory()" aria-label="История и новые чаты" title="История чатов"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div class="top-spacer"></div>
+      <div class="top-menu-wrap">
+        <button class="icon-btn emerald-dots" onclick="toggleQuickMenu(event)" aria-label="Дополнительные функции" title="Функции"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+        <div class="quick-menu" id="quickMenu">
+          <div class="quick-menu-label">DOIT TOOLKIT <span>✦</span></div>
+          <button onclick="newChat();closeQuickMenu()"><span class="quick-ico">＋</span><span><b>Новый диалог</b><small>Начать с чистого листа</small></span></button>
+          <button onclick="exportChats();closeQuickMenu()"><span class="quick-ico">⇩</span><span><b>Экспорт переписок</b><small>Сохранить историю</small></span></button>
+          <button onclick="openSettings();closeQuickMenu()"><span class="quick-ico">⚙</span><span><b>Настройки помощника</b><small>Память и стиль общения</small></span></button>
+          <button onclick="showScreen('home');closeQuickMenu()"><span class="quick-ico">⌂</span><span><b>Главная DOIT</b><small>Вернуться к разделам</small></span></button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1056,9 +1106,13 @@ body.personal-mode .personal-settings{z-index:30}
 
     <div class="chat-compose">
       <div class="compose-row">
+        <input id="attachmentInput" type="file" accept="image/*,.pdf,.doc,.docx,.txt,.csv,.xlsx" multiple hidden onchange="handleAttachments(this)">
+        <button class="compose-tool attach-btn" onclick="document.getElementById('attachmentInput').click()" aria-label="Добавить файл или фото" title="Добавить файл или фото"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
         <textarea id="messageInput" rows="1" maxlength="20000" placeholder="Напиши сообщение DOIT..." oninput="resizeInput(this)" onkeydown="handleInputKey(event)"></textarea>
-        <button class="send-btn" id="sendButton" onclick="sendMessage()" aria-label="Отправить сообщение" title="Отправить"><svg viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+        <button class="compose-tool mic-btn" id="micButton" onclick="toggleVoiceInput()" aria-label="Голосовой ввод" title="Голосовой ввод"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"/></svg></button>
+        <button class="send-btn" id="sendButton" onclick="sendMessage()" aria-label="Отправить сообщение" title="Отправить"><svg viewBox="0 0 24 24"><path d="M4 12 20 4l-5 16-3-7-8-1Z"/><path d="m12 13 8-9"/></svg></button>
       </div>
+      <div class="attachment-tray" id="attachmentTray" hidden></div>
       <div class="compose-note">DOIT AI · ТВОЙ ЛИЧНЫЙ ИНТЕЛЛЕКТ</div>
     </div>
   </div>
@@ -1535,6 +1589,42 @@ function showScreen(name){
 
   window.scrollTo({top:0,behavior:"smooth"});
   syncAppViewport();
+}
+
+let doitAttachedFiles=[];
+function toggleQuickMenu(e){if(e)e.stopPropagation();document.getElementById("quickMenu")?.classList.toggle("open");}
+function closeQuickMenu(){document.getElementById("quickMenu")?.classList.remove("open");}
+document.addEventListener("click",e=>{if(!e.target.closest(".top-menu-wrap"))closeQuickMenu();});
+function handleAttachments(input){
+  const files=Array.from(input.files||[]);
+  doitAttachedFiles=files;
+  const tray=document.getElementById("attachmentTray");
+  tray.replaceChildren();
+  files.forEach((file,index)=>{
+    const chip=document.createElement("div");chip.className="attachment-chip";
+    const icon=document.createElement("b");icon.textContent=file.type.startsWith("image/")?"▧":"▤";
+    const name=document.createElement("span");name.textContent=file.name;
+    const remove=document.createElement("button");remove.type="button";remove.textContent="×";remove.setAttribute("aria-label","Убрать файл");remove.onclick=()=>{doitAttachedFiles.splice(index,1);renderAttachmentTray();};
+    chip.append(icon,name,remove);tray.append(chip);
+  });
+  tray.hidden=files.length===0;
+}
+function renderAttachmentTray(){
+ const tray=document.getElementById("attachmentTray");tray.replaceChildren();
+ doitAttachedFiles.forEach((file,index)=>{const chip=document.createElement("div");chip.className="attachment-chip";const icon=document.createElement("b");icon.textContent=file.type.startsWith("image/")?"▧":"▤";const name=document.createElement("span");name.textContent=file.name;const remove=document.createElement("button");remove.textContent="×";remove.onclick=()=>{doitAttachedFiles.splice(index,1);renderAttachmentTray();};chip.append(icon,name,remove);tray.append(chip);});tray.hidden=doitAttachedFiles.length===0;
+}
+let doitRecognition=null;
+function toggleVoiceInput(){
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Speech){alert("Голосовой ввод пока не поддерживается этим браузером. Попробуй Safari или Chrome с разрешённым микрофоном.");return;}
+ const button=document.getElementById("micButton");
+ if(doitRecognition){doitRecognition.stop();doitRecognition=null;button.classList.remove("recording");return;}
+ doitRecognition=new Speech();doitRecognition.lang="ru-RU";doitRecognition.interimResults=true;doitRecognition.continuous=false;
+ button.classList.add("recording");
+ doitRecognition.onresult=e=>{let text="";for(let i=e.resultIndex;i<e.results.length;i++)text+=e.results[i][0].transcript;const input=document.getElementById("messageInput");input.value=(input.value?input.value+" ":"")+text;resizeInput(input);};
+ doitRecognition.onerror=()=>{button.classList.remove("recording");doitRecognition=null;};
+ doitRecognition.onend=()=>{button.classList.remove("recording");doitRecognition=null;};
+ doitRecognition.start();
 }
 
 function newChat(){
