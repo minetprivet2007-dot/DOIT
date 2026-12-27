@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -751,6 +750,123 @@ header {
   text-align:center;
   margin:25px 5px 10px;
 }
+
+/* BUSINESS DASHBOARD */
+.business-menu {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.business-menu-card {
+  min-height:130px;
+  padding:16px;
+  text-align:left;
+  color:var(--text);
+  border:1px solid #304537;
+  border-radius:17px;
+  background:linear-gradient(145deg,#17231b,#101611);
+  transition:.2s;
+}
+.business-menu-card:active {
+  transform:scale(.98);
+  border-color:var(--green);
+}
+.business-menu-icon {
+  width:39px;height:39px;
+  display:grid;place-items:center;
+  border-radius:12px;
+  background:#193b26;
+  color:var(--green);
+  font-size:20px;
+  margin-bottom:13px;
+}
+.business-menu-card strong {
+  display:block;
+  font-size:13px;
+  margin-bottom:5px;
+}
+.business-menu-card small {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.45;
+}
+.business-panel-card {
+  padding:17px;
+  margin-bottom:11px;
+  border:1px solid var(--border);
+  border-radius:17px;
+  background:linear-gradient(145deg,#17221b,#101611);
+}
+.business-panel-card h3 {
+  font-size:15px;
+  margin:0 0 7px;
+}
+.business-panel-card p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+  margin:0;
+}
+.business-status {
+  display:inline-block;
+  padding:6px 9px;
+  margin-top:12px;
+  border:1px solid #66512a;
+  border-radius:20px;
+  background:#292315;
+  color:#e8c879;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:.6px;
+}
+.business-demo-label {
+  color:var(--green);
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:1.5px;
+  margin-bottom:9px;
+}
+.business-command {
+  padding:13px;
+  margin-top:9px;
+  border:1px solid #304537;
+  border-radius:12px;
+  background:#0c130e;
+  color:#c6d2c9;
+  font-size:12px;
+  line-height:1.5;
+}
+.business-panel-actions {
+  display:grid;
+  gap:9px;
+  margin-top:15px;
+}
+.business-panel-actions .business-primary {
+  margin-top:0;
+}
+.business-panel-actions .plan-button {
+  padding:14px;
+}
+.business-divider {
+  height:1px;
+  background:var(--border);
+  margin:16px 0;
+}
+.business-info {
+  padding:20px;
+  border:1px solid #28583a;
+  border-radius:18px;
+  background:linear-gradient(145deg,#17271d,#0c120e);
+}
+.business-info h3 {font-size:19px;margin:0 0 8px}
+.business-info p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+  margin:0;
+}
+
 @media(max-width:380px) {
   .robot-wrap {right:3px;transform:scale(.88)}
   .business-art {right:8px;transform:scale(.9)}
@@ -961,6 +1077,40 @@ header {
       СОЗДАТЬ СВОЕГО БОТА →
     </button>
 
+    <!-- BUSINESS MENU -->
+    <div class="business-section">
+      <h3 class="business-section-title">Панель DOIT</h3>
+      <p class="business-section-subtitle">Управляй своими цифровыми помощниками в одном пространстве.</p>
+
+      <div class="business-menu">
+
+        <button class="business-menu-card" onclick="openBusinessPanel('bots')">
+          <div class="business-menu-icon">▣</div>
+          <strong>Мои боты</strong>
+          <small>Твои проекты и их состояние</small>
+        </button>
+
+        <button class="business-menu-card" onclick="openBusinessPanel('create')">
+          <div class="business-menu-icon">＋</div>
+          <strong>Создать бота</strong>
+          <small>Выбери решение для бизнеса</small>
+        </button>
+
+        <button class="business-menu-card" onclick="openBusinessPanel('ai')">
+          <div class="business-menu-icon">✦</div>
+          <strong>AI-управление</strong>
+          <small>Управление ботом обычными словами</small>
+        </button>
+
+        <button class="business-menu-card" onclick="openBusinessPanel('subscription')">
+          <div class="business-menu-icon">◇</div>
+          <strong>Подписка</strong>
+          <small>Тарифы и обслуживание</small>
+        </button>
+
+      </div>
+    </div>
+
     <div class="business-section">
       <h3 class="business-section-title">Возможности DOIT</h3>
       <p class="business-section-subtitle">Инструменты для развития и автоматизации твоего бизнеса.</p>
@@ -1012,7 +1162,7 @@ header {
           <div class="business-step-number">03</div>
           <div>
             <strong>Ты управляешь бизнесом</strong>
-            <p>Получаешь готовый инструмент и в перспективе управляешь им через DOIT.</p>
+            <p>Получаешь готовый инструмент. Возможности управления через DOIT будем подключать по мере развития платформы.</p>
           </div>
         </div>
       </div>
@@ -1020,18 +1170,20 @@ header {
 
     <div class="business-section" id="businessPlans">
       <h3 class="business-section-title">Выбери свой тариф</h3>
-      <p class="business-section-subtitle">Подберём решение под задачи твоей компании.</p>
+      <p class="business-section-subtitle">Стоимость разработки и настройки бота под задачи твоего бизнеса.</p>
 
       <div class="business-plans">
 
         <div class="business-plan">
           <div class="plan-name">START</div>
-          <div class="plan-price">15 000 ₽</div>
-          <div class="plan-description">Базовое решение для старта и первых автоматизаций.</div>
+          <div class="plan-price">7 900 ₽</div>
+          <div class="plan-description">Базовый Telegram-бот для старта и общения с клиентами.</div>
           <div class="plan-includes">
             <div><span>✓</span> Telegram-бот</div>
-            <div><span>✓</span> Базовые сценарии общения</div>
-            <div><span>✓</span> Настройка под задачу</div>
+            <div><span>✓</span> Приветствие и меню</div>
+            <div><span>✓</span> Информация о компании</div>
+            <div><span>✓</span> Форма обратной связи</div>
+            <div><span>✓</span> Базовые сценарии без AI</div>
           </div>
           <button class="plan-button" onclick="openBusinessForm('START')">ВЫБРАТЬ START</button>
         </div>
@@ -1039,25 +1191,27 @@ header {
         <div class="business-plan featured">
           <div class="plan-popular">ПОПУЛЯРНЫЙ ВЫБОР</div>
           <div class="plan-name">SMART</div>
-          <div class="plan-price">25 000 ₽</div>
-          <div class="plan-description">Больше возможностей для растущего бизнеса.</div>
+          <div class="plan-price">19 900 ₽</div>
+          <div class="plan-description">Расширенное решение для растущего бизнеса.</div>
           <div class="plan-includes">
             <div><span>✓</span> Всё из START</div>
+            <div><span>✓</span> Каталог товаров и услуг</div>
             <div><span>✓</span> Расширенные сценарии</div>
-            <div><span>✓</span> Дополнительная автоматизация</div>
-            <div><span>✓</span> Расширенная настройка</div>
+            <div><span>✓</span> Элементы автоматизации</div>
+            <div><span>✓</span> AI-помощник по согласованному ТЗ</div>
           </div>
           <button class="plan-button" onclick="openBusinessForm('SMART')">ВЫБРАТЬ SMART</button>
         </div>
 
         <div class="business-plan">
           <div class="plan-name">BUSINESS</div>
-          <div class="plan-price">45 000 ₽</div>
-          <div class="plan-description">Индивидуальное решение для более сложных задач.</div>
+          <div class="plan-price">от 39 900 ₽</div>
+          <div class="plan-description">Индивидуальная разработка для сложных бизнес-процессов.</div>
           <div class="plan-includes">
             <div><span>✓</span> Всё из SMART</div>
             <div><span>✓</span> Индивидуальная логика</div>
-            <div><span>✓</span> Расширенные функции</div>
+            <div><span>✓</span> Сложные сценарии</div>
+            <div><span>✓</span> Проработка интеграций</div>
             <div><span>✓</span> Персональная конфигурация</div>
           </div>
           <button class="plan-button" onclick="openBusinessForm('BUSINESS')">ВЫБРАТЬ BUSINESS</button>
@@ -1065,7 +1219,7 @@ header {
 
       </div>
 
-      <p class="business-note">Цены предварительные. Итоговая стоимость зависит от технического задания и согласованного функционала.</p>
+      <p class="business-note">Указана стоимость разработки и первоначальной настройки, а не ежемесячной подписки. Итоговая цена зависит от технического задания. Внешние интеграции и дополнительные сервисы согласовываются отдельно.</p>
     </div>
 
     <div class="business-section">
@@ -1081,6 +1235,12 @@ header {
       Условия заказа и обработки данных будут опубликованы перед запуском приёма реальных заявок.
     </div>
 
+  </div>
+
+  <!-- BUSINESS SUB-PANEL -->
+  <div id="businessPanel" style="display:none">
+    <button class="back" onclick="closeBusinessPanel()">← НАЗАД В BUSINESS</button>
+    <div id="businessPanelContent"></div>
   </div>
 
   <!-- BUSINESS ORDER FORM -->
@@ -1108,10 +1268,10 @@ header {
         <label for="businessTariff">Выбери тариф</label>
         <select id="businessTariff" name="tariff" required>
           <option value="">Выбрать тариф</option>
-          <option value="START — 15 000 ₽">START — 15 000 ₽</option>
-          <option value="SMART — 25 000 ₽">SMART — 25 000 ₽</option>
-          <option value="BUSINESS — 45 000 ₽">BUSINESS — 45 000 ₽</option>
-          <option value="Нужна консультация">Пока не знаю</option>
+          <option value="START — 7 900 ₽">START — 7 900 ₽</option>
+          <option value="SMART — 19 900 ₽">SMART — 19 900 ₽</option>
+          <option value="BUSINESS — от 39 900 ₽">BUSINESS — от 39 900 ₽</option>
+          <option value="Пока не знаю">Пока не знаю</option>
         </select>
       </div>
 
@@ -1477,33 +1637,164 @@ async function sendMessage() {
   }
 }
 
+/* BUSINESS PANELS */
+
+function openBusinessPanel(panel) {
+  const panels = {
+    bots: `
+      <div class="page-heading">
+        <div class="eyebrow">YOUR DIGITAL TEAM</div>
+        <h2>Мои боты.</h2>
+        <p>Все твои бизнес-помощники будут собраны здесь.</p>
+      </div>
+
+      <div class="business-panel-card">
+        <div class="business-demo-label">DEMO PROJECT</div>
+        <h3>Мой первый бот</h3>
+        <p>Демонстрационная карточка будущего Telegram-бота. Здесь будут отображаться название, описание и состояние подключения.</p>
+        <div class="business-status">ОЖИДАЕТ ПОДКЛЮЧЕНИЯ</div>
+      </div>
+
+      <div class="business-panel-card">
+        <h3>Пока здесь пусто?</h3>
+        <p>После создания и подключения настоящего бота он появится в этом разделе. Сейчас управление реальными ботами ещё не подключено.</p>
+        <div class="business-panel-actions">
+          <button class="business-primary" onclick="openBusinessForm()">СОЗДАТЬ БОТА →</button>
+        </div>
+      </div>
+    `,
+
+    create: `
+      <div class="page-heading">
+        <div class="eyebrow">BUILD YOUR BOT</div>
+        <h2>Создать бота.</h2>
+        <p>Выбери уровень разработки. Мы поможем определить подходящий набор функций.</p>
+      </div>
+
+      <div class="business-panel-card">
+        <h3>START — 7 900 ₽</h3>
+        <p>Базовый бот: приветствие, меню, информация о компании и сбор заявок. Без AI.</p>
+        <div class="business-panel-actions">
+          <button class="plan-button" onclick="openBusinessForm('START')">ВЫБРАТЬ START</button>
+        </div>
+      </div>
+
+      <div class="business-panel-card">
+        <h3>SMART — 19 900 ₽</h3>
+        <p>Каталог товаров, расширенные сценарии, автоматизация и AI-помощник в рамках согласованного проекта.</p>
+        <div class="business-panel-actions">
+          <button class="plan-button" onclick="openBusinessForm('SMART')">ВЫБРАТЬ SMART</button>
+        </div>
+      </div>
+
+      <div class="business-panel-card">
+        <h3>BUSINESS — от 39 900 ₽</h3>
+        <p>Индивидуальная разработка, сложная логика и проработка интеграций под задачи компании.</p>
+        <div class="business-panel-actions">
+          <button class="plan-button" onclick="openBusinessForm('BUSINESS')">ВЫБРАТЬ BUSINESS</button>
+        </div>
+      </div>
+
+      <p class="business-note">Это стоимость разработки и настройки, а не ежемесячная подписка. Финальная цена зависит от технического задания.</p>
+    `,
+
+    ai: `
+      <div class="page-heading">
+        <div class="eyebrow">NATURAL LANGUAGE CONTROL</div>
+        <h2>AI-управление.</h2>
+        <p>В перспективе ты сможешь управлять своим ботом простыми сообщениями, без редактирования кода.</p>
+      </div>
+
+      <div class="business-panel-card">
+        <div class="business-demo-label">ПРИМЕР БУДУЩИХ КОМАНД</div>
+        <h3>Управляй словами</h3>
+        <div class="business-command">«Добавь товар: чёрная футболка, цена 2 990 ₽»</div>
+        <div class="business-command">«Измени цену на кроссовки на 5 490 ₽»</div>
+        <div class="business-command">«Отметь этот товар как отсутствующий»</div>
+        <div class="business-command">«Добавь новую категорию — аксессуары»</div>
+      </div>
+
+      <div class="business-panel-card">
+        <h3>Как это будет работать</h3>
+        <p>Ты отправляешь команду AI-помощнику. Система распознаёт намерение, проверяет данные и предлагает структурированное изменение. После подтверждения обновляет данные твоего бота.</p>
+      </div>
+
+      <div class="business-panel-card">
+        <div class="business-status">ПОКА НЕ ПОДКЛЮЧЕНО</div>
+        <h3 style="margin-top:12px">Демонстрационный раздел</h3>
+        <p>Примеры выше показывают задуманный функционал. Сейчас команды не обрабатываются и реальные каталоги или настройки ботов не изменяются.</p>
+      </div>
+    `,
+
+    subscription: `
+      <div class="page-heading">
+        <div class="eyebrow">YOUR DOIT PLAN</div>
+        <h2>Подписка.</h2>
+        <p>В будущем здесь будет управление обслуживанием и возможностями твоих ботов.</p>
+      </div>
+
+      <div class="business-panel-card">
+        <div class="business-demo-label">SUBSCRIPTION CENTER</div>
+        <h3>Управление подпиской</h3>
+        <p>Здесь можно будет просматривать активный план, дату продления, доступные функции и состояние оплаты.</p>
+        <div class="business-status">СИСТЕМА ОПЛАТЫ В РАЗРАБОТКЕ</div>
+      </div>
+
+      <div class="business-panel-card">
+        <h3>Разработка и подписка — отдельно</h3>
+        <p>Стоимость START, SMART и BUSINESS относится к созданию и первоначальной настройке бота. Условия ежемесячного обслуживания и подписки будут определены отдельно.</p>
+      </div>
+
+      <div class="business-panel-card">
+        <h3>Платежи пока недоступны</h3>
+        <p>Этот экран демонстрационный. Подключение платежей, оформление подписки и автоматическое продление пока не работают.</p>
+      </div>
+    `
+  };
+
+  document.getElementById("businessMain").style.display = "none";
+  document.getElementById("businessOrder").style.display = "none";
+  document.getElementById("businessPanel").style.display = "block";
+
+  document.getElementById("businessPanelContent").innerHTML =
+    panels[panel] || panels.bots;
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function closeBusinessPanel() {
+  document.getElementById("businessPanel").style.display = "none";
+  document.getElementById("businessMain").style.display = "block";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
 /* BUSINESS ORDER FORM */
 
 let businessLeadText = "";
 
 function openBusinessForm(tariff = "") {
   document.getElementById("businessMain").style.display = "none";
+  document.getElementById("businessPanel").style.display = "none";
   document.getElementById("businessOrder").style.display = "block";
   document.getElementById("businessSuccess").style.display = "none";
   document.getElementById("businessLeadForm").style.display = "grid";
 
   const select = document.getElementById("businessTariff");
 
-  if (tariff) {
-    select.value = tariff + (
-      tariff === "START" ? " — 15 000 ₽" :
-      tariff === "SMART" ? " — 25 000 ₽" :
-      " — 45 000 ₽"
-    );
-  } else {
-    select.value = "";
-  }
+  const tariffs = {
+    START: "START — 7 900 ₽",
+    SMART: "SMART — 19 900 ₽",
+    BUSINESS: "BUSINESS — от 39 900 ₽"
+  };
+
+  select.value = tariffs[tariff] || "";
 
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function closeBusinessForm() {
   document.getElementById("businessOrder").style.display = "none";
+  document.getElementById("businessPanel").style.display = "none";
   document.getElementById("businessMain").style.display = "block";
   window.scrollTo({top:0,behavior:"smooth"});
 }
