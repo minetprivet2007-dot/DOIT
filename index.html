@@ -1750,17 +1750,36 @@ const tg=window.Telegram?.WebApp;
 
 /* Адаптация высоты под браузер, iOS-клавиатуру и Telegram */
 function syncAppViewport(){
-  const viewportHeight = window.visualViewport?.height || tg?.viewportHeight || window.innerHeight;
+  const viewport = window.visualViewport;
+  const viewportHeight = viewport?.height || tg?.viewportHeight || window.innerHeight;
+  const viewportTop = viewport?.offsetTop ?? 0;
+
   if (Number.isFinite(viewportHeight) && viewportHeight > 0) {
-    document.documentElement.style.setProperty("--app-height", `${Math.round(viewportHeight)}px`);
+    document.documentElement.style.setProperty(
+      "--app-height",
+      `${Math.round(viewportHeight)}px`
+    );
   }
+
+  document.documentElement.style.setProperty(
+    "--visual-viewport-top",
+    `${Math.round(viewportTop)}px`
+  );
 }
 
 syncAppViewport();
+
 window.addEventListener("resize", syncAppViewport, {passive:true});
-window.addEventListener("orientationchange", () => setTimeout(syncAppViewport, 180), {passive:true});
+
+window.addEventListener(
+  "orientationchange",
+  () => setTimeout(syncAppViewport, 180),
+  {passive:true}
+);
+
 if (window.visualViewport) {
   window.visualViewport.addEventListener("resize", syncAppViewport, {passive:true});
+  window.visualViewport.addEventListener("scroll", syncAppViewport, {passive:true});
 }
 
 if(tg){
