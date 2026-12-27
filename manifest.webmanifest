@@ -1,0 +1,19 @@
+
+{
+  "name": "DOIT — AI Assistant",
+  "short_name": "DOIT",
+  "description": "Твой AI-помощник",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050a09",
+  "theme_color": "#07130f",
+  "icons": [
+    {
+      "src": "./doit-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
