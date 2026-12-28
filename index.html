@@ -2318,8 +2318,19 @@ async function sendMessage(){
   if(requestInProgress)return;
 
   const input=document.getElementById("messageInput");
-  const button=document.getElementById("sendButton");
-  const value=input.value.trim();
+const button=document.getElementById("sendButton");
+
+// Останавливаем запись перед отправкой
+if(doitRecognition){
+  const activeRecognition = doitRecognition;
+  doitRecognition = null;
+  activeRecognition.onresult = null;
+  activeRecognition.abort();
+
+  document.getElementById("micButton").classList.remove("recording");
+}
+
+const value=input.value.trim();
 
   if(!value)return;
 
