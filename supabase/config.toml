@@ -1,0 +1,4 @@
+project_id = "doit"
+# Для нового проекта. В существующий config.toml переносится только секция функции.
+[functions.doit-core]
+verify_jwt = false
