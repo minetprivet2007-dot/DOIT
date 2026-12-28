@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080d0a">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>DOIT · Личный помощник и бизнес</title>
+<meta name="referrer" content="no-referrer">
+<script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+<!-- Настройки владельца. Секреты в этот файл не добавлять. -->
+<script>
+/* {{config.js}} */
+
+</script>
+
+<style>
+/* {{base.css}} */
+</style>
+<link rel="icon" href="{{icon}}">
+<style>
+/* {{ui.css}} */
+
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <div class="brand">
+    <div class="brand-icon">
+      <svg viewBox="0 0 100 100" fill="none">
+        <rect x="17" y="23" width="66" height="55" rx="19" fill="#42f58a"/>
+        <rect x="25" y="31" width="50" height="38" rx="13" fill="#10251a"/>
+        <circle cx="39" cy="49" r="5" fill="#42f58a"/>
+        <circle cx="61" cy="49" r="5" fill="#42f58a"/>
+        <path d="M40 60Q50 68 60 60" stroke="#42f58a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M50 10V20" stroke="#42f58a" stroke-width="5"/>
+        <circle cx="50" cy="8" r="5" fill="#42f58a"/>
+      </svg>
+    </div>
+    <div class="brand-name">DO<span>IT</span></div>
+  </div>
+<button class="info-btn" onclick="showDocs()">Документы <span aria-hidden="true">↗</span></button>
+</header>
+
+<main id="home" class="screen active">
+  <section class="intro">
+<h1>Чем займёмся<span>?</span></h1><p>Выбери пространство для работы</p>
+  </section>
+
+  <div class="worlds">
+
+    <button class="world-card personal" onclick="showScreen('personal')">
+      <div class="card-glow"></div>
+
+      <div class="robot-wrap">
+        <div class="robot-circle">
+          <svg data-doit-robot></svg>
+        </div>
+      </div>
+
+      <div class="card-content">
+        <div class="card-tag">ЛИЧНОЕ</div>
+        <h2>PERSONAL</h2>
+        <p>Задавай вопросы, обсуждай идеи и общайся голосом.</p>
+      </div>
+
+      <div class="card-bottom">Открыть чат <span class="arrow">→</span></div>
+    </button>
+
+    <button class="world-card business" onclick="showScreen('business')">
+      <div class="card-glow"></div>
+
+      <div class="business-art">
+        <svg viewBox="0 0 160 160" fill="none">
+          <defs>
+            <linearGradient id="pixelTop" x1="40" y1="20" x2="120" y2="90">
+              <stop stop-color="#9affbd"/>
+              <stop offset="1" stop-color="#42f58a"/>
+            </linearGradient>
+            <linearGradient id="pixelLeft" x1="30" y1="65" x2="80" y2="140">
+              <stop stop-color="#42f58a"/>
+              <stop offset="1" stop-color="#15984d"/>
+            </linearGradient>
+            <linearGradient id="pixelRight" x1="85" y1="65" x2="140" y2="130">
+              <stop stop-color="#20c968"/>
+              <stop offset="1" stop-color="#075c32"/>
+            </linearGradient>
+          </defs>
+          <path d="M80 13L96 22H112V31H128V47H144V95H128V111H112V127H96V143H64V127H48V111H32V95H16V63H32V47H48V31H64V22H80V13Z" fill="#10251a" stroke="#42f58a" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M80 29L119 51L80 74L41 51L80 29Z" fill="url(#pixelTop)" stroke="#b1ffca" stroke-width="1.5"/>
+          <path d="M41 51L80 74V123L41 100V51Z" fill="url(#pixelLeft)" stroke="#42f58a" stroke-width="1.5"/>
+          <path d="M80 74L119 51V100L80 123V74Z" fill="url(#pixelRight)" stroke="#42f58a" stroke-width="1.5"/>
+          <path d="M80 29V42H96V51H112" stroke="#d0ffdd" stroke-width="3" opacity=".8"/>
+          <path d="M41 51H55V65H69V79" stroke="#a1ffbd" stroke-width="3" opacity=".8"/>
+          <path d="M80 91H96V107H112" stroke="#42f58a" stroke-width="3" opacity=".65"/>
+          <rect x="123" y="24" width="9" height="9" fill="#42f58a"/>
+          <rect x="137" y="38" width="6" height="6" fill="#20c968"/>
+          <rect x="20" y="112" width="9" height="9" fill="#42f58a"/>
+          <rect x="33" y="127" width="6" height="6" fill="#20c968"/>
+        </svg>
+      </div>
+
+      <div class="card-content">
+        <div class="card-tag">ДЛЯ КОМАНДЫ</div>
+        <h2>BUSINESS</h2>
+        <p>Настрой бота, собери каталог и следи за заказами.</p>
+      </div>
+
+      <div class="card-bottom">К проектам <span class="arrow">→</span></div>
+    </button>
+
+  </div>
+
+<div class="footer"><button onclick="showScreen('personal');openDoitVoice()" class="directVoice"><i></i>Начать голосовой разговор</button></div>
+</main>
+
+<section id="personal" class="screen">
+  <button class="back" onclick="showScreen('home')">← Главная</button>
+
+  <div class="chat-top">
+    <div class="chat-identity">
+      <div class="mini-robot">
+        <svg data-doit-robot></svg>
+      </div>
+
+      <div>
+        <strong id="assistantDisplayName">DOIT Personal</strong>
+        <small>Личный помощник</small>
+      </div>
+    </div>
+
+    <div class="top-actions"><button class="icon-btn homeBtn" aria-label="На главную" onclick="showScreen('home')">‹</button>
+      <button class="icon-btn menu-trigger" onclick="openHistory()" aria-label="История и новые чаты" title="История чатов"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div  class="top-spacer"></div>
+       
+      <div class="top-menu-wrap">
+        <button class="icon-btn emerald-dots" onclick="toggleQuickMenu(event)" aria-label="Дополнительные функции" title="Функции"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+        <div class="quick-menu" id="quickMenu">
+          <div class="quick-menu-label">Действия <span>✦</span></div>
+          <button onclick="newChat();closeQuickMenu()"><span class="quick-ico">＋</span><span><b>Новый диалог</b><small>Начать с чистого листа</small></span></button>
+          <button onclick="exportChats();closeQuickMenu()"><span class="quick-ico">⇩</span><span><b>Экспорт переписок</b><small>Сохранить историю</small></span></button>
+          <button onclick="openSettings();closeQuickMenu()"><span class="quick-ico">⚙</span><span><b>Настройки помощника</b><small>Память и стиль общения</small></span></button>
+          <button onclick="showScreen('home');closeQuickMenu()"><span class="quick-ico">⌂</span><span><b>Главная DOIT</b><small>Вернуться к разделам</small></span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-window">
+    <div class="chat-scroll" id="chatMessages" role="log" aria-label="Переписка"></div>
+
+    <div class="chat-compose"><div id="chatHint" class="inlineHint" role="status" hidden></div>
+      <div class="compose-row">
+        <input id="attachmentInput" type="file" accept=".txt,.md,.csv,.json" multiple hidden onchange="handleAttachments(this)">
+        <button class="compose-tool attach-btn" onclick="document.getElementById('attachmentInput').click()" aria-label="Добавить текстовый файл" title="TXT, MD, CSV, JSON"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <textarea id="messageInput" rows="1" maxlength="20000" aria-label="Сообщение" placeholder="Сообщение…" oninput="resizeInput(this)" onkeydown="handleInputKey(event)"></textarea>
+        <button class="compose-tool mic-btn" id="micButton" onclick="toggleVoiceInput()" aria-label="Голосовой ввод" title="Голосовой ввод"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"/></svg></button>
+        <button class="send-btn" id="sendButton" onclick="sendMessage()" aria-label="Отправить сообщение" title="Отправить"><svg viewBox="0 0 24 24"><path d="M4 12 20 4l-5 16-3-7-8-1Z"/><path d="m12 13 8-9"/></svg></button>
+      </div>
+      <div class="attachment-tray" id="attachmentTray" hidden></div>
+      
+<div class="compose-meta">
+  <div class="compose-note">История на устройстве</div>
+  <button class="voice-launch" onclick="openDoitVoice()" aria-label="Открыть DOIT VOICE">
+    <svg viewBox="0 0 24 24">
+      <rect x="9" y="2" width="6" height="13" rx="3"/>
+      <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/>
+    </svg>
+    <span>VOICE</span>
+  </button>
+</div>
+
+    </div>
+  </div>
+</section>
+
+<section class="doit-voice-screen" id="doitVoiceScreen" aria-hidden="true">
+
+  <div class="voice-topbar">
+    <button class="voice-close" onclick="closeDoitVoice()" aria-label="Закрыть голосовой чат">
+      <svg viewBox="0 0 24 24">
+        <path d="m18 6-12 12M6 6l12 12"/>
+      </svg>
+    </button>
+
+    <div class="voice-brand">
+      <span class="voice-brand-dot"></span>
+      DOIT <span>VOICE</span>
+    </div>
+
+    <div class="voice-top-placeholder"></div>
+  </div>
+
+  <div class="voice-main">
+
+    <div class="voice-heading">
+      <div class="voice-eyebrow">DOIT PERSONAL</div>
+      <h2>Я здесь.</h2>
+      <p>Нажми на микрофон и задай вопрос.</p>
+    </div>
+
+    <div class="voice-orb-stage">
+      <div class="voice-orb-glow"></div>
+      <div class="voice-orb-orbit voice-orbit-one"></div>
+      <div class="voice-orb-orbit voice-orbit-two"></div>
+
+      <div class="voice-orb">
+        <div class="voice-orb-inner">
+  <div class="voice-orb-fluid fluid-one"></div>
+  <div class="voice-orb-fluid fluid-two"></div>
+  <div class="voice-orb-fluid fluid-three"></div>
+
+  <div class="voice-orb-membrane membrane-one"></div>
+  <div class="voice-orb-membrane membrane-two"></div>
+
+  <div class="voice-orb-core"></div>
+  <div class="voice-orb-highlight"></div>
+  <div class="voice-orb-reflection"></div>
+
+  <div class="voice-orb-particles"></div>
+<div class="voiceRobot"><svg data-doit-robot></svg></div>
+</div>
+        </div>
+      </div>
+
+    <div class="voice-status">
+      <span class="voice-status-indicator"></span>
+      <span id="voiceStatusText" role="status">Готов к разговору</span>
+    </div>
+
+    <div class="voice-transcript" id="voiceTranscript" tabindex="0" aria-live="polite"></div>
+
+  </div>
+
+  <div class="voice-controls">
+    <button class="voice-control-secondary" aria-label="Озвучивать ответы" title="Озвучивать ответы" id="soundToggle" aria-pressed="true" onclick="toggleSound()">
+      <svg viewBox="0 0 24 24">
+        <path d="M11 5 6 9H3v6h3l5 4V5Z"/>
+        <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>
+      </svg>
+    </button>
+
+    <button class="voice-mic-button" id="voiceMicButton" onclick="voiceTap()" aria-label="Начать разговор">
+      <svg viewBox="0 0 24 24">
+        <rect x="9" y="2" width="6" height="13" rx="3"/>
+        <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/>
+      </svg>
+    </button>
+
+    <button class="voice-control-secondary" onclick="closeDoitVoice()" aria-label="Завершить разговор" title="Завершить разговор">
+      <svg viewBox="0 0 24 24">
+        <path d="M4 14c4-4 12-4 16 0l-2 4-4-1-1-3h-2l-1 3-4 1-2-4Z"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="voice-footer">DOIT VOICE</div>
+
+</section>
+
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="closeHistory(event)">
+  <div class="drawer" onclick="event.stopPropagation()">
+    <div class="drawer-head">
+      <strong>Твои переписки</strong>
+      <button class="icon-btn" aria-label="Закрыть историю" onclick="closeHistory()">×</button>
+    </div>
+
+    <button class="new-chat-btn" onclick="newChat()">＋ Новый чат</button>
+    <input class="personal-search" id="historySearch" placeholder="Поиск по перепискам" aria-label="Поиск по перепискам" oninput="renderHistory()">
+    <div class="history-caption">ИСТОРИЯ ЧАТОВ</div>
+    <div class="history-list" id="historyList"></div>
+  </div>
+</div>
+
+<div class="personal-settings" id="personalSettings" onclick="if(event.target===this)closeSettings()">
+  <div class="settings-sheet">
+    <div class="settings-heading">
+      <div>
+        <div class="eyebrow">DOIT PERSONAL</div>
+        <h2>Настройки.</h2>
+      </div>
+      <button class="icon-btn" aria-label="Закрыть настройки" onclick="closeSettings()">×</button>
+    </div>
+
+    <p class="settings-description">Настрой характер, стиль общения и персональный контекст своего помощника.</p>
+
+    <div class="settings-section">
+      <div class="settings-section-title">Помощник</div>
+      <div class="settings-field">
+        <label>Имя помощника</label>
+        <input id="settingName" maxlength="30" placeholder="DOIT">
+      </div>
+      <div class="settings-field">
+        <label>Стиль общения</label>
+        <select id="settingTone">
+          <option value="friendly">Дружелюбный</option>
+          <option value="professional">Профессиональный</option>
+          <option value="concise">Краткий и конкретный</option>
+          <option value="creative">Креативный</option>
+          <option value="supportive">Поддерживающий</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-section-title">О тебе</div>
+      <div class="settings-field">
+        <label>Расскажи о себе</label>
+        <textarea id="settingAbout" maxlength="2000" placeholder="Твои интересы, цели и занятия..."></textarea>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-section-title">Личная память</div>
+      <div class="settings-field">
+        <label>Что помощнику важно учитывать?</label>
+        <textarea id="settingMemory" maxlength="3000" placeholder="Предпочтения, привычки, текущие задачи..."></textarea>
+      </div>
+      <!-- {{settings.html}} -->
+
+    </div>
+
+    <button class="settings-save" onclick="saveSettings()">СОХРАНИТЬ НАСТРОЙКИ</button>
+    <button class="settings-danger" onclick="clearMemory()">ОЧИСТИТЬ ПЕРСОНАЛЬНУЮ ПАМЯТЬ</button>
+  </div>
+</div>
+
+<section id="business" class="screen">
+<button class="back" onclick="showScreen('home')">← Главная</button>
+
+<div id="businessMain"><div id="workStatus" class="inlineHint" role="status"></div>
+  <div class="business-hero">
+<div class="hero-label">DOIT BUSINESS</div><h2>Твои проекты<span>.</span></h2><p>Каталог, клиенты и заказы в одном месте.</p>
+
+    <svg class="business-cube" viewBox="0 0 160 160" fill="none">
+      <path d="M80 13L119 35L119 80L80 103L41 80L41 35L80 13Z" fill="#42f58a"/>
+      <path d="M80 13L119 35L80 58L41 35L80 13Z" fill="#a5ffc0"/>
+      <path d="M41 35L80 58V103L41 80V35Z" fill="#20c968"/>
+      <path d="M80 58L119 35V80L80 103V58Z" fill="#08783d"/>
+      <path d="M80 13V58M41 35L80 58L119 35" stroke="#d3ffe0" stroke-width="2"/>
+      <path d="M80 58V103" stroke="#42f58a" stroke-width="2"/>
+      <rect x="123" y="20" width="10" height="10" fill="#42f58a"/>
+      <rect x="136" y="36" width="7" height="7" fill="#20c968"/>
+      <rect x="25" y="103" width="9" height="9" fill="#42f58a"/>
+    </svg>
+  </div>
+
+  <button class="business-primary" onclick="openBusinessForm()">ЗАКАЗАТЬ РАЗРАБОТКУ →</button>
+
+  <div class="business-section">
+    <h3 class="business-section-title">Управление</h3>
+    <p class="business-section-subtitle">Выбери проект или создай первый каталог.</p>
+
+    <div class="business-menu">
+      <button class="business-menu-card" onclick="openBusinessPanel('bots')">
+        <div class="business-menu-icon">▣</div>
+        <strong>Мои проекты</strong>
+        <small>Твои проекты и их состояние</small>
+      </button>
+
+      <button class="business-menu-card" onclick="openBusinessPanel('create')">
+        <div class="business-menu-icon">＋</div>
+        <strong>Заказать бота</strong>
+        <small>Выбери решение для бизнеса</small>
+      </button>
+
+      <button class="business-menu-card" onclick="openBusinessPanel('ai')">
+        <div class="business-menu-icon">✦</div>
+        <strong>AI-управление</strong>
+        <small>Цены и наличие обычными словами</small>
+      </button>
+
+      <button class="business-menu-card" onclick="openBusinessPanel('subscription')">
+        <div class="business-menu-icon">◇</div>
+        <strong>Подписка</strong>
+        <small>Тарифы и обслуживание</small>
+      </button><!-- {{tools.html}} -->
+
+</div>
+</div>
+<div class="business-section" id="businessPlans">
+    <h3 class="business-section-title">Выбери свой тариф</h3>
+    <p class="business-section-subtitle">Стоимость разработки и настройки бота.</p>
+
+    <div class="business-plans">
+      <div class="business-plan">
+        <div class="plan-name">START</div>
+        <div class="plan-price">15 000 ₽</div>
+        <div class="plan-description">Базовый Telegram-бот для старта и общения с клиентами.</div>
+        <div class="plan-includes">
+          <div><span>✓</span> Telegram-бот</div>
+          <div><span>✓</span> Приветствие и меню</div>
+          <div><span>✓</span> Информация о компании</div>
+          <div><span>✓</span> Форма обратной связи</div>
+          <div><span>✓</span> Базовые сценарии без AI</div>
+        </div>
+        <button class="plan-button" onclick="openBusinessForm('START')">ВЫБРАТЬ START</button>
+      </div>
+
+      <div class="business-plan featured">
+        <div class="plan-popular">ПОПУЛЯРНЫЙ ВЫБОР</div>
+        <div class="plan-name">SMART</div>
+        <div class="plan-price">25 000 ₽</div>
+        <div class="plan-description">Расширенное решение для растущего бизнеса.</div>
+        <div class="plan-includes">
+          <div><span>✓</span> Всё из START</div>
+          <div><span>✓</span> Каталог товаров и услуг</div>
+          <div><span>✓</span> Расширенные сценарии</div>
+          <div><span>✓</span> Элементы автоматизации</div>
+          <div><span>✓</span> AI-помощник по согласованному ТЗ</div>
+        </div>
+        <button class="plan-button" onclick="openBusinessForm('SMART')">ВЫБРАТЬ SMART</button>
+      </div>
+
+      <div class="business-plan">
+        <div class="plan-name">BUSINESS</div>
+        <div class="plan-price">45 000 ₽</div>
+        <div class="plan-description">Индивидуальная разработка для сложных бизнес-процессов.</div>
+        <div class="plan-includes">
+          <div><span>✓</span> Всё из SMART</div>
+          <div><span>✓</span> Индивидуальная логика</div>
+          <div><span>✓</span> Сложные сценарии</div>
+          <div><span>✓</span> Проработка интеграций</div>
+          <div><span>✓</span> Персональная конфигурация</div>
+        </div>
+        <button class="plan-button" onclick="openBusinessForm('BUSINESS')">ВЫБРАТЬ BUSINESS</button>
+      </div>
+    </div>
+
+    <p class="business-note">Указана стоимость разработки и первоначальной настройки. Итоговая цена зависит от технического задания. Внешние интеграции и дополнительные сервисы согласовываются отдельно.</p>
+  </div>
+
+  <div class="business-section">
+    <div class="business-info">
+      <h3>Твой бизнес может больше.</h3>
+      <p>Расскажи нам о своей идее — вместе подберём подходящее решение.</p>
+      <button class="business-primary" onclick="openBusinessForm()">ОБСУДИТЬ ПРОЕКТ →</button>
+    </div>
+  </div>
+
+  <div class="business-legal">
+<button class="doclink" type="button" onclick="showDocs()">Документы и условия</button>
+  </div>
+</div>
+
+<div id="businessPanel" style="display:none">
+  <button class="back" onclick="closeBusinessPanel()">← К управлению</button>
+  <div id="businessPanelContent"></div>
+</div>
+
+<div id="businessOrder" style="display:none">
+  <button class="back" onclick="closeBusinessForm()">← К управлению</button>
+
+  <div class="page-heading">
+    <div class="eyebrow">LET'S BUILD SOMETHING</div>
+    <h2>Создадим твоего бота.</h2>
+    <p>Расскажи немного о проекте. Это поможет подобрать решение.</p>
+  </div>
+
+  <form class="business-form" id="businessLeadForm" onsubmit="submitBusinessForm(event)">
+    <div class="business-field">
+      <label>Как тебя зовут?</label>
+      <input id="businessName" name="name" placeholder="Твоё имя" required maxlength="80">
+    </div>
+
+    <div class="business-field">
+      <label>Контакт для связи</label>
+      <input id="businessContact" name="contact" placeholder="Telegram @username или телефон" required maxlength="120">
+    </div>
+
+    <div class="business-field">
+      <label>Выбери тариф</label>
+      <select id="businessTariff" name="tariff" required>
+        <option value="">Выбрать тариф</option>
+        <option value="START — 15 000 ₽">START — 15 000 ₽</option>
+        <option value="SMART — 25 000 ₽">SMART — 25 000 ₽</option>
+        <option value="BUSINESS — 45 000 ₽">BUSINESS — 45 000 ₽</option>
+        <option value="Пока не знаю">Пока не знаю</option>
+      </select>
+    </div>
+
+    <div class="business-field">
+      <label>Что должен делать бот?</label>
+      <textarea id="businessTask" name="task" placeholder="Например: принимать заказы, показывать каталог..." required maxlength="3000"></textarea>
+    </div>
+
+    <label class="rowCheck"><input id="leadConsent" type="checkbox" required>Согласен на обработку данных для ответа на заявку</label><button type="button" class="doclink" onclick="showDocs(1)">Условия обработки данных</button><button class="business-primary" type="submit">ПОДГОТОВИТЬ ЗАЯВКУ →</button>
+  </form>
+
+  <div class="business-note">Заявка будет подготовлена на устройстве. Проверь текст перед отправкой.</div>
+
+  <div class="business-success" id="businessSuccess">
+    <div class="business-success-icon">✓</div>
+    <h3>Заявка подготовлена</h3><pre id="leadPreview"></pre><button class="business-secondary" onclick="editLead()">ИСПРАВИТЬ</button><button class="business-primary" id="leadSend" hidden onclick="sendLead()">ОТПРАВИТЬ ЗАЯВКУ</button><p role="status" id="leadStatus"></p>
+    <p>Можно скопировать текст для отправки вручную.</p>
+    <button class="business-primary" onclick="copyBusinessLead()">СКОПИРОВАТЬ ЗАЯВКУ</button>
+    <button class="business-secondary" onclick="closeBusinessForm()">ВЕРНУТЬСЯ В BUSINESS</button>
+  </div>
+</div>
+</section>
+</div>
+<div role="status" id="toast" hidden></div><dialog id="docs"><div class="docHead"><strong>Документы DOIT</strong><button class="icon-btn" onclick="closeDocs()" aria-label="Закрыть документы">×</button></div><div id="docBody"></div></dialog>
+<script>
+/* {{app}} */
+</script>
+</body>
+</html>
