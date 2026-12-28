@@ -2017,17 +2017,72 @@ function renderAttachmentTray(){
  doitAttachedFiles.forEach((file,index)=>{const chip=document.createElement("div");chip.className="attachment-chip";const icon=document.createElement("b");icon.textContent=file.type.startsWith("image/")?"▧":"▤";const name=document.createElement("span");name.textContent=file.name;const remove=document.createElement("button");remove.textContent="×";remove.onclick=()=>{doitAttachedFiles.splice(index,1);renderAttachmentTray();};chip.append(icon,name,remove);tray.append(chip);});tray.hidden=doitAttachedFiles.length===0;
 }
 let doitRecognition=null;
+let doitRecognition = null;
+
 function toggleVoiceInput(){
- const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!Speech){alert("Голосовой ввод пока не поддерживается этим браузером. Попробуй Safari или Chrome с разрешённым микрофоном.");return;}
- const button=document.getElementById("micButton");
- if(doitRecognition){doitRecognition.stop();doitRecognition=null;button.classList.remove("recording");return;}
- doitRecognition=new Speech();doitRecognition.lang="ru-RU";doitRecognition.interimResults=true;doitRecognition.continuous=false;
- button.classList.add("recording");
- doitRecognition.onresult=e=>{let text="";for(let i=e.resultIndex;i<e.results.length;i++)text+=e.results[i][0].transcript;const input=document.getElementById("messageInput");input.value=(input.value?input.value+" ":"")+text;resizeInput(input);};
- doitRecognition.onerror=()=>{button.classList.remove("recording");doitRecognition=null;};
- doitRecognition.onend=()=>{button.classList.remove("recording");doitRecognition=null;};
- doitRecognition.start();
+  const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if(!Speech){
+    alert("Голосовой ввод пока не поддерживается этим браузером. Попробуй Safari или Chrome с разрешённым микрофоном.");
+    return;
+  }
+
+  const button = document.getElementById("micButton");
+  const input = document.getElementById("messageInput");
+
+  if(doitRecognition){
+    doitRecognition.stop();
+    return;
+  }
+
+  const recognition = new Speech();
+  doitRecognition = recognition;
+
+  recognition.lang = "ru-RU";
+  recognition.interimResults = true;
+  recognition.continuous = false;
+
+  const originalText = input.value.trim();
+  let recognizedText = "";
+
+  button.classList.add("recording");
+
+  recognition.onresult = (event) => {
+    recognizedText = "";
+
+    for(let i = 0; i < event.results.length; i++){
+      recognizedText += event.results[i][0].transcript;
+    }
+
+    input.value = originalText
+      ? originalText + " " + recognizedText
+      : recognizedText;
+
+    resizeInput(input);
+  };
+
+  recognition.onerror = () => {
+    button.classList.remove("recording");
+
+    if(doitRecognition === recognition){
+      doitRecognition = null;
+    }
+  };
+
+  recognition.onend = () => {
+    button.classList.remove("recording");
+
+    if(doitRecognition === recognition){
+      doitRecognition = null;
+    }
+  };
+
+  try{
+    recognition.start();
+  }catch(error){
+    button.classList.remove("recording");
+    doitRecognition = null;
+  }
 }
 
 function newChat(){
