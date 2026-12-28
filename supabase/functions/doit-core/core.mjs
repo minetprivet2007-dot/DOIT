@@ -1,4 +1,3 @@
-core/core.mjs ==========
 import { validLead, validProjects, validId } from './schema.mjs'
 import { shop } from './shop.mjs'
 const utf = new TextEncoder()
