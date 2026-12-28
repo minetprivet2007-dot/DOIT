@@ -1,0 +1,16 @@
+{
+  "name": "doit-mini-app",
+  "private": true,
+  "version": "2.0.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node src/build.cjs",
+    "test": "node src/build.cjs && node Проверки/lab.cjs && node Проверки/test.cjs && node Проверки/server.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.3.14",
+    "playwright": "^1.51.1"
+  }
+}
