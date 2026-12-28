@@ -1,5 +1,3 @@
-supabase/migrations/202612280001_doit.sql ==========
--- Применить в тестовой базе. Имена DOIT изолированы от старых таблиц.
 begin;
 create table if not exists public.doit_workspaces (
   owner text primary key check(owner ~ '^[0-9]{1,18}$'),
