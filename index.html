@@ -1298,7 +1298,51 @@ body.personal-mode .voice-launch:active{
     transform:translateY(-1px);
   }
 }
+/* DOIT VOICE — bottom launch layout */
+body.personal-mode .compose-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  max-width:860px;
+  margin:8px auto 0;
+}
 
+body.personal-mode .compose-meta .compose-note{
+  margin:0;
+  text-align:left;
+}
+
+body.personal-mode .compose-meta .voice-launch{
+  width:auto;
+  height:32px;
+  min-width:76px;
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:0 12px;
+  border-radius:11px;
+}
+
+body.personal-mode .compose-meta .voice-launch svg{
+  width:15px;
+  height:15px;
+}
+
+body.personal-mode .compose-meta .voice-launch span{
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:1.5px;
+}
+
+@media(max-width:600px){
+  body.personal-mode .compose-meta{
+    margin-top:7px;
+    padding:0 3px;
+  }
+}
 /* =================================
    DOIT VOICE — GLASS ORB EXPERIENCE
 ================================= */
