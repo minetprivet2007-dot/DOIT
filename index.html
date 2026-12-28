@@ -2017,7 +2017,6 @@ function renderAttachmentTray(){
  doitAttachedFiles.forEach((file,index)=>{const chip=document.createElement("div");chip.className="attachment-chip";const icon=document.createElement("b");icon.textContent=file.type.startsWith("image/")?"▧":"▤";const name=document.createElement("span");name.textContent=file.name;const remove=document.createElement("button");remove.textContent="×";remove.onclick=()=>{doitAttachedFiles.splice(index,1);renderAttachmentTray();};chip.append(icon,name,remove);tray.append(chip);});tray.hidden=doitAttachedFiles.length===0;
 }
 let doitRecognition=null;
-let doitRecognition = null;
 
 function toggleVoiceInput(){
   const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
