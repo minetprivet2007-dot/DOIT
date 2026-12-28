@@ -1242,7 +1242,62 @@ body.personal-mode .personal-settings{z-index:30}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+/* DOIT VOICE — launch button */
+body.personal-mode .voice-launch{
+  position:relative;
+  width:40px;
+  height:40px;
+  min-width:40px;
+  flex:0 0 40px;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  border:1px solid rgba(100,235,157,.24);
+  color:#a0ffc1;
+  background:
+    linear-gradient(145deg,
+      rgba(70,150,100,.19),
+      rgba(15,35,24,.42));
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.09),
+    0 0 18px rgba(65,245,135,.07);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  cursor:pointer;
+  transition:
+    background .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease,
+    transform .25s ease;
+}
 
+body.personal-mode .voice-launch svg{
+  width:19px;
+  height:19px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  filter:drop-shadow(0 0 5px rgba(100,255,160,.35));
+}
+
+body.personal-mode .voice-launch:active{
+  transform:scale(.92);
+  background:rgba(65,160,100,.25);
+  border-color:rgba(110,255,165,.55);
+  box-shadow:0 0 22px rgba(65,245,135,.16);
+}
+
+@media (hover:hover){
+  body.personal-mode .voice-launch:hover{
+    border-color:rgba(110,255,165,.5);
+    box-shadow:
+      inset 0 1px 1px rgba(255,255,255,.12),
+      0 0 24px rgba(65,245,135,.15);
+    transform:translateY(-1px);
+  }
+}
 </style>
 <link rel="icon" type="image/png" href="./doit-icon.png.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./doit-icon.png.png">
