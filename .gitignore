@@ -1,0 +1,8 @@
+node_modules/
+internal/
+.env
+.env.*
+supabase/.temp/
+supabase/.branches/
+*.zip
+*.log
