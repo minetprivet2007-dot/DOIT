@@ -2022,9 +2022,62 @@ function toggleVoiceInput(){
   const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
 
   if(!Speech){
-    alert("Голосовой ввод пока не поддерживается этим браузером. Попробуй Safari или Chrome с разрешённым микрофоном.");
+    alert("Голосовой ввод не поддерживается этим браузером.");
     return;
   }
+
+  const button = document.getElementById("micButton");
+  const input = document.getElementById("messageInput");
+
+  if(doitRecognition){
+    doitRecognition.stop();
+    return;
+  }
+
+  const recognition = new Speech();
+  doitRecognition = recognition;
+
+  recognition.lang = "ru-RU";
+  recognition.interimResults = true;
+  recognition.continuous = false;
+  recognition.maxAlternatives = 1;
+
+  const originalText = input.value.trim();
+  const transcriptParts = [];
+
+  button.classList.add("recording");
+
+  recognition.onresult = (event) => {
+    for(let i = 0; i < event.results.length; i++){
+      transcriptParts[i] = event.results[i][0].transcript;
+    }
+
+    const speechText = transcriptParts.join(" ").trim();
+
+    input.value = [originalText, speechText]
+      .filter(Boolean)
+      .join(" ");
+
+    resizeInput(input);
+  };
+
+  recognition.onerror = () => {
+    button.classList.remove("recording");
+    if(doitRecognition === recognition) doitRecognition = null;
+  };
+
+  recognition.onend = () => {
+    button.classList.remove("recording");
+    if(doitRecognition === recognition) doitRecognition = null;
+  };
+
+  try{
+    recognition.start();
+  }catch(error){
+    button.classList.remove("recording");
+    doitRecognition = null;
+  }
+}
 
   const button = document.getElementById("micButton");
   const input = document.getElementById("messageInput");
