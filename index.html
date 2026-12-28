@@ -2078,56 +2078,6 @@ function toggleVoiceInput(){
     doitRecognition = null;
   }
 }
-  const recognition = new Speech();
-  doitRecognition = recognition;
-
-  recognition.lang = "ru-RU";
-  recognition.interimResults = true;
-  recognition.continuous = false;
-
-  const originalText = input.value.trim();
-  let recognizedText = "";
-
-  button.classList.add("recording");
-
-  recognition.onresult = (event) => {
-    recognizedText = "";
-
-    for(let i = 0; i < event.results.length; i++){
-      recognizedText += event.results[i][0].transcript;
-    }
-
-    input.value = originalText
-      ? originalText + " " + recognizedText
-      : recognizedText;
-
-    resizeInput(input);
-  };
-
-  recognition.onerror = () => {
-    button.classList.remove("recording");
-
-    if(doitRecognition === recognition){
-      doitRecognition = null;
-    }
-  };
-
-  recognition.onend = () => {
-    button.classList.remove("recording");
-
-    if(doitRecognition === recognition){
-      doitRecognition = null;
-    }
-  };
-
-  try{
-    recognition.start();
-  }catch(error){
-    button.classList.remove("recording");
-    doitRecognition = null;
-  }
-}
-
 function newChat(){
   if(requestInProgress)return;
 
