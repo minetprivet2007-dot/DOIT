@@ -1910,12 +1910,7 @@ body.personal-mode .voice-launch:active{
     <div class="top-actions">
       <button class="icon-btn menu-trigger" onclick="openHistory()" aria-label="История и новые чаты" title="История чатов"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       <div  class="top-spacer"></div>
-<button class="voice-launch" onclick="openDoitVoice()" aria-label="Голосовой чат DOIT" title="DOIT VOICE">
-  <svg viewBox="0 0 24 24">
-    <path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
-    <path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4m-4 0h8"/>
-  </svg>
-</button>
+       
       <div class="top-menu-wrap">
         <button class="icon-btn emerald-dots" onclick="toggleQuickMenu(event)" aria-label="Дополнительные функции" title="Функции"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
         <div class="quick-menu" id="quickMenu">
@@ -1941,7 +1936,18 @@ body.personal-mode .voice-launch:active{
         <button class="send-btn" id="sendButton" onclick="sendMessage()" aria-label="Отправить сообщение" title="Отправить"><svg viewBox="0 0 24 24"><path d="M4 12 20 4l-5 16-3-7-8-1Z"/><path d="m12 13 8-9"/></svg></button>
       </div>
       <div class="attachment-tray" id="attachmentTray" hidden></div>
-      <div class="compose-note">DOIT AI · ТВОЙ ЛИЧНЫЙ ИНТЕЛЛЕКТ</div>
+      
+<div class="compose-meta">
+  <div class="compose-note">DOIT AI · ТВОЙ ЛИЧНЫЙ ИНТЕЛЛЕКТ</div>
+  <button class="voice-launch" onclick="openDoitVoice()" aria-label="Открыть DOIT VOICE">
+    <svg viewBox="0 0 24 24">
+      <rect x="9" y="2" width="6" height="13" rx="3"/>
+      <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/>
+    </svg>
+    <span>VOICE</span>
+  </button>
+</div>
+
     </div>
   </div>
 </section>
