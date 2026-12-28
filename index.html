@@ -2616,6 +2616,28 @@ function closeHistory(e){
   document.getElementById("drawerBackdrop").classList.remove("open");
 }
 
+function openDoitVoice(){
+  const screen = document.getElementById("doitVoiceScreen");
+  if(!screen)return;
+
+  screen.classList.add("is-open");
+  screen.setAttribute("aria-hidden","false");
+}
+
+function closeDoitVoice(){
+  const screen = document.getElementById("doitVoiceScreen");
+  if(!screen)return;
+
+  screen.classList.remove("is-open");
+  screen.setAttribute("aria-hidden","true");
+}
+
+document.addEventListener("keydown", function(event){
+  if(event.key === "Escape"){
+    closeDoitVoice();
+  }
+});
+
 function selectChat(id){
   if(requestInProgress)return;
 
